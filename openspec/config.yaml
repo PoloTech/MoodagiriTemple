@@ -1,0 +1,52 @@
+schema: spec-driven
+skillsScope: project
+
+context: |
+  Moodagiri Temple is a Hindu temple. This project is a static, visually
+  rich marketing/information website (history, deities/about, events,
+  gallery, visit info) with no backend, no auth, no user accounts, and no
+  dynamic data. Hosting target is Cloudflare Pages or Vercel free tier.
+  Code must use vertical-slice architecture: one feature folder per
+  page/section, each owning its own components, content, and styles.
+  Minimize dependencies and JS payload. Real content/photos are being
+  supplied incrementally by the user in chat; mark anything not yet
+  supplied as clearly-labeled placeholder, never invented fact.
+
+rules:
+  design:
+    - Must include a full color palette (hex values), typography pairing,
+      and layout plan for every page/section before any implementation
+      begins. This is a hard gate the user has required explicitly.
+    - Must produce a rendered HTML/CSS visual mockup (not just prose) for
+      the user to review and approve.
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing

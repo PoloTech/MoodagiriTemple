@@ -1,0 +1,778 @@
+<title>Moodagiri Temple — Visual Design Draft v2</title>
+
+<style>
+  :root {
+    --night: #2B130F;
+    --night-soft: #3D1D15;
+    --crimson: #C42A2E;
+    --crimson-deep: #8A1F1A;
+    --saffron: #EF7B1F;
+    --gold: #EFB83D;
+    --gold-soft: #F6D27A;
+    --cream: #FEF8EC;
+    --cream-dim: #F7E9C8;
+    --ink: #33201A;
+    --ink-soft: #6B4B3C;
+    --line: rgba(51, 32, 26, 0.14);
+    --shadow: rgba(43, 19, 15, 0.4);
+    color-scheme: light dark;
+  }
+
+  :root[data-theme="dark"] {
+    --night: #140907;
+    --night-soft: #241210;
+    --crimson: #E8536E;
+    --crimson-deep: #C23B4E;
+    --saffron: #F2954F;
+    --gold: #F3C457;
+    --gold-soft: #F7D788;
+    --cream: #1A0E0A;
+    --cream-dim: #26140F;
+    --ink: #F8EBDD;
+    --ink-soft: #D9B298;
+    --line: rgba(248, 235, 221, 0.14);
+    --shadow: rgba(0, 0, 0, 0.6);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --night: #140907;
+      --night-soft: #241210;
+      --crimson: #E8536E;
+      --crimson-deep: #C23B4E;
+      --saffron: #F2954F;
+      --gold: #F3C457;
+      --gold-soft: #F7D788;
+      --cream: #1A0E0A;
+      --cream-dim: #26140F;
+      --ink: #F8EBDD;
+      --ink-soft: #D9B298;
+      --line: rgba(248, 235, 221, 0.14);
+      --shadow: rgba(0, 0, 0, 0.6);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--cream); color: var(--ink); overflow-x: hidden; }
+
+  body {
+    font-family: 'Georgia', 'Iowan Old Style', serif;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, .display {
+    font-family: Didot, 'Big Caslon', 'Bodoni MT', 'Hoefler Text', 'Iowan Old Style', 'Noto Serif Display', serif;
+    font-weight: 400;
+    letter-spacing: 0.005em;
+    text-wrap: balance;
+    color: var(--ink);
+  }
+
+  body, p, .body-font { font-family: 'Avenir Next', 'Segoe UI', -apple-system, sans-serif; }
+
+  .eyebrow {
+    font-family: 'Avenir Next', 'Segoe UI', -apple-system, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  a { color: inherit; }
+
+  .meta-bar {
+    background: var(--night);
+    color: var(--gold-soft);
+    font-family: ui-monospace, monospace;
+    font-size: 0.76rem;
+    letter-spacing: 0.04em;
+    padding: 10px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+  }
+  .meta-bar .theme-toggle {
+    background: none;
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    font: inherit;
+    padding: 4px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    letter-spacing: 0.06em;
+  }
+
+  /* ---------- NAV ---------- */
+  .site-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 26px 56px;
+    position: absolute;
+    top: 42px;
+    left: 0;
+    right: 0;
+    z-index: 50;
+  }
+  .site-nav .brand { display: flex; align-items: center; gap: 14px; }
+  .site-nav .brand .mark { width: 34px; height: 34px; }
+  .site-nav .brand .mark path { fill: var(--gold); }
+  .site-nav .wordmark {
+    font-family: Georgia, serif;
+    font-size: 1.35rem;
+    color: var(--cream);
+    letter-spacing: 0.02em;
+  }
+  .site-nav .wordmark .sub {
+    display: block;
+    font-family: 'Avenir Next', sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.24em;
+    color: var(--gold-soft);
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+  .site-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+    font-family: 'Avenir Next', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .site-nav a {
+    text-decoration: none;
+    color: var(--cream);
+    opacity: 0.85;
+    padding-bottom: 4px;
+    border-bottom: 1px solid transparent;
+    transition: all 0.2s;
+  }
+  .site-nav a:hover, .site-nav a.active { opacity: 1; color: var(--gold-soft); border-color: var(--gold); }
+  .site-nav a:focus-visible, button:focus-visible, .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+  /* ---------- HERO: rotating slide show standing in for grand photography ---------- */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background: var(--night);
+  }
+
+  .hero-slides { position: absolute; inset: 0; }
+  .hero-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    animation: slideshow 15s infinite;
+  }
+  .hero-slide:nth-child(1) { animation-delay: 0s; }
+  .hero-slide:nth-child(2) { animation-delay: 5s; }
+  .hero-slide:nth-child(3) { animation-delay: 10s; }
+  @keyframes slideshow {
+    0%   { opacity: 0; }
+    4%   { opacity: 1; }
+    30%  { opacity: 1; }
+    36%  { opacity: 0; }
+    100% { opacity: 0; }
+  }
+  .hero-slide .wash {
+    position: absolute;
+    inset: 0;
+  }
+  .hero-slide:nth-child(1) .wash {
+    background:
+      radial-gradient(ellipse 110% 65% at 50% 0%, rgba(239,123,31,0.6), transparent 62%),
+      radial-gradient(ellipse 85% 55% at 75% 100%, rgba(196,42,46,0.55), transparent 70%),
+      linear-gradient(180deg, var(--night-soft) 0%, var(--crimson-deep) 60%, var(--night) 100%);
+  }
+  .hero-slide:nth-child(2) .wash {
+    background:
+      radial-gradient(ellipse 100% 60% at 30% 10%, rgba(239,184,61,0.55), transparent 60%),
+      radial-gradient(ellipse 90% 60% at 70% 95%, rgba(239,123,31,0.5), transparent 68%),
+      linear-gradient(180deg, var(--night-soft) 0%, var(--saffron) 80%, var(--night) 140%);
+  }
+  .hero-slide:nth-child(3) .wash {
+    background:
+      radial-gradient(ellipse 110% 65% at 70% 5%, rgba(196,42,46,0.6), transparent 62%),
+      radial-gradient(ellipse 90% 55% at 25% 100%, rgba(239,184,61,0.45), transparent 68%),
+      linear-gradient(180deg, var(--night-soft) 0%, var(--crimson) 60%, var(--night) 100%);
+  }
+  .hero-slide::after {
+    /* warm glow texture standing in for a real photograph */
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 15% 85%, rgba(246,210,122,0.4), transparent 35%),
+      radial-gradient(circle at 85% 75%, rgba(246,210,122,0.28), transparent 40%);
+    mix-blend-mode: screen;
+  }
+  .hero-slide .frame-tag {
+    position: absolute;
+    top: 100px;
+    right: 24px;
+    font-family: ui-monospace, monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    color: var(--gold-soft);
+    background: rgba(0,0,0,0.35);
+    padding: 4px 10px;
+    border: 1px dashed rgba(246,210,122,0.5);
+    z-index: 5;
+  }
+
+  .hero-silhouette {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 56%;
+    opacity: 0.85;
+    z-index: 2;
+  }
+  .hero-silhouette svg { width: 100%; height: 100%; display: block; }
+  .hero-silhouette .tower { fill: var(--night); }
+  .hero-silhouette .glow { fill: var(--gold); opacity: 0.16; }
+
+  .slide-dots {
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+  }
+  .slide-dots .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(254,248,236,0.35);
+    animation: dotcycle 15s infinite;
+  }
+  .slide-dots .dot:nth-child(1) { animation-delay: 0s; }
+  .slide-dots .dot:nth-child(2) { animation-delay: 5s; }
+  .slide-dots .dot:nth-child(3) { animation-delay: 10s; }
+  @keyframes dotcycle {
+    0%, 100% { background: rgba(254,248,236,0.35); width: 7px; }
+    4%, 30%  { background: var(--gold); width: 22px; border-radius: 4px; }
+    36%      { background: rgba(254,248,236,0.35); width: 7px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-slide { animation: none; opacity: 0; }
+    .hero-slide:first-child { opacity: 1; }
+    .slide-dots .dot { animation: none; }
+    .slide-dots .dot:first-child { background: var(--gold); width: 22px; border-radius: 4px; }
+  }
+
+  .hero-copy {
+    position: relative;
+    z-index: 10;
+    padding: 0 56px 10vh;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    text-align: center;
+    color: var(--cream);
+  }
+  .hero-copy .eyebrow { display: block; margin-bottom: 22px; color: var(--gold-soft); }
+  .hero-copy h1 {
+    font-size: clamp(3.2rem, 8vw, 6.4rem);
+    line-height: 1.02;
+    margin: 0 0 28px;
+    color: var(--cream);
+    text-shadow: 0 2px 2px rgba(0,0,0,0.35), 0 12px 46px rgba(0,0,0,0.5);
+  }
+  .hero-copy h1 em { font-style: italic; color: var(--gold); }
+  .hero-copy p.lede {
+    font-family: 'Avenir Next', sans-serif;
+    font-size: 1.25rem;
+    color: var(--cream-dim);
+    max-width: 56ch;
+    margin: 0 auto 40px;
+    opacity: 0.92;
+  }
+  .hero-actions { display: flex; gap: 20px; justify-content: center; }
+  .btn {
+    font-family: 'Avenir Next', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 18px 38px;
+    border-radius: 2px;
+    display: inline-block;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn-primary { background: linear-gradient(135deg, var(--gold), var(--saffron)); color: var(--night); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(232,179,57,0.4); }
+  .btn-ghost { border-color: var(--cream); color: var(--cream); background: transparent; }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Avenir Next', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    z-index: 10;
+  }
+  .scroll-cue .line { width: 1px; height: 36px; background: linear-gradient(var(--gold), transparent); animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+  /* ---------- SECTION FRAME ---------- */
+  section.page-section { position: relative; }
+  .section-inner { padding: 120px 56px; max-width: 1280px; margin: 0 auto; }
+  .section-head { max-width: 780px; margin: 0 auto 64px; text-align: center; }
+  .section-head h2 {
+    font-size: clamp(2.4rem, 4.8vw, 3.8rem);
+    margin: 14px 0 0;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: rise 0.8s ease forwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { animation: none; opacity: 1; transform: none; }
+    .scroll-cue .line { animation: none; }
+  }
+
+  /* ---------- HISTORY: big photo-block + editorial text, alternating ---------- */
+  .history-feature {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    align-items: center;
+    margin-bottom: 110px;
+  }
+  .history-feature:nth-child(even) { direction: rtl; }
+  .history-feature:nth-child(even) > * { direction: ltr; }
+  .history-feature:last-child { margin-bottom: 0; }
+  .history-photo {
+    aspect-ratio: 4/5;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -20px var(--shadow);
+  }
+  .history-photo .frame-note {
+    position: absolute;
+    bottom: 14px;
+    right: 14px;
+    font-family: ui-monospace, monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.05em;
+    color: rgba(255,255,255,0.75);
+    background: rgba(0,0,0,0.4);
+    padding: 3px 8px;
+  }
+  .photo-wash-1 { background: radial-gradient(circle at 30% 20%, var(--saffron), var(--crimson-deep) 60%, var(--night) 100%); }
+  .photo-wash-2 { background: radial-gradient(circle at 70% 30%, var(--gold), var(--crimson) 55%, var(--night) 100%); }
+  .photo-wash-3 { background: radial-gradient(circle at 50% 80%, var(--crimson), var(--night) 75%); }
+
+  .history-text .eyebrow { margin-bottom: 18px; display: block; }
+  .history-text h3 { font-size: 2rem; margin: 0 0 18px; }
+  .history-text p { font-family: 'Avenir Next', sans-serif; color: var(--ink-soft); font-size: 1.05rem; max-width: 46ch; }
+  .placeholder-tag {
+    display: inline-block;
+    font-family: ui-monospace, monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    border: 1px dashed var(--line);
+    padding: 2px 8px;
+    margin-left: 10px;
+    vertical-align: middle;
+  }
+
+  .page-section.alt-bg { background: var(--night); color: var(--cream); }
+  .page-section.alt-bg .eyebrow { color: var(--gold); }
+  .page-section.alt-bg h2, .page-section.alt-bg h3 { color: var(--cream); }
+  .page-section.alt-bg .ink-soft-text { color: var(--cream-dim); }
+
+  /* ---------- DEITIES: large photo cards ---------- */
+  .deity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 32px;
+  }
+  .deity-card {
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    display: flex;
+    align-items: flex-end;
+    box-shadow: 0 24px 50px -16px rgba(0,0,0,0.6);
+  }
+  .deity-card .wash-a { background: radial-gradient(circle at 50% 10%, var(--gold), var(--crimson-deep) 65%, var(--night) 100%); }
+  .deity-card .wash-b { background: radial-gradient(circle at 50% 10%, var(--saffron), var(--night) 80%); }
+  .deity-card .wash-c { background: radial-gradient(circle at 50% 10%, var(--crimson), var(--crimson-deep) 50%, var(--night) 100%); }
+  .deity-card { background: var(--night); }
+  .deity-card .wash-a, .deity-card .wash-b, .deity-card .wash-c { position: absolute; inset: 0; }
+  .deity-card .card-fade {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(14,6,7,0.92) 100%);
+  }
+  .deity-card .card-content { position: relative; z-index: 2; padding: 32px; color: var(--cream); }
+  .deity-card .eyebrow { color: var(--gold-soft); margin-bottom: 10px; display: block; }
+  .deity-card h3 { margin: 0 0 10px; font-size: 1.5rem; color: var(--cream); }
+  .deity-card p { font-family: 'Avenir Next', sans-serif; margin: 0; color: var(--cream-dim); font-size: 0.95rem; }
+
+  /* ---------- EVENTS: magazine list ---------- */
+  .events-list { display: flex; flex-direction: column; max-width: 920px; margin: 0 auto; }
+  .event-row {
+    display: grid;
+    grid-template-columns: 140px 1fr auto;
+    gap: 28px;
+    align-items: center;
+    padding: 32px 0;
+    border-top: 1px solid var(--line);
+  }
+  .event-row:last-child { border-bottom: 1px solid var(--line); }
+  .event-row .month {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--crimson);
+  }
+  .event-row h3 { margin: 0 0 6px; font-size: 1.3rem; font-weight: 700; }
+  .event-row p { font-family: 'Avenir Next', sans-serif; margin: 0; color: var(--ink-soft); font-size: 0.92rem; }
+  .event-row .badge {
+    font-family: 'Avenir Next', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--night);
+    background: linear-gradient(135deg, var(--gold), var(--saffron));
+    padding: 6px 14px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  /* ---------- VISIT INFO ---------- */
+  .visit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    max-width: 1080px;
+    margin: 0 auto 48px;
+  }
+  .visit-cell {
+    background: var(--night-soft);
+    padding: 40px 32px;
+    border-radius: 6px;
+    text-align: center;
+  }
+  .visit-cell .eyebrow { display: block; margin-bottom: 18px; justify-content: center; }
+  .visit-cell .big {
+    font-family: Georgia, serif;
+    font-variant-numeric: tabular-nums;
+    font-size: 1.9rem;
+    color: var(--gold-soft);
+    display: block;
+    margin-bottom: 10px;
+  }
+  .visit-cell p { font-family: 'Avenir Next', sans-serif; margin: 0; color: var(--cream-dim); font-size: 0.92rem; }
+
+  .map-strip {
+    max-width: 1080px;
+    margin: 0 auto;
+    border-radius: 6px;
+    background: radial-gradient(circle at 40% 50%, var(--crimson-deep), var(--night) 80%);
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Avenir Next', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer { padding: 72px 56px 40px; background: var(--night); color: var(--cream-dim); }
+  footer .foot-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 48px;
+    max-width: 1100px;
+    margin: 0 auto 44px;
+  }
+  footer h4 {
+    font-family: 'Avenir Next', sans-serif;
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    margin: 0 0 18px;
+    font-weight: 700;
+  }
+  footer p, footer a { font-family: 'Avenir Next', sans-serif; color: var(--cream-dim); font-size: 0.92rem; }
+  footer a { text-decoration: none; display: block; margin-bottom: 10px; opacity: 0.85; }
+  footer a:hover { opacity: 1; color: var(--gold-soft); }
+  footer .bottom {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    font-family: ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    color: rgba(253,246,232,0.5);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  @media (max-width: 900px) {
+    .site-nav ul { display: none; }
+    .history-feature { grid-template-columns: 1fr; direction: ltr !important; }
+    .section-inner { padding: 72px 28px; }
+    .visit-grid { grid-template-columns: 1fr; }
+    footer .foot-grid { grid-template-columns: 1fr; }
+    .hero-copy { padding: 0 28px 8vh; }
+  }
+</style>
+
+<div class="meta-bar">
+  <span>MOCKUP v2 — openspec/changes/add-temple-website-v1 — photo-realistic/grand direction</span>
+  <button class="theme-toggle" onclick="document.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme')==='dark' ? 'light' : 'dark')">Toggle theme</button>
+</div>
+
+<nav class="site-nav">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 40 40"><path d="M20 4 L26 16 L34 16 L28 24 L31 36 L20 29 L9 36 L12 24 L6 16 L14 16 Z" /></svg>
+    <div class="wordmark">Moodagiri<span class="sub">Temple</span></div>
+  </div>
+  <ul>
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#history">History</a></li>
+    <li><a href="#deities">Deities</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="home">
+  <div class="hero-slides">
+    <div class="hero-slide">
+      <div class="wash"></div>
+      <span class="frame-tag">slide 1/3 — dusk gopuram, photo placeholder</span>
+    </div>
+    <div class="hero-slide">
+      <div class="wash"></div>
+      <span class="frame-tag">slide 2/3 — golden sanctum light, photo placeholder</span>
+    </div>
+    <div class="hero-slide">
+      <div class="wash"></div>
+      <span class="frame-tag">slide 3/3 — festival procession, photo placeholder</span>
+    </div>
+  </div>
+  <div class="hero-silhouette">
+    <svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice">
+      <rect class="glow" x="500" y="60" width="200" height="440" />
+      <polygon class="tower" points="600,40 680,160 520,160" />
+      <rect class="tower" x="540" y="150" width="120" height="60" />
+      <polygon class="tower" points="600,100 660,180 540,180" />
+      <rect class="tower" x="500" y="190" width="200" height="310" />
+      <rect class="tower" x="420" y="340" width="60" height="160" />
+      <rect class="tower" x="720" y="340" width="60" height="160" />
+      <rect class="tower" x="300" y="400" width="80" height="100" />
+      <rect class="tower" x="820" y="400" width="80" height="100" />
+    </svg>
+  </div>
+  <div class="slide-dots">
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+  </div>
+  <div class="hero-copy">
+    <span class="eyebrow">Moodagiri Temple</span>
+    <h1>Where devotion meets <em>eternity</em></h1>
+    <p class="lede">[Placeholder copy] Rising above the hills, Moodagiri Temple has drawn pilgrims for generations — a grand sanctuary of light, ritual, and unbroken faith.</p>
+    <div class="hero-actions">
+      <a href="#visit" class="btn btn-primary">Plan Your Visit</a>
+      <a href="#history" class="btn btn-ghost">Our Story</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><span class="line"></span></div>
+</header>
+
+<section class="page-section" id="history">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="eyebrow">Our Story</span>
+      <h2 class="reveal">Centuries of faith, carried forward</h2>
+    </div>
+
+    <div class="history-feature reveal">
+      <div class="history-photo photo-wash-1"><span class="frame-note">photo placeholder</span></div>
+      <div class="history-text">
+        <span class="eyebrow">Origins</span>
+        <h3>The founding of the sanctum<span class="placeholder-tag">placeholder</span></h3>
+        <p>[Placeholder] Local tradition holds that the original shrine was consecrated on this hill generations ago — exact date pending confirmation from temple records.</p>
+      </div>
+    </div>
+
+    <div class="history-feature reveal">
+      <div class="history-photo photo-wash-2"><span class="frame-note">photo placeholder</span></div>
+      <div class="history-text">
+        <span class="eyebrow">Growth</span>
+        <h3>A temple reborn in stone<span class="placeholder-tag">placeholder</span></h3>
+        <p>[Placeholder] As devotion grew, the sanctum was expanded and the towering gopuram raised, reflecting the grandeur of the era — details to confirm.</p>
+      </div>
+    </div>
+
+    <div class="history-feature reveal">
+      <div class="history-photo photo-wash-3"><span class="frame-note">photo placeholder</span></div>
+      <div class="history-text">
+        <span class="eyebrow">Today</span>
+        <h3>A living sanctuary<span class="placeholder-tag">placeholder</span></h3>
+        <p>[Placeholder] Today Moodagiri continues as a place of daily worship and grand annual festivals, sustained by its community of devotees.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section alt-bg" id="deities">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="eyebrow">Deities</span>
+      <h2 class="reveal">The divine presence within</h2>
+    </div>
+    <div class="deity-grid">
+      <div class="deity-card reveal">
+        <div class="wash-a"></div><div class="card-fade"></div>
+        <div class="card-content">
+          <span class="eyebrow">Primary Deity</span>
+          <h3>[Deity name — placeholder]</h3>
+          <p>[Placeholder] Iconography and significance of the presiding deity to be added.</p>
+        </div>
+      </div>
+      <div class="deity-card reveal">
+        <div class="wash-b"></div><div class="card-fade"></div>
+        <div class="card-content">
+          <span class="eyebrow">Secondary Shrine</span>
+          <h3>[Shrine name — placeholder]</h3>
+          <p>[Placeholder] Details of any secondary shrines within the temple complex.</p>
+        </div>
+      </div>
+      <div class="deity-card reveal">
+        <div class="wash-c"></div><div class="card-fade"></div>
+        <div class="card-content">
+          <span class="eyebrow">Daily Rituals</span>
+          <h3>Pujas &amp; Offerings</h3>
+          <p>[Placeholder] Overview of daily abhishekam and puja schedule — pending confirmation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section" id="events">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="eyebrow">Festivals</span>
+      <h2 class="reveal">A year of celebration</h2>
+    </div>
+    <div class="events-list">
+      <div class="event-row reveal">
+        <div class="month">[Month]</div>
+        <div><h3>Annual Brahmotsavam <span class="placeholder-tag">placeholder</span></h3><p>Grand multi-day festival with processions — exact dates pending temple calendar.</p></div>
+        <span class="badge">Major</span>
+      </div>
+      <div class="event-row reveal">
+        <div class="month">[Month]</div>
+        <div><h3>Monthly Pournami Puja<span class="placeholder-tag">placeholder</span></h3><p>Special full-moon day worship observed monthly.</p></div>
+        <span class="badge">Recurring</span>
+      </div>
+      <div class="event-row reveal">
+        <div class="month">[Month]</div>
+        <div><h3>[Festival name — placeholder]</h3><p>Description pending — to be confirmed with temple committee.</p></div>
+        <span class="badge">Annual</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section alt-bg" id="visit">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="eyebrow">Visit Info</span>
+      <h2 class="reveal">Plan your darshan</h2>
+    </div>
+    <div class="visit-grid reveal">
+      <div class="visit-cell">
+        <span class="eyebrow">Timings</span>
+        <span class="big">6:00 AM – 8:00 PM</span>
+        <p>[Placeholder] Daily opening hours — confirm with temple office; may vary on festival days.</p>
+      </div>
+      <div class="visit-cell">
+        <span class="eyebrow">Location</span>
+        <span class="big">[City, State]</span>
+        <p>[Placeholder] Full address and directions pending — map below is a placeholder.</p>
+      </div>
+      <div class="visit-cell">
+        <span class="eyebrow">Dress Code</span>
+        <span class="big">Traditional Attire</span>
+        <p>[Placeholder] Guidance on appropriate attire for entry into the sanctum.</p>
+      </div>
+    </div>
+    <div class="map-strip">map embed placeholder — real location pending</div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <h4>Moodagiri Temple</h4>
+      <p>[Placeholder] A short devotional welcome line for visitors and devotees.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <a href="#history">History</a>
+      <a href="#deities">Deities</a>
+      <a href="#events">Events</a>
+      <a href="#visit">Visit Info</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <a href="#">[Phone — placeholder]</a>
+      <a href="#">[Email — placeholder]</a>
+      <a href="#">[Address — placeholder]</a>
+    </div>
+  </div>
+  <div class="bottom">
+    <span>© placeholder year Moodagiri Temple</span>
+    <span>Design draft · v2</span>
+  </div>
+</footer>
