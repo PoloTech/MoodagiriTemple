@@ -1,0 +1,208 @@
+/* Design tokens — approved palette/type from openspec/changes/add-temple-website-v1/design.md */
+
+:root {
+  --night: #2b130f;
+  --night-soft: #3d1d15;
+  --crimson: #c42a2e;
+  --crimson-deep: #8a1f1a;
+  --saffron: #ef7b1f;
+  --gold: #efb83d;
+  --gold-soft: #f6d27a;
+  --cream: #fef8ec;
+  --cream-dim: #f7e9c8;
+  --ink: #33201a;
+  --ink-soft: #6b4b3c;
+  --line: rgba(51, 32, 26, 0.14);
+  --shadow: rgba(43, 19, 15, 0.4);
+
+  --font-display:
+    Didot, 'Big Caslon', 'Bodoni MT', 'Hoefler Text', 'Iowan Old Style', 'Noto Serif Display', serif;
+  --font-body: 'Avenir Next', 'Segoe UI', -apple-system, sans-serif;
+
+  color-scheme: light dark;
+}
+
+:root[data-theme='dark'] {
+  --night: #140907;
+  --night-soft: #241210;
+  --crimson: #e8536e;
+  --crimson-deep: #c23b4e;
+  --saffron: #f2954f;
+  --gold: #f3c457;
+  --gold-soft: #f7d788;
+  --cream: #1a0e0a;
+  --cream-dim: #26140f;
+  --ink: #f8ebdd;
+  --ink-soft: #d9b298;
+  --line: rgba(248, 235, 221, 0.14);
+  --shadow: rgba(0, 0, 0, 0.6);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --night: #140907;
+    --night-soft: #241210;
+    --crimson: #e8536e;
+    --crimson-deep: #c23b4e;
+    --saffron: #f2954f;
+    --gold: #f3c457;
+    --gold-soft: #f7d788;
+    --cream: #1a0e0a;
+    --cream-dim: #26140f;
+    --ink: #f8ebdd;
+    --ink-soft: #d9b298;
+    --line: rgba(248, 235, 221, 0.14);
+    --shadow: rgba(0, 0, 0, 0.6);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3,
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.btn {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 18px 38px;
+  border-radius: 2px;
+  display: inline-block;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold), var(--saffron));
+  color: var(--night);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(232, 179, 57, 0.4);
+}
+
+.btn-ghost {
+  border-color: var(--cream);
+  color: var(--cream);
+  background: transparent;
+}
+
+.btn-ghost:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: rise 0.8s ease forwards;
+  animation-timeline: view();
+  animation-range: entry 0% cover 30%;
+}
+
+@keyframes rise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.section-inner {
+  padding: 120px 56px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.section-head {
+  max-width: 780px;
+  margin: 0 auto 64px;
+  text-align: center;
+}
+
+.section-head h2 {
+  font-size: clamp(2.4rem, 4.8vw, 3.8rem);
+  margin: 14px 0 0;
+}
+
+.page-section.alt-bg {
+  background: var(--night);
+  color: var(--cream);
+}
+
+.page-section.alt-bg .eyebrow {
+  color: var(--gold);
+}
+
+.page-section.alt-bg h2,
+.page-section.alt-bg h3 {
+  color: var(--cream);
+}
+
+@media (max-width: 900px) {
+  .section-inner {
+    padding: 72px 28px;
+  }
+}

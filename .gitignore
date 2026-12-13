@@ -1,0 +1,23 @@
+# build output
+dist/
+
+# generated during dev/build
+.astro/
+
+# dependencies
+node_modules/
+
+# environment variables
+.env
+.env.production
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/
+
+# IDE config
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
