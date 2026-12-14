@@ -1,0 +1,23 @@
+---
+import Layout from "../shared/components/Layout.astro";
+import InfoGrid from "../features/visit-info/components/InfoGrid.astro";
+import MapBand from "../features/visit-info/components/MapBand.astro";
+---
+
+<Layout
+  title="Visit Info"
+  description="Timings, location, dress code, and contact details for visiting Moodagiri Temple."
+>
+  <section class="page-section alt-bg" id="visit">
+    <div class="section-inner">
+      <div class="section-head">
+        <span class="eyebrow">Visit Info</span>
+        <h2 class="reveal">Plan your darshan</h2>
+      </div>
+      <div class="reveal">
+        <InfoGrid />
+        <MapBand />
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,24 @@
+---
+interface Props {
+  label?: string;
+}
+
+const { label = "placeholder" } = Astro.props;
+---
+
+<span class="placeholder-tag">{label}</span>
+
+<style>
+  .placeholder-tag {
+    display: inline-block;
+    font-family: ui-monospace, monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    border: 1px dashed var(--line);
+    padding: 2px 8px;
+    margin-left: 10px;
+    vertical-align: middle;
+  }
+</style>

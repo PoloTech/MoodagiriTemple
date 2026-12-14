@@ -1,0 +1,32 @@
+---
+import "../styles/global.css";
+import Nav from "./Nav.astro";
+import Footer from "./Footer.astro";
+import { withBase } from "../base-path";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Pages that open with a full-bleed hero (e.g. Home) want a nav that blends
+   * into it instead of drawing a visible seam. */
+  heroPage?: boolean;
+}
+
+const { title, description, heroPage = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href={withBase("favicon.svg")} />
+    <meta name="description" content={description} />
+    <title>{title} · Moodagiri Temple</title>
+  </head>
+  <body>
+    <Nav transparent={heroPage} />
+    <slot />
+    <Footer />
+  </body>
+</html>

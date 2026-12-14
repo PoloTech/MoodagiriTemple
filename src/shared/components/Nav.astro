@@ -1,0 +1,195 @@
+---
+import { withBase } from "../base-path";
+
+interface Props {
+  transparent?: boolean;
+}
+
+const { transparent = false } = Astro.props;
+
+const navLinks = [
+  { href: withBase(), label: "Home" },
+  { href: withBase("history"), label: "History" },
+  { href: withBase("deities"), label: "Deities" },
+  { href: withBase("events"), label: "Events" },
+  { href: withBase("visit"), label: "Visit" },
+];
+
+const normalize = (path: string) =>
+  path.length > 1 ? path.replace(/\/$/, "") : path;
+const currentPath = normalize(Astro.url.pathname);
+---
+
+<nav class="site-nav" class:list={[{ "site-nav--transparent": transparent }]}>
+  <a class="brand" href={withBase()}>
+    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M20 4 L26 16 L34 16 L28 24 L31 36 L20 29 L9 36 L12 24 L6 16 L14 16 Z"></path>
+    </svg>
+    <span class="wordmark">
+      Moodagiri<span class="sub">Temple</span>
+    </span>
+  </a>
+  <button
+    class="nav-toggle"
+    aria-expanded="false"
+    aria-controls="primary-nav"
+    aria-label="Toggle navigation menu"
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <ul id="primary-nav">
+    {navLinks.map((link) => (
+      <li>
+        <a
+          href={link.href}
+          aria-current={
+            currentPath === normalize(link.href) ? "page" : undefined
+          }
+        >
+          {link.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  .site-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 26px 56px;
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background: var(--night);
+  }
+
+  /* On pages with a full-bleed hero, the hero is already dark at the top —
+     let the nav blend into it instead of drawing a visible seam. */
+  .site-nav--transparent {
+    position: absolute;
+    background: transparent;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+  }
+
+  .mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .mark path {
+    fill: var(--gold);
+  }
+
+  .wordmark {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    color: var(--on-dark);
+    letter-spacing: 0.02em;
+  }
+
+  .wordmark .sub {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.62rem;
+    letter-spacing: 0.24em;
+    color: var(--gold-soft);
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  ul {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  a:not(.brand) {
+    text-decoration: none;
+    color: var(--on-dark);
+    opacity: 0.85;
+    padding-bottom: 4px;
+    border-bottom: 1px solid transparent;
+    transition: all 0.2s;
+  }
+
+  a:not(.brand):hover,
+  a:not(.brand)[aria-current="page"] {
+    opacity: 1;
+    color: var(--gold-soft);
+    border-color: var(--gold);
+  }
+
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+  }
+
+  .nav-toggle span {
+    width: 24px;
+    height: 2px;
+    background: var(--on-dark);
+    display: block;
+  }
+
+  @media (max-width: 900px) {
+    .site-nav {
+      padding: 20px 24px;
+      flex-wrap: wrap;
+    }
+
+    .nav-toggle {
+      display: flex;
+    }
+
+    #primary-nav {
+      flex-basis: 100%;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 20px;
+      display: none;
+    }
+
+    #primary-nav.open {
+      display: flex;
+    }
+
+    #primary-nav li {
+      padding: 12px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(".nav-toggle");
+  const menu = document.getElementById("primary-nav");
+
+  toggle?.addEventListener("click", () => {
+    const isOpen = menu?.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(Boolean(isOpen)));
+  });
+</script>

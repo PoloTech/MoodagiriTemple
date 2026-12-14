@@ -1,0 +1,120 @@
+---
+import PlaceholderTag from "./PlaceholderTag.astro";
+import {
+  phone,
+  email,
+  address,
+} from "../../features/visit-info/content/visit-info";
+import { withBase } from "../base-path";
+---
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <h4>Moodagiri Temple</h4>
+      <p>
+        A place of daily worship and festival celebration, welcoming devotees
+        and visitors alike.
+      </p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <a href={withBase("history")}>History</a>
+      <a href={withBase("deities")}>Deities</a>
+      <a href={withBase("events")}>Events</a>
+      <a href={withBase("visit")}>Visit Info</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p class="contact-line">
+        {phone.value ?? "Phone number"}
+        {phone.isPlaceholder && <PlaceholderTag />}
+      </p>
+      <p class="contact-line">
+        {email.value ?? "Email address"}
+        {email.isPlaceholder && <PlaceholderTag />}
+      </p>
+      <p class="contact-line">
+        {address.value ?? "Temple address"}
+        {address.isPlaceholder && <PlaceholderTag />}
+      </p>
+    </div>
+  </div>
+  <div class="bottom">
+    <span>© {new Date().getFullYear()} Moodagiri Temple</span>
+    <span>Built with care</span>
+  </div>
+</footer>
+
+<style>
+  footer {
+    padding: 72px 56px 40px;
+    background: var(--night);
+    color: var(--on-dark-dim);
+  }
+
+  .foot-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 48px;
+    max-width: 1100px;
+    margin: 0 auto 44px;
+  }
+
+  h4 {
+    font-family: var(--font-body);
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    margin: 0 0 18px;
+    font-weight: 700;
+  }
+
+  p,
+  a {
+    font-family: var(--font-body);
+    color: var(--on-dark-dim);
+    font-size: 0.92rem;
+  }
+
+  footer a {
+    text-decoration: none;
+    display: block;
+    margin-bottom: 10px;
+    opacity: 0.85;
+  }
+
+  footer a:hover {
+    opacity: 1;
+    color: var(--gold-soft);
+  }
+
+  .contact-line {
+    margin: 0 0 10px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .bottom {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-family: ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    color: rgba(253, 246, 232, 0.5);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 900px) {
+    .foot-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,76 @@
+---
+import PlaceholderTag from "../../../shared/components/PlaceholderTag.astro";
+import { timings, location, dressCode } from "../content/visit-info";
+---
+
+<div class="visit-grid">
+  <div class="visit-cell">
+    <span class="eyebrow">Timings</span>
+    <span class="big">{timings.value}</span>
+    <p>
+      Daily opening hours — confirm with temple office; may vary on festival
+      days.
+      {timings.isPlaceholder && <PlaceholderTag />}
+    </p>
+  </div>
+  <div class="visit-cell">
+    <span class="eyebrow">Location</span>
+    <span class="big">{location.value}</span>
+    <p>
+      Full address and directions pending — map below is a placeholder.
+      {location.isPlaceholder && <PlaceholderTag />}
+    </p>
+  </div>
+  <div class="visit-cell">
+    <span class="eyebrow">Dress Code</span>
+    <span class="big">{dressCode.value}</span>
+    <p>
+      Guidance on appropriate attire for entry into the sanctum.
+      {dressCode.isPlaceholder && <PlaceholderTag />}
+    </p>
+  </div>
+</div>
+
+<style>
+  .visit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    max-width: 1080px;
+    margin: 0 auto 48px;
+  }
+
+  .visit-cell {
+    background: var(--night-soft);
+    padding: 40px 32px;
+    border-radius: 6px;
+    text-align: center;
+  }
+
+  .visit-cell .eyebrow {
+    display: block;
+    margin-bottom: 18px;
+  }
+
+  .visit-cell .big {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    font-size: 1.9rem;
+    color: var(--gold-soft);
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .visit-cell p {
+    font-family: var(--font-body);
+    margin: 0;
+    color: var(--on-dark-dim);
+    font-size: 0.92rem;
+  }
+
+  @media (max-width: 900px) {
+    .visit-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

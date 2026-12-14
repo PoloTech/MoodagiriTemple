@@ -1,0 +1,120 @@
+---
+import PlaceholderTag from "../../../shared/components/PlaceholderTag.astro";
+import { render, type CollectionEntry } from "astro:content";
+
+interface Props {
+  entry: CollectionEntry<"history">;
+  washVariant: 1 | 2 | 3;
+}
+
+const { entry, washVariant } = Astro.props;
+const { title, timeReference, isPlaceholder } = entry.data;
+const { Content } = await render(entry);
+---
+
+<div class="history-feature">
+  <div class={`history-photo photo-wash-${washVariant}`}>
+    <span class="frame-note">photo placeholder</span>
+  </div>
+  <div class="history-text">
+    <span class="eyebrow">{timeReference}</span>
+    <h3>
+      {title}
+      {isPlaceholder && <PlaceholderTag />}
+    </h3>
+    <div class="body-copy">
+      <Content />
+    </div>
+  </div>
+</div>
+
+<style>
+  .history-feature {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    align-items: center;
+    margin-bottom: 110px;
+  }
+
+  .history-feature:nth-child(even) {
+    direction: rtl;
+  }
+
+  .history-feature:nth-child(even) > * {
+    direction: ltr;
+  }
+
+  .history-feature:last-child {
+    margin-bottom: 0;
+  }
+
+  .history-photo {
+    aspect-ratio: 4 / 5;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -20px var(--shadow);
+  }
+
+  .history-photo .frame-note {
+    position: absolute;
+    bottom: 14px;
+    right: 14px;
+    font-family: ui-monospace, monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.05em;
+    color: rgba(255, 255, 255, 0.75);
+    background: rgba(0, 0, 0, 0.4);
+    padding: 3px 8px;
+  }
+
+  .photo-wash-1 {
+    background: radial-gradient(
+      circle at 30% 20%,
+      var(--saffron),
+      var(--crimson-deep) 60%,
+      var(--night) 100%
+    );
+  }
+  .photo-wash-2 {
+    background: radial-gradient(
+      circle at 70% 30%,
+      var(--gold),
+      var(--crimson) 55%,
+      var(--night) 100%
+    );
+  }
+  .photo-wash-3 {
+    background: radial-gradient(
+      circle at 50% 80%,
+      var(--crimson),
+      var(--night) 75%
+    );
+  }
+
+  .history-text .eyebrow {
+    margin-bottom: 18px;
+    display: block;
+  }
+
+  .history-text h3 {
+    font-size: 2rem;
+    margin: 0 0 18px;
+  }
+
+  .history-text .body-copy :global(p) {
+    font-family: var(--font-body);
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+    max-width: 46ch;
+    margin: 0;
+  }
+
+  @media (max-width: 900px) {
+    .history-feature {
+      grid-template-columns: 1fr;
+      direction: ltr !important;
+    }
+  }
+</style>

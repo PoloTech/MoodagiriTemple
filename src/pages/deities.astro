@@ -1,0 +1,42 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../shared/components/Layout.astro";
+import DeityCard from "../features/deities/components/DeityCard.astro";
+
+const entries = (await getCollection("deities")).sort(
+  (a, b) => a.data.sortOrder - b.data.sortOrder,
+);
+const washVariants = ["a", "b", "c"] as const;
+---
+
+<Layout
+  title="Deities"
+  description="The presiding deity and sanctum of Moodagiri Temple."
+>
+  <section class="page-section alt-bg" id="deities">
+    <div class="section-inner">
+      <div class="section-head">
+        <span class="eyebrow">Deities</span>
+        <h2 class="reveal">The divine presence within</h2>
+      </div>
+      <div class="deity-grid">
+        {entries.map((entry, index) => (
+          <div class="reveal">
+            <DeityCard
+              entry={entry}
+              washVariant={washVariants[index % washVariants.length]}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .deity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 32px;
+  }
+</style>
