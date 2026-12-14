@@ -15,6 +15,11 @@
   --line: rgba(51, 32, 26, 0.14);
   --shadow: rgba(43, 19, 15, 0.4);
 
+  /* Always-light text for surfaces that stay dark in both themes (nav, footer,
+     hero, dark-toned cards) — must NOT flip with light/dark mode. */
+  --on-dark: #fef8ec;
+  --on-dark-dim: #f7e9c8;
+
   --font-display:
     Didot, "Big Caslon", "Bodoni MT", "Hoefler Text", "Iowan Old Style",
     "Noto Serif Display", serif;
@@ -138,8 +143,8 @@ button:focus-visible,
 }
 
 .btn-ghost {
-  border-color: var(--cream);
-  color: var(--cream);
+  border-color: var(--on-dark);
+  color: var(--on-dark);
   background: transparent;
 }
 
@@ -190,7 +195,7 @@ button:focus-visible,
 
 .page-section.alt-bg {
   background: var(--night);
-  color: var(--cream);
+  color: var(--on-dark);
 }
 
 .page-section.alt-bg .eyebrow {
@@ -199,7 +204,7 @@ button:focus-visible,
 
 .page-section.alt-bg h2,
 .page-section.alt-bg h3 {
-  color: var(--cream);
+  color: var(--on-dark);
 }
 
 @media (max-width: 900px) {
