@@ -1,19 +1,23 @@
 ---
 import { render, type CollectionEntry } from "astro:content";
+import PlaceholderTag from "../../../shared/components/PlaceholderTag.astro";
 
 interface Props {
   entry: CollectionEntry<"events">;
 }
 
 const { entry } = Astro.props;
-const { title, monthReference, category } = entry.data;
+const { title, monthReference, category, isPlaceholder } = entry.data;
 const { Content } = await render(entry);
 ---
 
 <div class="event-row">
   <div class="month">{monthReference}</div>
   <div>
-    <h3>{title}</h3>
+    <h3>
+      {title}
+      {isPlaceholder && <PlaceholderTag />}
+    </h3>
     <div class="body-copy">
       <Content />
     </div>

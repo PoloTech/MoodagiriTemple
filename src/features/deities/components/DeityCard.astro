@@ -1,5 +1,6 @@
 ---
 import { render, type CollectionEntry } from "astro:content";
+import PlaceholderTag from "../../../shared/components/PlaceholderTag.astro";
 
 interface Props {
   entry: CollectionEntry<"deities">;
@@ -7,7 +8,7 @@ interface Props {
 }
 
 const { entry, washVariant } = Astro.props;
-const { name, role, ritualInfo } = entry.data;
+const { name, role, ritualInfo, isPlaceholder } = entry.data;
 const { Content } = await render(entry);
 ---
 
@@ -16,7 +17,10 @@ const { Content } = await render(entry);
   <div class="card-fade"></div>
   <div class="card-content">
     <span class="eyebrow">{role}</span>
-    <h3>{name}</h3>
+    <h3>
+      {name}
+      {isPlaceholder && <PlaceholderTag />}
+    </h3>
     <div class="body-copy">
       <Content />
     </div>

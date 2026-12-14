@@ -195,10 +195,11 @@ Defined as CSS custom properties, light and dark variants both designed
 | `--saffron` | `#EF7B1F` | `#F2954F` | Primary warm accent — dominant in hero/gradients |
 | `--gold` | `#EFB83D` | `#F3C457` | CTA buttons, highlight accents, active states |
 | `--gold-soft` | `#F6D27A` | `#F7D788` | Eyebrows/labels on dark backgrounds |
-| `--cream` | `#FEF8EC` | `#1A0E0A` | Light section background / page base |
-| `--cream-dim` | `#F7E9C8` | `#26140F` | Secondary light surface, muted body text on dark |
+| `--cream` | `#FEF8EC` | `#1A0E0A` | Light section background / page base (flips with theme) |
 | `--ink` | `#33201A` | `#F8EBDD` | Primary text |
 | `--ink-soft` | `#6B4B3C` | `#D9B298` | Secondary/muted text |
+| `--on-dark` | `#FEF8EC` (both themes) | — | Text on surfaces that stay dark in both themes (nav, footer, hero, dark-toned cards) — does NOT flip with theme |
+| `--on-dark-dim` | `#F7E9C8` (both themes) | — | Muted variant of `--on-dark` for the same always-dark surfaces |
 
 Saffron and gold are intentionally the dominant warm notes; crimson/night
 are used for depth and grounding rather than dominating the palette (first
