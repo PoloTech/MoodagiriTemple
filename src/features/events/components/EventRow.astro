@@ -1,0 +1,84 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+
+interface Props {
+  entry: CollectionEntry<"events">;
+}
+
+const { entry } = Astro.props;
+const { title, monthReference, category } = entry.data;
+const { Content } = await render(entry);
+---
+
+<div class="event-row">
+  <div class="month">{monthReference}</div>
+  <div>
+    <h3>{title}</h3>
+    <div class="body-copy">
+      <Content />
+    </div>
+  </div>
+  <span class={`badge badge-${category.toLowerCase()}`}>{category}</span>
+</div>
+
+<style>
+  .event-row {
+    display: grid;
+    grid-template-columns: 140px 1fr auto;
+    gap: 28px;
+    align-items: center;
+    padding: 32px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .event-row:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .month {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--crimson);
+  }
+
+  .event-row h3 {
+    margin: 0 0 6px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    font-family: var(--font-body);
+  }
+
+  .body-copy :global(p) {
+    font-family: var(--font-body);
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+  }
+
+  .badge {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--night);
+    background: linear-gradient(135deg, var(--gold), var(--saffron));
+    padding: 6px 14px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .badge-recurring {
+    background: none;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+  }
+
+  @media (max-width: 600px) {
+    .event-row {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+  }
+</style>

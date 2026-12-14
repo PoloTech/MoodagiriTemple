@@ -1,0 +1,33 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../shared/components/Layout.astro";
+import HistoryFeature from "../features/history/components/HistoryFeature.astro";
+
+const entries = (await getCollection("history")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const washVariants = [1, 2, 3] as const;
+---
+
+<Layout
+  title="History"
+  description="The founding story and historical development of Moodagiri Temple."
+>
+  <section class="page-section" id="history">
+    <div class="section-inner">
+      <div class="section-head">
+        <span class="eyebrow">Our Story</span>
+        <h2 class="reveal">Centuries of faith, carried forward</h2>
+      </div>
+
+      {entries.map((entry, index) => (
+        <div class="reveal">
+          <HistoryFeature
+            entry={entry}
+            washVariant={washVariants[index % washVariants.length]}
+          />
+        </div>
+      ))}
+    </div>
+  </section>
+</Layout>

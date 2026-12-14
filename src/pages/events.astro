@@ -1,0 +1,39 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../shared/components/Layout.astro";
+import EventRow from "../features/events/components/EventRow.astro";
+
+const entries = (await getCollection("events")).sort(
+  (a, b) => a.data.sortOrder - b.data.sortOrder,
+);
+---
+
+<Layout
+  title="Events"
+  description="Festivals and recurring observances at Moodagiri Temple."
+>
+  <section class="page-section" id="events">
+    <div class="section-inner">
+      <div class="section-head">
+        <span class="eyebrow">Festivals</span>
+        <h2 class="reveal">A year of celebration</h2>
+      </div>
+      <div class="events-list">
+        {entries.map((entry) => (
+          <div class="reveal">
+            <EventRow entry={entry} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .events-list {
+    display: flex;
+    flex-direction: column;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+</style>

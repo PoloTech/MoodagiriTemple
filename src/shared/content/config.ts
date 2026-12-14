@@ -1,8 +1,8 @@
-import { defineCollection, z } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { defineCollection, z } from "astro:content";
+import { glob } from "astro/loaders";
 
 const history = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/features/history/content' }),
+  loader: glob({ pattern: "**/*.md", base: "./src/features/history/content" }),
   schema: z.object({
     title: z.string(),
     timeReference: z.string(),
@@ -13,18 +13,18 @@ const history = defineCollection({
 });
 
 const events = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/features/events/content' }),
+  loader: glob({ pattern: "**/*.md", base: "./src/features/events/content" }),
   schema: z.object({
     title: z.string(),
     monthReference: z.string(),
-    category: z.enum(['Major', 'Recurring', 'Annual']),
+    category: z.enum(["Major", "Recurring", "Annual"]),
     sortOrder: z.number(),
     isPlaceholder: z.boolean().default(false),
   }),
 });
 
 const deities = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/features/deities/content' }),
+  loader: glob({ pattern: "**/*.md", base: "./src/features/deities/content" }),
   schema: z.object({
     name: z.string(),
     role: z.string(),

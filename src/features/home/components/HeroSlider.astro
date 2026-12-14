@@ -1,0 +1,392 @@
+---
+const slides = [
+  { label: "slide 1/3 — dusk gopuram, photo placeholder" },
+  { label: "slide 2/3 — golden sanctum light, photo placeholder" },
+  { label: "slide 3/3 — festival procession, photo placeholder" },
+];
+---
+
+<header class="hero" id="home">
+  <div class="hero-slides">
+    {slides.map((slide) => (
+      <div class="hero-slide">
+        <div class="wash" />
+        <span class="frame-tag">{slide.label}</span>
+      </div>
+    ))}
+  </div>
+  <div class="hero-silhouette">
+    <svg
+      viewBox="0 0 1200 500"
+      preserveAspectRatio="xMidYMax slice"
+      aria-hidden="true"
+    >
+      <rect class="glow" x="500" y="60" width="200" height="440"></rect>
+      <polygon class="tower" points="600,40 680,160 520,160"></polygon>
+      <rect class="tower" x="540" y="150" width="120" height="60"></rect>
+      <polygon class="tower" points="600,100 660,180 540,180"></polygon>
+      <rect class="tower" x="500" y="190" width="200" height="310"></rect>
+      <rect class="tower" x="420" y="340" width="60" height="160"></rect>
+      <rect class="tower" x="720" y="340" width="60" height="160"></rect>
+      <rect class="tower" x="300" y="400" width="80" height="100"></rect>
+      <rect class="tower" x="820" y="400" width="80" height="100"></rect>
+    </svg>
+  </div>
+  <div class="slide-dots" role="presentation">
+    {slides.map(() => (
+      <span class="dot" />
+    ))}
+  </div>
+  <div class="hero-copy">
+    <span class="eyebrow">Moodagiri Temple</span>
+    <h1>
+      Where devotion meets <em>eternity</em>
+    </h1>
+    <p class="lede">
+      Rising above the hills, Moodagiri Temple has drawn pilgrims for
+      generations — a grand sanctuary of light, ritual, and unbroken faith.
+    </p>
+    <div class="hero-actions">
+      <a href="/visit" class="btn btn-primary">
+        Plan Your Visit
+      </a>
+      <a href="/history" class="btn btn-ghost">
+        Our Story
+      </a>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <span class="line"></span>
+  </div>
+</header>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background: var(--night);
+  }
+
+  .hero-slides {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    animation: slideshow 15s infinite;
+  }
+
+  .hero-slide:nth-child(1) {
+    animation-delay: 0s;
+  }
+  .hero-slide:nth-child(2) {
+    animation-delay: 5s;
+  }
+  .hero-slide:nth-child(3) {
+    animation-delay: 10s;
+  }
+
+  @keyframes slideshow {
+    0% {
+      opacity: 0;
+    }
+    4% {
+      opacity: 1;
+    }
+    30% {
+      opacity: 1;
+    }
+    36% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  .hero-slide .wash {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero-slide:nth-child(1) .wash {
+    background:
+      radial-gradient(
+        ellipse 110% 65% at 50% 0%,
+        rgba(239, 123, 31, 0.6),
+        transparent 62%
+      ),
+      radial-gradient(
+        ellipse 85% 55% at 75% 100%,
+        rgba(196, 42, 46, 0.55),
+        transparent 70%
+      ),
+      linear-gradient(
+        180deg,
+        var(--night-soft) 0%,
+        var(--crimson-deep) 60%,
+        var(--night) 100%
+      );
+  }
+
+  .hero-slide:nth-child(2) .wash {
+    background:
+      radial-gradient(
+        ellipse 100% 60% at 30% 10%,
+        rgba(239, 184, 61, 0.55),
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse 90% 60% at 70% 95%,
+        rgba(239, 123, 31, 0.5),
+        transparent 68%
+      ),
+      linear-gradient(
+        180deg,
+        var(--night-soft) 0%,
+        var(--saffron) 80%,
+        var(--night) 140%
+      );
+  }
+
+  .hero-slide:nth-child(3) .wash {
+    background:
+      radial-gradient(
+        ellipse 110% 65% at 70% 5%,
+        rgba(196, 42, 46, 0.6),
+        transparent 62%
+      ),
+      radial-gradient(
+        ellipse 90% 55% at 25% 100%,
+        rgba(239, 184, 61, 0.45),
+        transparent 68%
+      ),
+      linear-gradient(
+        180deg,
+        var(--night-soft) 0%,
+        var(--crimson) 60%,
+        var(--night) 100%
+      );
+  }
+
+  .hero-slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(
+        circle at 15% 85%,
+        rgba(246, 210, 122, 0.4),
+        transparent 35%
+      ),
+      radial-gradient(
+        circle at 85% 75%,
+        rgba(246, 210, 122, 0.28),
+        transparent 40%
+      );
+    mix-blend-mode: screen;
+  }
+
+  .hero-slide .frame-tag {
+    position: absolute;
+    top: 100px;
+    right: 24px;
+    font-family: ui-monospace, monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    color: var(--gold-soft);
+    background: rgba(0, 0, 0, 0.35);
+    padding: 4px 10px;
+    border: 1px dashed rgba(246, 210, 122, 0.5);
+    z-index: 5;
+  }
+
+  .hero-silhouette {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 56%;
+    opacity: 0.85;
+    z-index: 2;
+  }
+
+  .hero-silhouette svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .hero-silhouette .tower {
+    fill: var(--night);
+  }
+
+  .hero-silhouette .glow {
+    fill: var(--gold);
+    opacity: 0.16;
+  }
+
+  .slide-dots {
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+  }
+
+  .slide-dots .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(254, 248, 236, 0.35);
+    animation: dotcycle 15s infinite;
+  }
+
+  .slide-dots .dot:nth-child(1) {
+    animation-delay: 0s;
+  }
+  .slide-dots .dot:nth-child(2) {
+    animation-delay: 5s;
+  }
+  .slide-dots .dot:nth-child(3) {
+    animation-delay: 10s;
+  }
+
+  @keyframes dotcycle {
+    0%,
+    100% {
+      background: rgba(254, 248, 236, 0.35);
+      width: 7px;
+    }
+    4%,
+    30% {
+      background: var(--gold);
+      width: 22px;
+      border-radius: 4px;
+    }
+    36% {
+      background: rgba(254, 248, 236, 0.35);
+      width: 7px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-slide {
+      animation: none;
+      opacity: 0;
+    }
+    .hero-slide:first-child {
+      opacity: 1;
+    }
+    .slide-dots .dot {
+      animation: none;
+    }
+    .slide-dots .dot:first-child {
+      background: var(--gold);
+      width: 22px;
+      border-radius: 4px;
+    }
+  }
+
+  .hero-copy {
+    position: relative;
+    z-index: 10;
+    padding: 0 56px 10vh;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    text-align: center;
+    color: var(--cream);
+  }
+
+  .hero-copy .eyebrow {
+    display: block;
+    margin-bottom: 22px;
+    color: var(--gold-soft);
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(3.2rem, 8vw, 6.4rem);
+    line-height: 1.02;
+    margin: 0 0 28px;
+    color: var(--cream);
+    text-shadow:
+      0 2px 2px rgba(0, 0, 0, 0.35),
+      0 12px 46px rgba(0, 0, 0, 0.5);
+  }
+
+  .hero-copy h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-copy p.lede {
+    font-family: var(--font-body);
+    font-size: 1.25rem;
+    color: var(--cream-dim);
+    max-width: 56ch;
+    margin: 0 auto 40px;
+    opacity: 0.92;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    z-index: 10;
+  }
+
+  .scroll-cue .line {
+    width: 1px;
+    height: 36px;
+    background: linear-gradient(var(--gold), transparent);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 0.4;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-cue .line {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .hero-copy {
+      padding: 0 28px 8vh;
+    }
+  }
+</style>

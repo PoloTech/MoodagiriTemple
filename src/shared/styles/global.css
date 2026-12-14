@@ -16,13 +16,14 @@
   --shadow: rgba(43, 19, 15, 0.4);
 
   --font-display:
-    Didot, 'Big Caslon', 'Bodoni MT', 'Hoefler Text', 'Iowan Old Style', 'Noto Serif Display', serif;
-  --font-body: 'Avenir Next', 'Segoe UI', -apple-system, sans-serif;
+    Didot, "Big Caslon", "Bodoni MT", "Hoefler Text", "Iowan Old Style",
+    "Noto Serif Display", serif;
+  --font-body: "Avenir Next", "Segoe UI", -apple-system, sans-serif;
 
   color-scheme: light dark;
 }
 
-:root[data-theme='dark'] {
+:root[data-theme="dark"] {
   --night: #140907;
   --night-soft: #241210;
   --crimson: #e8536e;
@@ -39,7 +40,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
+  :root:not([data-theme="light"]) {
     --night: #140907;
     --night-soft: #241210;
     --crimson: #e8536e;

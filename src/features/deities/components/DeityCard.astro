@@ -1,0 +1,112 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+
+interface Props {
+  entry: CollectionEntry<"deities">;
+  washVariant: "a" | "b" | "c";
+}
+
+const { entry, washVariant } = Astro.props;
+const { name, role, ritualInfo } = entry.data;
+const { Content } = await render(entry);
+---
+
+<div class="deity-card">
+  <div class={`wash wash-${washVariant}`}></div>
+  <div class="card-fade"></div>
+  <div class="card-content">
+    <span class="eyebrow">{role}</span>
+    <h3>{name}</h3>
+    <div class="body-copy">
+      <Content />
+    </div>
+    <p class="ritual-info">{ritualInfo}</p>
+  </div>
+</div>
+
+<style>
+  .deity-card {
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    display: flex;
+    align-items: flex-end;
+    box-shadow: 0 24px 50px -16px rgba(0, 0, 0, 0.6);
+    background: var(--night);
+  }
+
+  .wash {
+    position: absolute;
+    inset: 0;
+  }
+
+  .wash-a {
+    background: radial-gradient(
+      circle at 50% 10%,
+      var(--gold),
+      var(--crimson-deep) 65%,
+      var(--night) 100%
+    );
+  }
+  .wash-b {
+    background: radial-gradient(
+      circle at 50% 10%,
+      var(--saffron),
+      var(--night) 80%
+    );
+  }
+  .wash-c {
+    background: radial-gradient(
+      circle at 50% 10%,
+      var(--crimson),
+      var(--crimson-deep) 50%,
+      var(--night) 100%
+    );
+  }
+
+  .card-fade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      transparent 40%,
+      rgba(14, 6, 7, 0.92) 100%
+    );
+  }
+
+  .card-content {
+    position: relative;
+    z-index: 2;
+    padding: 32px;
+    color: var(--cream);
+  }
+
+  .card-content .eyebrow {
+    color: var(--gold-soft);
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .card-content h3 {
+    margin: 0 0 10px;
+    font-size: 1.5rem;
+    color: var(--cream);
+  }
+
+  .body-copy :global(p) {
+    font-family: var(--font-body);
+    margin: 0 0 10px;
+    color: var(--cream-dim);
+    font-size: 0.95rem;
+  }
+
+  .ritual-info {
+    font-family: ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin: 0;
+  }
+</style>

@@ -1,1 +1,1 @@
-export { collections } from './shared/content/config';
+export { collections } from "./shared/content/config";
