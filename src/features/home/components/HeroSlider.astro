@@ -1,4 +1,6 @@
 ---
+import { withBase } from "../../../shared/base-path";
+
 const slides = [
   { label: "slide 1/3 — dusk gopuram, photo placeholder" },
   { label: "slide 2/3 — golden sanctum light, photo placeholder" },
@@ -47,10 +49,10 @@ const slides = [
       generations — a grand sanctuary of light, ritual, and unbroken faith.
     </p>
     <div class="hero-actions">
-      <a href="/visit" class="btn btn-primary">
+      <a href={withBase("visit")} class="btn btn-primary">
         Plan Your Visit
       </a>
-      <a href="/history" class="btn btn-ghost">
+      <a href={withBase("history")} class="btn btn-ghost">
         Our Story
       </a>
     </div>

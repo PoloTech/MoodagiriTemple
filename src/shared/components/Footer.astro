@@ -5,6 +5,7 @@ import {
   email,
   address,
 } from "../../features/visit-info/content/visit-info";
+import { withBase } from "../base-path";
 ---
 
 <footer>
@@ -18,10 +19,10 @@ import {
     </div>
     <div>
       <h4>Explore</h4>
-      <a href="/history">History</a>
-      <a href="/deities">Deities</a>
-      <a href="/events">Events</a>
-      <a href="/visit">Visit Info</a>
+      <a href={withBase("history")}>History</a>
+      <a href={withBase("deities")}>Deities</a>
+      <a href={withBase("events")}>Events</a>
+      <a href={withBase("visit")}>Visit Info</a>
     </div>
     <div>
       <h4>Contact</h4>

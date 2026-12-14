@@ -1,4 +1,6 @@
 ---
+import { withBase } from "../base-path";
+
 interface Props {
   transparent?: boolean;
 }
@@ -6,18 +8,20 @@ interface Props {
 const { transparent = false } = Astro.props;
 
 const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/history", label: "History" },
-  { href: "/deities", label: "Deities" },
-  { href: "/events", label: "Events" },
-  { href: "/visit", label: "Visit" },
+  { href: withBase(), label: "Home" },
+  { href: withBase("history"), label: "History" },
+  { href: withBase("deities"), label: "Deities" },
+  { href: withBase("events"), label: "Events" },
+  { href: withBase("visit"), label: "Visit" },
 ];
 
-const currentPath = Astro.url.pathname;
+const normalize = (path: string) =>
+  path.length > 1 ? path.replace(/\/$/, "") : path;
+const currentPath = normalize(Astro.url.pathname);
 ---
 
 <nav class="site-nav" class:list={[{ "site-nav--transparent": transparent }]}>
-  <a class="brand" href="/">
+  <a class="brand" href={withBase()}>
     <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
       <path d="M20 4 L26 16 L34 16 L28 24 L31 36 L20 29 L9 36 L12 24 L6 16 L14 16 Z"></path>
     </svg>
@@ -40,7 +44,9 @@ const currentPath = Astro.url.pathname;
       <li>
         <a
           href={link.href}
-          aria-current={currentPath === link.href ? "page" : undefined}
+          aria-current={
+            currentPath === normalize(link.href) ? "page" : undefined
+          }
         >
           {link.label}
         </a>
