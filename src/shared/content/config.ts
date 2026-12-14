@@ -8,7 +8,6 @@ const history = defineCollection({
     timeReference: z.string(),
     order: z.number(),
     isPlaceholder: z.boolean().default(false),
-    image: z.string().optional(),
   }),
 });
 

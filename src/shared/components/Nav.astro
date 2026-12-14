@@ -1,4 +1,10 @@
 ---
+interface Props {
+  transparent?: boolean;
+}
+
+const { transparent = false } = Astro.props;
+
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/history", label: "History" },
@@ -10,7 +16,7 @@ const navLinks = [
 const currentPath = Astro.url.pathname;
 ---
 
-<nav class="site-nav">
+<nav class="site-nav" class:list={[{ "site-nav--transparent": transparent }]}>
   <a class="brand" href="/">
     <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
       <path d="M20 4 L26 16 L34 16 L28 24 L31 36 L20 29 L9 36 L12 24 L6 16 L14 16 Z"></path>
@@ -57,9 +63,9 @@ const currentPath = Astro.url.pathname;
     background: var(--night);
   }
 
-  /* On the home page the hero is dark at the top already — let the nav blend
-     into it instead of drawing a visible seam. */
-  :global(body:has(.hero)) .site-nav {
+  /* On pages with a full-bleed hero, the hero is already dark at the top —
+     let the nav blend into it instead of drawing a visible seam. */
+  .site-nav--transparent {
     position: absolute;
     background: transparent;
   }

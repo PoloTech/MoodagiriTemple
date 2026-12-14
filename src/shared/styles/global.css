@@ -9,14 +9,15 @@
   --gold: #efb83d;
   --gold-soft: #f6d27a;
   --cream: #fef8ec;
-  --cream-dim: #f7e9c8;
   --ink: #33201a;
   --ink-soft: #6b4b3c;
   --line: rgba(51, 32, 26, 0.14);
   --shadow: rgba(43, 19, 15, 0.4);
 
   /* Always-light text for surfaces that stay dark in both themes (nav, footer,
-     hero, dark-toned cards) — must NOT flip with light/dark mode. */
+     hero, dark-toned cards) — must NOT flip with light/dark mode, so these
+     are declared only here in :root, never overridden in the dark-theme
+     blocks below. They intentionally share --cream's light-mode values. */
   --on-dark: #fef8ec;
   --on-dark-dim: #f7e9c8;
 
@@ -37,7 +38,6 @@
   --gold: #f3c457;
   --gold-soft: #f7d788;
   --cream: #1a0e0a;
-  --cream-dim: #26140f;
   --ink: #f8ebdd;
   --ink-soft: #d9b298;
   --line: rgba(248, 235, 221, 0.14);
@@ -54,7 +54,6 @@
     --gold: #f3c457;
     --gold-soft: #f7d788;
     --cream: #1a0e0a;
-    --cream-dim: #26140f;
     --ink: #f8ebdd;
     --ink-soft: #d9b298;
     --line: rgba(248, 235, 221, 0.14);

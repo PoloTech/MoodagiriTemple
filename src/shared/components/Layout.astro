@@ -6,9 +6,12 @@ import Footer from "./Footer.astro";
 interface Props {
   title: string;
   description: string;
+  /** Pages that open with a full-bleed hero (e.g. Home) want a nav that blends
+   * into it instead of drawing a visible seam. */
+  heroPage?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, heroPage = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -21,7 +24,7 @@ const { title, description } = Astro.props;
     <title>{title} · Moodagiri Temple</title>
   </head>
   <body>
-    <Nav />
+    <Nav transparent={heroPage} />
     <slot />
     <Footer />
   </body>

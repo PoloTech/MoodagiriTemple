@@ -244,10 +244,12 @@ const slides = [
   }
 
   .slide-dots .dot {
-    width: 7px;
+    width: 22px;
     height: 7px;
-    border-radius: 50%;
+    border-radius: 4px;
     background: rgba(254, 248, 236, 0.35);
+    transform: scaleX(0.318);
+    transform-origin: left center;
     animation: dotcycle 15s infinite;
   }
 
@@ -265,17 +267,16 @@ const slides = [
     0%,
     100% {
       background: rgba(254, 248, 236, 0.35);
-      width: 7px;
+      transform: scaleX(0.318);
     }
     4%,
     30% {
       background: var(--gold);
-      width: 22px;
-      border-radius: 4px;
+      transform: scaleX(1);
     }
     36% {
       background: rgba(254, 248, 236, 0.35);
-      width: 7px;
+      transform: scaleX(0.318);
     }
   }
 
@@ -292,8 +293,7 @@ const slides = [
     }
     .slide-dots .dot:first-child {
       background: var(--gold);
-      width: 22px;
-      border-radius: 4px;
+      transform: scaleX(1);
     }
   }
 
