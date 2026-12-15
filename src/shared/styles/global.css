@@ -1,14 +1,16 @@
 /* Design tokens — approved palette/type from openspec/changes/add-temple-website-v1/design.md */
 
 :root {
-  --night: #2b130f;
+  --night: #1e0e0b;
   --night-soft: #3d1d15;
   --crimson: #c42a2e;
   --crimson-deep: #8a1f1a;
   --saffron: #ef7b1f;
-  --gold: #efb83d;
+  --gold: #d9a23c;
   --gold-soft: #f6d27a;
   --cream: #fef8ec;
+  --sandstone: #f3e7d3;
+  --charcoal-plum: #2f1b1a;
   --ink: #33201a;
   --ink-soft: #6b4b3c;
   --line: rgba(51, 32, 26, 0.14);
@@ -21,23 +23,23 @@
   --on-dark: #fef8ec;
   --on-dark-dim: #f7e9c8;
 
-  --font-display:
-    Didot, "Big Caslon", "Bodoni MT", "Hoefler Text", "Iowan Old Style",
-    "Noto Serif Display", serif;
-  --font-body: "Avenir Next", "Segoe UI", -apple-system, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Instrument Sans", "Segoe UI", -apple-system, sans-serif;
 
   color-scheme: light dark;
 }
 
 :root[data-theme="dark"] {
-  --night: #140907;
+  --night: #0f0705;
   --night-soft: #241210;
   --crimson: #e8536e;
   --crimson-deep: #c23b4e;
   --saffron: #f2954f;
-  --gold: #f3c457;
+  --gold: #e0a84c;
   --gold-soft: #f7d788;
   --cream: #1a0e0a;
+  --sandstone: #26170f;
+  --charcoal-plum: #231311;
   --ink: #f8ebdd;
   --ink-soft: #d9b298;
   --line: rgba(248, 235, 221, 0.14);
@@ -46,14 +48,16 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --night: #140907;
+    --night: #0f0705;
     --night-soft: #241210;
     --crimson: #e8536e;
     --crimson-deep: #c23b4e;
     --saffron: #f2954f;
-    --gold: #f3c457;
+    --gold: #e0a84c;
     --gold-soft: #f7d788;
     --cream: #1a0e0a;
+    --sandstone: #26170f;
+    --charcoal-plum: #231311;
     --ink: #f8ebdd;
     --ink-soft: #d9b298;
     --line: rgba(248, 235, 221, 0.14);
@@ -99,7 +103,10 @@ h3,
   letter-spacing: 0.22em;
   font-size: 0.74rem;
   font-weight: 700;
-  color: var(--gold);
+  /* Gold text fails contrast on light backgrounds (~1.7:1) — default to a
+     safe color here; dark-surface contexts (.alt-bg, on-dark components)
+     opt into gold explicitly below. */
+  color: var(--crimson-deep);
 }
 
 a {
