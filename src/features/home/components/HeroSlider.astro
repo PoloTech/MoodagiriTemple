@@ -8,10 +8,10 @@ const slides = [
 ];
 ---
 
-<header class="hero" id="home">
+<header class="hero" id="home" data-hero-slider>
   <div class="hero-slides">
-    {slides.map((slide) => (
-      <div class="hero-slide">
+    {slides.map((slide, index) => (
+      <div class="hero-slide" data-slide={index} aria-hidden={index !== 0}>
         <div class="wash" />
         <span class="frame-tag">{slide.label}</span>
       </div>
@@ -37,11 +37,6 @@ const slides = [
       <rect class="tower" x="870" y="400" width="80" height="100"></rect>
     </svg>
   </div>
-  <div class="slide-dots" role="presentation">
-    {slides.map(() => (
-      <span class="dot" />
-    ))}
-  </div>
   <div class="hero-copy">
     <span class="eyebrow">Moodagiri Temple</span>
     <h1>
@@ -59,12 +54,106 @@ const slides = [
         Our Story
       </a>
     </div>
-  </div>
-  <div class="scroll-cue">
-    <span>Scroll</span>
-    <span class="line"></span>
+    <div class="slide-controls">
+      <div class="slide-dots" role="group" aria-label="Hero slides">
+        {slides.map((_, index) => (
+          <button
+            type="button"
+            class="dot"
+            data-slide-button={index}
+            aria-label={`Go to slide ${index + 1}`}
+            aria-current={index === 0 ? "true" : undefined}
+          />
+        ))}
+      </div>
+      <button
+        type="button"
+        class="pause-toggle"
+        data-pause-toggle
+        aria-pressed="false"
+      >
+        <span class="pause-icon" aria-hidden="true"></span>
+        <span class="pause-label">Pause slideshow</span>
+      </button>
+    </div>
   </div>
 </header>
+
+<script>
+  function initHeroSlider(root: HTMLElement) {
+    const slides = Array.from(
+      root.querySelectorAll<HTMLElement>("[data-slide]"),
+    );
+    const dotButtons = Array.from(
+      root.querySelectorAll<HTMLButtonElement>("[data-slide-button]"),
+    );
+    const pauseToggle = root.querySelector<HTMLButtonElement>(
+      "[data-pause-toggle]",
+    );
+    const pauseLabel = pauseToggle?.querySelector(".pause-label");
+    const INTERVAL_MS = 5000;
+
+    let active = 0;
+    let paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let timer: ReturnType<typeof setInterval> | null = null;
+
+    function render() {
+      slides.forEach((slide, i) =>
+        slide.setAttribute("aria-hidden", String(i !== active)),
+      );
+      slides.forEach((slide, i) =>
+        slide.classList.toggle("is-active", i === active),
+      );
+      dotButtons.forEach((dot, i) => {
+        if (i === active) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
+      });
+    }
+
+    function goTo(index: number) {
+      active = (index + slides.length) % slides.length;
+      render();
+    }
+
+    function start() {
+      stop();
+      if (paused) return;
+      timer = setInterval(() => goTo(active + 1), INTERVAL_MS);
+    }
+
+    function stop() {
+      if (timer) clearInterval(timer);
+      timer = null;
+    }
+
+    function setPaused(next: boolean) {
+      paused = next;
+      pauseToggle?.setAttribute("aria-pressed", String(paused));
+      if (pauseLabel)
+        pauseLabel.textContent = paused
+          ? "Resume slideshow"
+          : "Pause slideshow";
+      root.classList.toggle("is-paused", paused);
+      if (paused) stop();
+      else start();
+    }
+
+    dotButtons.forEach((dot, i) =>
+      dot.addEventListener("click", () => {
+        goTo(i);
+        start();
+      }),
+    );
+    pauseToggle?.addEventListener("click", () => setPaused(!paused));
+
+    render();
+    setPaused(paused);
+  }
+
+  document
+    .querySelectorAll<HTMLElement>("[data-hero-slider]")
+    .forEach(initHeroSlider);
+</script>
 
 <style>
   .hero {
@@ -85,35 +174,11 @@ const slides = [
     position: absolute;
     inset: 0;
     opacity: 0;
-    animation: slideshow 15s infinite;
+    transition: opacity 0.6s ease;
   }
 
-  .hero-slide:nth-child(1) {
-    animation-delay: 0s;
-  }
-  .hero-slide:nth-child(2) {
-    animation-delay: 5s;
-  }
-  .hero-slide:nth-child(3) {
-    animation-delay: 10s;
-  }
-
-  @keyframes slideshow {
-    0% {
-      opacity: 0;
-    }
-    4% {
-      opacity: 1;
-    }
-    30% {
-      opacity: 1;
-    }
-    36% {
-      opacity: 0;
-    }
-    100% {
-      opacity: 0;
-    }
+  .hero-slide.is-active {
+    opacity: 1;
   }
 
   .hero-slide .wash {
@@ -239,67 +304,99 @@ const slides = [
     opacity: 0.16;
   }
 
+  .slide-controls {
+    margin-top: 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
   .slide-dots {
-    position: absolute;
-    bottom: 100px;
-    left: 50%;
-    transform: translateX(-50%);
     display: flex;
     gap: 10px;
-    z-index: 10;
   }
 
   .slide-dots .dot {
     width: 22px;
     height: 7px;
     border-radius: 4px;
+    border: none;
+    padding: 0;
+    cursor: pointer;
     background: rgba(254, 248, 236, 0.35);
-    transform: scaleX(0.318);
-    transform-origin: left center;
-    animation: dotcycle 15s infinite;
+    transition: background 0.3s ease;
   }
 
-  .slide-dots .dot:nth-child(1) {
-    animation-delay: 0s;
-  }
-  .slide-dots .dot:nth-child(2) {
-    animation-delay: 5s;
-  }
-  .slide-dots .dot:nth-child(3) {
-    animation-delay: 10s;
+  .slide-dots .dot:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
   }
 
-  @keyframes dotcycle {
-    0%,
-    100% {
-      background: rgba(254, 248, 236, 0.35);
-      transform: scaleX(0.318);
-    }
-    4%,
-    30% {
-      background: var(--gold);
-      transform: scaleX(1);
-    }
-    36% {
-      background: rgba(254, 248, 236, 0.35);
-      transform: scaleX(0.318);
-    }
+  .slide-dots .dot[aria-current="true"] {
+    background: var(--gold);
+  }
+
+  .pause-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(254, 248, 236, 0.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    cursor: pointer;
+    color: var(--on-dark);
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+  }
+
+  .pause-toggle:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  .pause-icon {
+    width: 10px;
+    height: 10px;
+    display: inline-block;
+    position: relative;
+  }
+
+  .pause-icon::before,
+  .pause-icon::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 3px;
+    height: 10px;
+    background: var(--on-dark);
+  }
+
+  .pause-icon::before {
+    left: 1px;
+  }
+  .pause-icon::after {
+    right: 1px;
+  }
+
+  [aria-pressed="true"] .pause-icon::before,
+  [aria-pressed="true"] .pause-icon::after {
+    display: none;
+  }
+
+  [aria-pressed="true"] .pause-icon {
+    width: 0;
+    height: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 8px solid var(--on-dark);
   }
 
   @media (prefers-reduced-motion: reduce) {
     .hero-slide {
-      animation: none;
-      opacity: 0;
-    }
-    .hero-slide:first-child {
-      opacity: 1;
-    }
-    .slide-dots .dot {
-      animation: none;
-    }
-    .slide-dots .dot:first-child {
-      background: var(--gold);
-      transform: scaleX(1);
+      transition: none;
     }
   }
 
@@ -348,46 +445,6 @@ const slides = [
     display: flex;
     gap: 20px;
     justify-content: center;
-  }
-
-  .scroll-cue {
-    position: absolute;
-    bottom: 36px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--font-body);
-    font-size: 0.68rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--gold-soft);
-    z-index: 10;
-  }
-
-  .scroll-cue .line {
-    width: 1px;
-    height: 36px;
-    background: linear-gradient(var(--gold), transparent);
-    animation: pulse 2.4s ease-in-out infinite;
-  }
-
-  @keyframes pulse {
-    0%,
-    100% {
-      opacity: 0.4;
-    }
-    50% {
-      opacity: 1;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .scroll-cue .line {
-      animation: none;
-    }
   }
 
   @media (max-width: 900px) {
