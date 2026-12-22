@@ -10,7 +10,6 @@
   --night-soft: #70252d;
   --crimson: #8b252b;
   --crimson-deep: #5e1a1f;
-  --saffron: #8b252b;
   --gold: #c29a51;
   --gold-soft: #d9bc85;
   --cream: #f3ebdd;
@@ -43,7 +42,6 @@
   --night-soft: #4a1920;
   --crimson: #a84750;
   --crimson-deep: #7a2831;
-  --saffron: #a84750;
   --gold: #cfa968;
   --gold-soft: #e2c48f;
   --cream: #1a110d;
@@ -62,7 +60,6 @@
     --night-soft: #4a1920;
     --crimson: #a84750;
     --crimson-deep: #7a2831;
-    --saffron: #a84750;
     --gold: #cfa968;
     --gold-soft: #e2c48f;
     --cream: #1a110d;
@@ -135,8 +132,15 @@ a:focus-visible,
 button:focus-visible,
 .btn:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 3px;
+  /* A single gold outline fails WCAG non-text contrast (~2.2:1) against
+     light backgrounds, though it reads fine on dark ones. Pairing a dark
+     outline with a light box-shadow ring (or vice versa isn't needed since
+     at least one of the two always contrasts with whatever is behind the
+     element) guarantees visibility on both light and dark surfaces without
+     needing a per-surface override. */
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--cream);
 }
 
 .btn {
@@ -157,13 +161,13 @@ button:focus-visible,
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--gold), var(--saffron));
+  background: var(--gold);
   color: var(--night);
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(232, 179, 57, 0.4);
+  box-shadow: 0 10px 30px rgba(194, 154, 81, 0.4);
 }
 
 .btn-ghost {
