@@ -4,18 +4,18 @@ import { render, type CollectionEntry } from "astro:content";
 
 interface Props {
   entry: CollectionEntry<"history">;
-  washVariant: 1 | 2 | 3;
 }
 
-const { entry, washVariant } = Astro.props;
+const { entry } = Astro.props;
 const { title, timeReference, isPlaceholder } = entry.data;
 const { Content } = await render(entry);
 ---
 
 <div class="history-feature">
-  <div class={`history-photo photo-wash-${washVariant}`}>
-    <span class="frame-note">photo placeholder</span>
-  </div>
+  <!-- Placeholder: replace with a real photograph for this history entry
+       (e.g. an archival or present-day shot relevant to "{title}") once
+       temple photography becomes available. -->
+  <div class="history-photo"></div>
   <div class="history-text">
     <span class="eyebrow">{timeReference}</span>
     <h3>
@@ -51,46 +51,10 @@ const { Content } = await render(entry);
 
   .history-photo {
     aspect-ratio: 4 / 5;
-    border-radius: 4px;
     position: relative;
     overflow: hidden;
-    box-shadow: 0 30px 60px -20px var(--shadow);
-  }
-
-  .history-photo .frame-note {
-    position: absolute;
-    bottom: 14px;
-    right: 14px;
-    font-family: ui-monospace, monospace;
-    font-size: 0.62rem;
-    letter-spacing: 0.05em;
-    color: rgba(255, 255, 255, 0.75);
-    background: rgba(0, 0, 0, 0.4);
-    padding: 3px 8px;
-  }
-
-  .photo-wash-1 {
-    background: radial-gradient(
-      circle at 30% 20%,
-      var(--saffron),
-      var(--crimson-deep) 60%,
-      var(--night) 100%
-    );
-  }
-  .photo-wash-2 {
-    background: radial-gradient(
-      circle at 70% 30%,
-      var(--gold),
-      var(--crimson) 55%,
-      var(--night) 100%
-    );
-  }
-  .photo-wash-3 {
-    background: radial-gradient(
-      circle at 50% 80%,
-      var(--crimson),
-      var(--night) 75%
-    );
+    background: var(--sandstone);
+    border: 1px solid var(--gold);
   }
 
   .history-text .eyebrow {
