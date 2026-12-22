@@ -1,17 +1,13 @@
 ---
 import { withBase } from "../base-path";
 
-interface Props {
-  transparent?: boolean;
-}
-
-const { transparent = false } = Astro.props;
-
 const navLinks = [
   { href: withBase(), label: "Home" },
   { href: withBase("history"), label: "History" },
   { href: withBase("deities"), label: "Deities" },
-  { href: withBase("events"), label: "Events" },
+  { href: withBase("poojas"), label: "Poojas" },
+  { href: withBase("events"), label: "Festivals" },
+  { href: withBase("gallery"), label: "Gallery" },
   { href: withBase("visit"), label: "Visit" },
 ];
 
@@ -20,7 +16,7 @@ const normalize = (path: string) =>
 const currentPath = normalize(Astro.url.pathname);
 ---
 
-<nav class="site-nav" class:list={[{ "site-nav--transparent": transparent }]}>
+<nav class="site-nav">
   <a class="brand" href={withBase()}>
     <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
       <circle class="finial" cx="20" cy="4" r="1.6" />
@@ -73,13 +69,6 @@ const currentPath = normalize(Astro.url.pathname);
     background: var(--night);
   }
 
-  /* On pages with a full-bleed hero, the hero is already dark at the top —
-     let the nav blend into it instead of drawing a visible seam. */
-  .site-nav--transparent {
-    position: absolute;
-    background: transparent;
-  }
-
   .brand {
     display: flex;
     align-items: center;
@@ -106,7 +95,7 @@ const currentPath = normalize(Astro.url.pathname);
 
   .wordmark .sub {
     display: block;
-    font-family: var(--font-body);
+    font-family: var(--font-utility);
     font-size: 0.62rem;
     letter-spacing: 0.24em;
     color: var(--gold-soft);
@@ -117,12 +106,12 @@ const currentPath = normalize(Astro.url.pathname);
   ul {
     list-style: none;
     display: flex;
-    gap: 40px;
+    gap: 32px;
     margin: 0;
     padding: 0;
-    font-family: var(--font-body);
-    font-size: 0.82rem;
-    letter-spacing: 0.08em;
+    font-family: var(--font-utility);
+    font-size: 0.78rem;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
     font-weight: 600;
   }
