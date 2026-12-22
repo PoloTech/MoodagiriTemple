@@ -131,22 +131,22 @@
 
 ## 9. Verification
 
-- [ ] 9.1 Run `npm run build` and visually verify all 7 pages (Home, History, Deities,
+- [x] 9.1 Run `npm run build` and visually verify all 7 pages (Home, History, Deities,
       Poojas, Events, Gallery, Visit) in both light and dark themes, at desktop and mobile
       (390px) widths
-- [ ] 9.2 Verify `prefers-reduced-motion` still freezes the hero slideshow and disables
+- [x] 9.2 Verify `prefers-reduced-motion` still freezes the hero slideshow and disables
       scroll-reveal animation on all pages (regression check — this logic is unchanged but
       must survive the restyle)
-- [ ] 9.3 Verify keyboard operability of: hero slide controls (unchanged, re-verify after
+- [x] 9.3 Verify keyboard operability of: hero slide controls (unchanged, re-verify after
       restyle), the gallery lightbox (new), and the announcement strip's dismiss control
-- [ ] 9.4 Verify no gold-as-light-background-text regressions anywhere in the rendered site
+- [x] 9.4 Verify no gold-as-light-background-text regressions anywhere in the rendered site
       (the concrete regression test from Task 1.2, re-run against the final build)
-- [ ] 9.5 Verify every placeholder entry (poojas, gallery images) is honestly marked per the
+- [x] 9.5 Verify every placeholder entry (poojas, gallery images) is honestly marked per the
       project's established `isPlaceholder`/`PlaceholderTag` convention, and that the real
       January 2027 content is NOT marked placeholder anywhere it appears
-- [ ] 9.6 Run a code-review pass (reuse/simplification/efficiency/altitude — same 4-angle
+- [x] 9.6 Run a code-review pass (reuse/simplification/efficiency/altitude — same 4-angle
       process used earlier this project) given the volume of new/restructured component code
-- [ ] 9.7 Run a QA validation pass against this change's spec deltas plus the carried-forward
+- [x] 9.7 Run a QA validation pass against this change's spec deltas plus the carried-forward
       baseline specs (temple-history/deities-info/visit-info — unchanged, confirm no
       regression), confirming every scenario holds
 
