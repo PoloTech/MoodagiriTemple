@@ -1,21 +1,30 @@
 ---
 import { getCollection } from "astro:content";
 import { timings, location } from "../../visit-info/content/visit-info";
+import PlaceholderTag from "../../../shared/components/PlaceholderTag.astro";
 
-const events = (await getCollection("events")).sort(
-  (a, b) => a.data.sortOrder - b.data.sortOrder,
-);
-const nextObservance = events[0];
+// Only confirmed events are surfaced here — a placeholder entry would
+// otherwise show "[Festival name — placeholder]" on the home page.
+const nextObservance = (await getCollection("events"))
+  .filter((entry) => !entry.data.isPlaceholder)
+  .sort((a, b) => a.data.sortOrder - b.data.sortOrder)[0];
 ---
 
 <div class="darshan-strip">
   <div class="darshan-cell">
-    <span class="eyebrow">Monthly Pooja</span>
-    <div class="value">{timings.value}</div>
+    <span class="eyebrow">Temple Hours</span>
+    <div class="value">
+      {timings.value}
+      {timings.isPlaceholder && <PlaceholderTag />}
+    </div>
   </div>
   <div class="darshan-cell">
     <span class="eyebrow">Next Observance</span>
-    <div class="value">{nextObservance?.data.title ?? "To be announced"}</div>
+    <div class="value">
+      {nextObservance
+        ? `${nextObservance.data.title} · ${nextObservance.data.monthReference}`
+        : "To be announced"}
+    </div>
   </div>
   <div class="darshan-cell">
     <span class="eyebrow">Location</span>

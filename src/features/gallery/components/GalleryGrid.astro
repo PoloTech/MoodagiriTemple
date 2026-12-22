@@ -1,5 +1,6 @@
 ---
 import { galleryItems } from "../content/gallery";
+import PlaceholderTag from "../../../shared/components/PlaceholderTag.astro";
 ---
 
 <div class="gallery-grid" data-gallery>
@@ -12,7 +13,10 @@ import { galleryItems } from "../content/gallery";
     >
       {/* Placeholder: replace with <img src={item.src} alt={item.caption} />
             once real temple photography is supplied. */}
-      <span class="tile-caption">{item.caption}</span>
+      <span class="tile-caption">
+        {item.caption}
+        {item.isPlaceholder && <PlaceholderTag />}
+      </span>
     </button>
   ))}
 </div>
@@ -67,6 +71,7 @@ import { galleryItems } from "../content/gallery";
     const caption = lightbox.querySelector<HTMLElement>(
       "[data-lightbox-caption]",
     );
+    const image = lightbox.querySelector<HTMLElement>("[data-lightbox-image]");
     const closeBtn = lightbox.querySelector<HTMLButtonElement>(
       "[data-lightbox-close]",
     );
@@ -84,6 +89,11 @@ import { galleryItems } from "../content/gallery";
       activeIndex = (index + galleryItems.length) % galleryItems.length;
       const item = galleryItems[activeIndex];
       if (caption) caption.textContent = item.caption;
+      if (image) {
+        // No real photography yet, so every item falls back to the shared
+        // placeholder fill; once `src` is populated this swaps the image.
+        image.style.backgroundImage = item.src ? `url(${item.src})` : "";
+      }
     }
 
     function open(index: number) {
@@ -122,8 +132,10 @@ import { galleryItems } from "../content/gallery";
       } else if (event.key === "ArrowRight") {
         show(activeIndex + 1);
       } else if (event.key === "Tab") {
-        // Trap focus within the viewer while it is open.
-        const focusable = [prevBtn, nextBtn, closeBtn].filter(
+        // Trap focus within the viewer while it is open. Order must match
+        // DOM order (close -> prev -> next), or the wrap-around jumps to the
+        // wrong end and focus escapes the dialog.
+        const focusable = [closeBtn, prevBtn, nextBtn].filter(
           Boolean,
         ) as HTMLElement[];
         if (!focusable.length) return;
@@ -181,8 +193,12 @@ import { galleryItems } from "../content/gallery";
     padding: 10px 12px;
     font-family: var(--font-utility);
     font-size: 0.72rem;
+    /* Both must flip together: a hardcoded light background with a
+       theme-flipping text color made the caption invisible in dark mode.
+       Kept fully opaque so the caption's contrast is its own, rather than
+       depending on whatever placeholder fill or photograph sits beneath. */
     color: var(--ink);
-    background: rgba(243, 235, 221, 0.86);
+    background: var(--cream);
     text-align: left;
   }
 

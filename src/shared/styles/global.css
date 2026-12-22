@@ -10,11 +10,15 @@
   --night-soft: #70252d;
   --crimson: #8b252b;
   --crimson-deep: #5e1a1f;
+  /* Accent color for TEXT on the page base (--cream/--sandstone): eyebrows,
+     inline links, date chips. Distinct from --crimson/--crimson-deep, which
+     are tuned as surface/accent fills — those are too dark to read against
+     the dark-mode page base, so this token flips independently. */
+  --accent-text: #5e1a1f;
   --gold: #c29a51;
   --gold-soft: #d9bc85;
   --cream: #f3ebdd;
   --sandstone: #e9dfc9;
-  --charcoal-plum: #3a2a22;
   --stone: #b7aa96;
   --ink: #292522;
   --ink-soft: #645c54;
@@ -42,11 +46,11 @@
   --night-soft: #4a1920;
   --crimson: #a84750;
   --crimson-deep: #7a2831;
+  --accent-text: #e09aa0;
   --gold: #cfa968;
   --gold-soft: #e2c48f;
   --cream: #1a110d;
   --sandstone: #241a13;
-  --charcoal-plum: #2a1d18;
   --stone: #6e6356;
   --ink: #f0e7dd;
   --ink-soft: #c9beb3;
@@ -60,11 +64,11 @@
     --night-soft: #4a1920;
     --crimson: #a84750;
     --crimson-deep: #7a2831;
+    --accent-text: #e09aa0;
     --gold: #cfa968;
     --gold-soft: #e2c48f;
     --cream: #1a110d;
     --sandstone: #241a13;
-    --charcoal-plum: #2a1d18;
     --stone: #6e6356;
     --ink: #f0e7dd;
     --ink-soft: #c9beb3;
@@ -118,14 +122,33 @@ h3 {
   letter-spacing: 0.22em;
   font-size: 0.74rem;
   font-weight: 700;
-  /* Gold text fails contrast on light backgrounds (~1.7:1) — default to a
-     safe color here; dark-surface contexts (.alt-bg, on-dark components)
-     opt into gold explicitly below. */
-  color: var(--crimson-deep);
+  /* Gold text fails contrast on light backgrounds (~1.7:1), and the crimson
+     fills are too dark against the dark-mode page base — so default to
+     --accent-text, which flips with the theme. Dark-surface contexts
+     (.alt-bg, on-dark components) opt into gold explicitly below. */
+  color: var(--accent-text);
 }
 
 a {
   color: inherit;
+}
+
+/* Shared inline-link + "see all" treatment used by every home-page preview
+   section and several inner pages. Lives here rather than being repeated
+   per-component so its color (which must satisfy contrast in both themes)
+   is defined exactly once. */
+.text-link {
+  color: var(--accent-text);
+  font-family: var(--font-utility);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent-text);
+}
+
+.see-all {
+  text-align: center;
+  margin-top: 36px;
 }
 
 a:focus-visible,
@@ -144,7 +167,7 @@ button:focus-visible,
 }
 
 .btn {
-  font-family: var(--font-body);
+  font-family: var(--font-utility);
   font-size: 0.85rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;

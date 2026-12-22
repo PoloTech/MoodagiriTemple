@@ -1,13 +1,17 @@
 ---
 import { withBase } from "../../../shared/base-path";
 import { location, timings } from "../../visit-info/content/visit-info";
+import PlaceholderTag from "../../../shared/components/PlaceholderTag.astro";
 ---
 
 <section class="visit-cta">
   <span class="eyebrow">Visit</span>
   <h2>Plan your darshan</h2>
   <p class="address">{location.value}</p>
-  <p class="hours">{timings.value}</p>
+  <p class="hours">
+    {timings.value}
+    {timings.isPlaceholder && <PlaceholderTag />}
+  </p>
   <a href={withBase("visit")} class="btn btn-primary">
     Visiting Information
   </a>

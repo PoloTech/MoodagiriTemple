@@ -275,6 +275,9 @@ const slideCount = 3;
   .hero-copy .eyebrow {
     display: block;
     margin-bottom: 18px;
+    /* The hero is a permanently-dark surface, so the page-base accent color
+       the .eyebrow default uses would be unreadable here. */
+    color: var(--gold-soft);
   }
 
   .hero-copy h1 {
