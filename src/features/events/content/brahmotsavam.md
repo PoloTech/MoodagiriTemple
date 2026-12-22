@@ -2,7 +2,7 @@
 title: Annual Brahmotsavam
 monthReference: "[Month]"
 category: Major
-sortOrder: 1
+sortOrder: 10
 isPlaceholder: true
 ---
 

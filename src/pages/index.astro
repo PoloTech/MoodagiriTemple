@@ -1,11 +1,37 @@
 ---
 import Layout from "../shared/components/Layout.astro";
 import HeroSlider from "../features/home/components/HeroSlider.astro";
+import DarshanStrip from "../features/home/components/DarshanStrip.astro";
+import StoryTeaser from "../features/home/components/StoryTeaser.astro";
+import DeitiesPreview from "../features/home/components/DeitiesPreview.astro";
+import PoojasPreview from "../features/home/components/PoojasPreview.astro";
+import FestivalsPreview from "../features/home/components/FestivalsPreview.astro";
+import GalleryTeaser from "../features/home/components/GalleryTeaser.astro";
+import AnnouncementsSection from "../features/home/components/AnnouncementsSection.astro";
+import VisitCtaBand from "../features/home/components/VisitCtaBand.astro";
 ---
 
 <Layout
   title="Home"
-  description="Moodagiri Temple — a sanctuary of devotion, history, and daily worship."
+  description="Mudagiri Sri Venkitachalapathi Temple, Pollapoil — a sanctuary of devotion, history, and daily worship."
 >
   <HeroSlider />
+  <DarshanStrip />
+  <div class="reveal">
+    <StoryTeaser />
+  </div>
+  <div class="reveal">
+    <DeitiesPreview />
+  </div>
+  <div class="reveal">
+    <PoojasPreview />
+  </div>
+  <div class="reveal">
+    <FestivalsPreview />
+  </div>
+  <div class="reveal">
+    <GalleryTeaser />
+  </div>
+  <AnnouncementsSection />
+  <VisitCtaBand />
 </Layout>

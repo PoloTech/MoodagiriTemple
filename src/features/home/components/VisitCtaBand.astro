@@ -1,0 +1,56 @@
+---
+import { withBase } from "../../../shared/base-path";
+import { location, timings } from "../../visit-info/content/visit-info";
+---
+
+<section class="visit-cta">
+  <span class="eyebrow">Visit</span>
+  <h2>Plan your darshan</h2>
+  <p class="address">{location.value}</p>
+  <p class="hours">{timings.value}</p>
+  <a href={withBase("visit")} class="btn btn-primary">
+    Visiting Information
+  </a>
+</section>
+
+<style>
+  .visit-cta {
+    background: var(--night);
+    color: var(--on-dark);
+    padding: 88px 48px;
+    text-align: center;
+  }
+
+  .visit-cta .eyebrow {
+    display: block;
+    color: var(--gold-soft);
+    margin-bottom: 14px;
+  }
+
+  .visit-cta h2 {
+    color: var(--on-dark);
+    font-size: 2.2rem;
+    margin: 0 0 18px;
+  }
+
+  .address {
+    font-family: var(--font-editorial);
+    font-size: 1.2rem;
+    color: var(--on-dark-dim);
+    margin: 0 0 4px;
+  }
+
+  .hours {
+    font-family: var(--font-utility);
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    color: var(--gold-soft);
+    margin: 0 0 32px;
+  }
+
+  @media (max-width: 700px) {
+    .visit-cta {
+      padding: 60px 24px;
+    }
+  }
+</style>

@@ -2,7 +2,7 @@
 title: "[Festival name — placeholder]"
 monthReference: "[Month]"
 category: Annual
-sortOrder: 3
+sortOrder: 11
 isPlaceholder: true
 ---
 

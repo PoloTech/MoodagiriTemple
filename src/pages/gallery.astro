@@ -1,0 +1,21 @@
+---
+import Layout from "../shared/components/Layout.astro";
+import GalleryGrid from "../features/gallery/components/GalleryGrid.astro";
+---
+
+<Layout
+  title="Gallery"
+  description="Photographs of Moodagiri Temple — its architecture, sanctum, and observances."
+>
+  <section class="page-section" id="gallery">
+    <div class="section-inner">
+      <div class="section-head">
+        <span class="eyebrow">Gallery</span>
+        <h2 class="reveal">Glimpses of the shrine</h2>
+      </div>
+      <div class="reveal">
+        <GalleryGrid />
+      </div>
+    </div>
+  </section>
+</Layout>

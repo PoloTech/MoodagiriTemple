@@ -1,0 +1,67 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import PlaceholderTag from "../../../shared/components/PlaceholderTag.astro";
+
+interface Props {
+  entry: CollectionEntry<"poojas">;
+}
+
+const { entry } = Astro.props;
+const { name, timeReference, isPlaceholder } = entry.data;
+const { Content } = await render(entry);
+---
+
+<div class="pooja-row">
+  <div class="time">{timeReference}</div>
+  <div>
+    <h3>
+      {name}
+      {isPlaceholder && <PlaceholderTag />}
+    </h3>
+    <div class="body-copy">
+      <Content />
+    </div>
+  </div>
+</div>
+
+<style>
+  .pooja-row {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 28px;
+    align-items: baseline;
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .pooja-row:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .time {
+    font-family: var(--font-utility);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    color: var(--crimson);
+  }
+
+  .pooja-row h3 {
+    margin: 0 0 6px;
+    font-size: 1.3rem;
+  }
+
+  .body-copy :global(p) {
+    font-family: var(--font-body);
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+    max-width: 60ch;
+  }
+
+  @media (max-width: 700px) {
+    .pooja-row {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+  }
+</style>
