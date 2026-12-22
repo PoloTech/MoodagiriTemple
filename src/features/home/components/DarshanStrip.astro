@@ -1,0 +1,82 @@
+---
+import { getCollection } from "astro:content";
+import { timings, location } from "../../visit-info/content/visit-info";
+import PlaceholderTag from "../../../shared/components/PlaceholderTag.astro";
+
+// Only confirmed events are surfaced here — a placeholder entry would
+// otherwise show "[Festival name — placeholder]" on the home page.
+const nextObservance = (await getCollection("events"))
+  .filter((entry) => !entry.data.isPlaceholder)
+  .sort((a, b) => a.data.sortOrder - b.data.sortOrder)[0];
+---
+
+<div class="darshan-strip">
+  <div class="darshan-cell">
+    <span class="eyebrow">Temple Hours</span>
+    <div class="value">
+      {timings.value}
+      {timings.isPlaceholder && <PlaceholderTag />}
+    </div>
+  </div>
+  <div class="darshan-cell">
+    <span class="eyebrow">Next Observance</span>
+    <div class="value">
+      {nextObservance
+        ? `${nextObservance.data.title} · ${nextObservance.data.monthReference}`
+        : "To be announced"}
+    </div>
+  </div>
+  <div class="darshan-cell">
+    <span class="eyebrow">Location</span>
+    <div class="value">{location.value}</div>
+  </div>
+</div>
+
+<style>
+  .darshan-strip {
+    position: relative;
+    margin: -36px 48px 0;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    box-shadow: 0 20px 50px -12px var(--shadow);
+    z-index: 5;
+  }
+
+  .darshan-cell {
+    padding: 26px 30px;
+    border-right: 1px solid var(--line);
+  }
+
+  .darshan-cell:last-child {
+    border-right: none;
+  }
+
+  .darshan-cell .eyebrow {
+    display: block;
+  }
+
+  .darshan-cell .value {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    margin-top: 6px;
+    color: var(--ink);
+  }
+
+  @media (max-width: 900px) {
+    .darshan-strip {
+      grid-template-columns: 1fr;
+      margin: 0 24px;
+    }
+
+    .darshan-cell {
+      border-right: none;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .darshan-cell:last-child {
+      border-bottom: none;
+    }
+  }
+</style>

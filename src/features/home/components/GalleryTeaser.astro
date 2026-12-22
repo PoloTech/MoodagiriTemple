@@ -1,0 +1,95 @@
+---
+import { galleryItems } from "../../gallery/content/gallery";
+import { withBase } from "../../../shared/base-path";
+
+const preview = galleryItems.slice(0, 5);
+---
+
+<section class="section">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="eyebrow">Gallery</span>
+      <h2>Glimpses of the shrine</h2>
+    </div>
+    <a
+      class="gallery-grid"
+      href={withBase("gallery")}
+      aria-label="View the full gallery"
+    >
+      {preview.map((item) => (
+        <span class={`tile tile--${item.span}`}>
+          {/* Placeholder: replace with the real photograph for
+                "{item.caption}" once supplied. */}
+        </span>
+      ))}
+    </a>
+    <div class="see-all">
+      <a href={withBase("gallery")} class="text-link">
+        View the full gallery →
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section {
+    padding: 96px 48px;
+  }
+
+  .section-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .section-head {
+    text-align: center;
+    margin-bottom: 44px;
+  }
+
+  .section-head h2 {
+    font-size: 2.2rem;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 110px;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .tile {
+    background: var(--sandstone);
+    border: 1px solid var(--gold);
+  }
+
+  .tile--wide {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .tile--tall {
+    grid-column: span 1;
+    grid-row: span 2;
+  }
+
+  .tile--regular {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+
+  @media (max-width: 900px) {
+    .section {
+      padding: 60px 24px;
+    }
+
+    .gallery-grid {
+      grid-template-columns: repeat(2, 1fr);
+      grid-auto-rows: 100px;
+    }
+
+    .tile--wide {
+      grid-column: span 2;
+    }
+  }
+</style>

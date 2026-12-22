@@ -17,7 +17,7 @@ import { timings, location, dressCode } from "../content/visit-info";
     <span class="eyebrow">Location</span>
     <span class="big">{location.value}</span>
     <p>
-      Full address and directions pending — map below is a placeholder.
+      Precise directions and the map below are still being prepared.
       {location.isPlaceholder && <PlaceholderTag />}
     </p>
   </div>
@@ -43,13 +43,18 @@ import { timings, location, dressCode } from "../content/visit-info";
   .visit-cell {
     background: var(--night-soft);
     padding: 40px 32px;
-    border-radius: 6px;
+    border-radius: 2px;
     text-align: center;
   }
 
   .visit-cell .eyebrow {
     display: block;
     margin-bottom: 18px;
+    /* .eyebrow defaults to --crimson-deep (safe on light backgrounds), but
+       this card's own background is dark (--night-soft) — override to
+       --gold-soft like DeityCard's panel does, or the label becomes
+       unreadable (~1.2:1 contrast otherwise). */
+    color: var(--gold-soft);
   }
 
   .visit-cell .big {

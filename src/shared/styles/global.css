@@ -1,62 +1,78 @@
-/* Design tokens — approved palette/type from openspec/changes/add-temple-website-v1/design.md */
+/* Design tokens — Kerala Sacred Heritage direction, approved via
+   openspec/changes/kerala-sacred-heritage-redesign/design.md. Token NAMES are
+   kept stable from the prior palette (only hex values changed) to avoid
+   churning every component that already consumes them by variable name;
+   see design.md's token table for the name->brief-name mapping used in
+   that document (e.g. --night = "temple-brown", --gold = "antique-gold"). */
 
 :root {
-  --night: #2b130f;
-  --night-soft: #3d1d15;
-  --crimson: #c42a2e;
-  --crimson-deep: #8a1f1a;
-  --saffron: #ef7b1f;
-  --gold: #efb83d;
-  --gold-soft: #f6d27a;
-  --cream: #fef8ec;
-  --ink: #33201a;
-  --ink-soft: #6b4b3c;
-  --line: rgba(51, 32, 26, 0.14);
-  --shadow: rgba(43, 19, 15, 0.4);
+  --night: #241613;
+  --night-soft: #70252d;
+  --crimson: #8b252b;
+  --crimson-deep: #5e1a1f;
+  /* Accent color for TEXT on the page base (--cream/--sandstone): eyebrows,
+     inline links, date chips. Distinct from --crimson/--crimson-deep, which
+     are tuned as surface/accent fills — those are too dark to read against
+     the dark-mode page base, so this token flips independently. */
+  --accent-text: #5e1a1f;
+  --gold: #c29a51;
+  --gold-soft: #d9bc85;
+  --cream: #f3ebdd;
+  --sandstone: #e9dfc9;
+  --stone: #b7aa96;
+  --ink: #292522;
+  --ink-soft: #645c54;
+  --line: rgba(41, 37, 34, 0.14);
+  --shadow: rgba(36, 22, 19, 0.35);
 
   /* Always-light text for surfaces that stay dark in both themes (nav, footer,
      hero, dark-toned cards) — must NOT flip with light/dark mode, so these
      are declared only here in :root, never overridden in the dark-theme
      blocks below. They intentionally share --cream's light-mode values. */
-  --on-dark: #fef8ec;
-  --on-dark-dim: #f7e9c8;
+  --on-dark: #f3ebdd;
+  --on-dark-dim: #e9dfc9;
 
-  --font-display:
-    Didot, "Big Caslon", "Bodoni MT", "Hoefler Text", "Iowan Old Style",
-    "Noto Serif Display", serif;
-  --font-body: "Avenir Next", "Segoe UI", -apple-system, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-body: "DM Sans", "Segoe UI", -apple-system, sans-serif;
+  --font-utility: "Manrope", "Segoe UI", -apple-system, sans-serif;
+  --font-malayalam: "Noto Serif Malayalam", serif;
 
   color-scheme: light dark;
 }
 
 :root[data-theme="dark"] {
-  --night: #140907;
-  --night-soft: #241210;
-  --crimson: #e8536e;
-  --crimson-deep: #c23b4e;
-  --saffron: #f2954f;
-  --gold: #f3c457;
-  --gold-soft: #f7d788;
-  --cream: #1a0e0a;
-  --ink: #f8ebdd;
-  --ink-soft: #d9b298;
-  --line: rgba(248, 235, 221, 0.14);
+  --night: #140c0a;
+  --night-soft: #4a1920;
+  --crimson: #a84750;
+  --crimson-deep: #7a2831;
+  --accent-text: #e09aa0;
+  --gold: #cfa968;
+  --gold-soft: #e2c48f;
+  --cream: #1a110d;
+  --sandstone: #241a13;
+  --stone: #6e6356;
+  --ink: #f0e7dd;
+  --ink-soft: #c9beb3;
+  --line: rgba(240, 231, 221, 0.14);
   --shadow: rgba(0, 0, 0, 0.6);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --night: #140907;
-    --night-soft: #241210;
-    --crimson: #e8536e;
-    --crimson-deep: #c23b4e;
-    --saffron: #f2954f;
-    --gold: #f3c457;
-    --gold-soft: #f7d788;
-    --cream: #1a0e0a;
-    --ink: #f8ebdd;
-    --ink-soft: #d9b298;
-    --line: rgba(248, 235, 221, 0.14);
+    --night: #140c0a;
+    --night-soft: #4a1920;
+    --crimson: #a84750;
+    --crimson-deep: #7a2831;
+    --accent-text: #e09aa0;
+    --gold: #cfa968;
+    --gold-soft: #e2c48f;
+    --cream: #1a110d;
+    --sandstone: #241a13;
+    --stone: #6e6356;
+    --ink: #f0e7dd;
+    --ink-soft: #c9beb3;
+    --line: rgba(240, 231, 221, 0.14);
     --shadow: rgba(0, 0, 0, 0.6);
   }
 }
@@ -84,38 +100,74 @@ body {
 
 h1,
 h2,
-h3,
 .display {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+h3 {
+  font-family: var(--font-editorial);
+  font-weight: 600;
   letter-spacing: 0.005em;
   text-wrap: balance;
   color: var(--ink);
 }
 
 .eyebrow {
-  font-family: var(--font-body);
+  font-family: var(--font-utility);
   text-transform: uppercase;
   letter-spacing: 0.22em;
   font-size: 0.74rem;
   font-weight: 700;
-  color: var(--gold);
+  /* Gold text fails contrast on light backgrounds (~1.7:1), and the crimson
+     fills are too dark against the dark-mode page base — so default to
+     --accent-text, which flips with the theme. Dark-surface contexts
+     (.alt-bg, on-dark components) opt into gold explicitly below. */
+  color: var(--accent-text);
 }
 
 a {
   color: inherit;
 }
 
+/* Shared inline-link + "see all" treatment used by every home-page preview
+   section and several inner pages. Lives here rather than being repeated
+   per-component so its color (which must satisfy contrast in both themes)
+   is defined exactly once. */
+.text-link {
+  color: var(--accent-text);
+  font-family: var(--font-utility);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent-text);
+}
+
+.see-all {
+  text-align: center;
+  margin-top: 36px;
+}
+
 a:focus-visible,
 button:focus-visible,
 .btn:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 3px;
+  /* A single gold outline fails WCAG non-text contrast (~2.2:1) against
+     light backgrounds, though it reads fine on dark ones. Pairing a dark
+     outline with a light box-shadow ring (or vice versa isn't needed since
+     at least one of the two always contrasts with whatever is behind the
+     element) guarantees visibility on both light and dark surfaces without
+     needing a per-surface override. */
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--cream);
 }
 
 .btn {
-  font-family: var(--font-body);
+  font-family: var(--font-utility);
   font-size: 0.85rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -132,13 +184,13 @@ button:focus-visible,
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--gold), var(--saffron));
+  background: var(--gold);
   color: var(--night);
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(232, 179, 57, 0.4);
+  box-shadow: 0 10px 30px rgba(194, 154, 81, 0.4);
 }
 
 .btn-ghost {

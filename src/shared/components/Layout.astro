@@ -1,18 +1,28 @@
 ---
 import "../styles/global.css";
+import "@fontsource/playfair-display/400.css";
+import "@fontsource/playfair-display/500.css";
+import "@fontsource/playfair-display/500-italic.css";
+import "@fontsource/cormorant-garamond/500.css";
+import "@fontsource/cormorant-garamond/600.css";
+import "@fontsource/cormorant-garamond/500-italic.css";
+import "@fontsource/dm-sans/400.css";
+import "@fontsource/dm-sans/600.css";
+import "@fontsource/manrope/400.css";
+import "@fontsource/manrope/600.css";
+import "@fontsource/manrope/700.css";
+import "@fontsource/noto-serif-malayalam/400.css";
 import Nav from "./Nav.astro";
 import Footer from "./Footer.astro";
+import AnnouncementStrip from "../../features/announcements/components/AnnouncementStrip.astro";
 import { withBase } from "../base-path";
 
 interface Props {
   title: string;
   description: string;
-  /** Pages that open with a full-bleed hero (e.g. Home) want a nav that blends
-   * into it instead of drawing a visible seam. */
-  heroPage?: boolean;
 }
 
-const { title, description, heroPage = false } = Astro.props;
+const { title, description } = Astro.props;
 ---
 
 <!doctype html>
@@ -25,7 +35,8 @@ const { title, description, heroPage = false } = Astro.props;
     <title>{title} · Moodagiri Temple</title>
   </head>
   <body>
-    <Nav transparent={heroPage} />
+    <AnnouncementStrip />
+    <Nav />
     <slot />
     <Footer />
   </body>

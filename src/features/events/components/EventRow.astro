@@ -43,14 +43,14 @@ const { Content } = await render(entry);
     font-family: var(--font-display);
     font-style: italic;
     font-size: 1.1rem;
-    color: var(--crimson);
+    color: var(--accent-text);
   }
 
   .event-row h3 {
     margin: 0 0 6px;
     font-size: 1.3rem;
-    font-weight: 700;
-    font-family: var(--font-body);
+    font-weight: 600;
+    font-family: var(--font-editorial);
   }
 
   .body-copy :global(p) {
@@ -61,13 +61,13 @@ const { Content } = await render(entry);
   }
 
   .badge {
-    font-family: var(--font-body);
+    font-family: var(--font-utility);
     font-size: 0.7rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     font-weight: 700;
     color: var(--night);
-    background: linear-gradient(135deg, var(--gold), var(--saffron));
+    background: var(--gold);
     padding: 6px 14px;
     border-radius: 2px;
     white-space: nowrap;
@@ -76,7 +76,7 @@ const { Content } = await render(entry);
   .badge-recurring {
     background: none;
     border: 1px solid var(--gold);
-    color: var(--gold);
+    color: var(--accent-text);
   }
 
   @media (max-width: 600px) {

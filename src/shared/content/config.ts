@@ -33,4 +33,14 @@ const deities = defineCollection({
   }),
 });
 
-export const collections = { history, events, deities };
+const poojas = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/features/poojas/content" }),
+  schema: z.object({
+    name: z.string(),
+    timeReference: z.string(),
+    sortOrder: z.number(),
+    isPlaceholder: z.boolean().default(false),
+  }),
+});
+
+export const collections = { history, events, deities, poojas };

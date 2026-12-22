@@ -9,8 +9,8 @@ export const timings: VisitInfoField = {
 };
 
 export const location: VisitInfoField = {
-  value: "[City, State]",
-  isPlaceholder: true,
+  value: "Pollapoil, Kodakkad PO, Kasaragod District, Kerala",
+  isPlaceholder: false,
 };
 
 export const dressCode: VisitInfoField = {

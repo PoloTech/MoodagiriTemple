@@ -1,0 +1,51 @@
+---
+import { activeAnnouncement } from "../../announcements/content/announcements";
+import { withBase } from "../../../shared/base-path";
+---
+
+{activeAnnouncement && (
+  <section class="announcements">
+    <div class="inner">
+      <span class="eyebrow">Announcement</span>
+      <p class="text">{activeAnnouncement.text}</p>
+      {activeAnnouncement.linkHref && (
+        <a href={withBase(activeAnnouncement.linkHref)} class="text-link">
+          {activeAnnouncement.linkLabel ?? "Learn more"} →
+        </a>
+      )}
+    </div>
+  </section>
+)}
+
+<style>
+  .announcements {
+    padding: 56px 48px;
+    background: var(--sandstone);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .inner {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .eyebrow {
+    display: block;
+    margin-bottom: 14px;
+  }
+
+  .text {
+    font-family: var(--font-editorial);
+    font-size: 1.3rem;
+    color: var(--ink);
+    margin: 0 0 18px;
+  }
+
+  @media (max-width: 700px) {
+    .announcements {
+      padding: 40px 24px;
+    }
+  }
+</style>

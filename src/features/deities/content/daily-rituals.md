@@ -1,9 +1,11 @@
 ---
-name: "Pujas & Offerings"
-role: Daily Rituals
-ritualInfo: "Schedule TBD"
+name: "Monthly Pooja"
+role: Rituals
+ritualInfo: "First Sunday of every month"
 sortOrder: 3
-isPlaceholder: true
+isPlaceholder: false
 ---
 
-Overview of daily abhishekam and puja schedule — pending confirmation.
+As advised by the temple's Thanthri, Brahmasree Kunnath Illath Jayakrishnan
+Namboodiri, monthly poojas are held on the first Sunday of every calendar
+month. A full daily puja schedule will resume as reconstruction progresses.

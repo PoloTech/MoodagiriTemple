@@ -6,7 +6,6 @@ import HistoryFeature from "../features/history/components/HistoryFeature.astro"
 const entries = (await getCollection("history")).sort(
   (a, b) => a.data.order - b.data.order,
 );
-const washVariants = [1, 2, 3] as const;
 ---
 
 <Layout
@@ -20,12 +19,9 @@ const washVariants = [1, 2, 3] as const;
         <h2 class="reveal">Centuries of faith, carried forward</h2>
       </div>
 
-      {entries.map((entry, index) => (
+      {entries.map((entry) => (
         <div class="reveal">
-          <HistoryFeature
-            entry={entry}
-            washVariant={washVariants[index % washVariants.length]}
-          />
+          <HistoryFeature entry={entry} />
         </div>
       ))}
     </div>

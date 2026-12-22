@@ -1,9 +1,11 @@
 ---
-name: "[Deity name — placeholder]"
+name: "Sri Venkitachalapathi"
 role: Primary Deity
-ritualInfo: "Daily darshan · timings TBD"
+ritualInfo: "Daily darshan · exact timings TBD"
 sortOrder: 1
-isPlaceholder: true
+isPlaceholder: false
 ---
 
-Iconography and significance of the presiding deity to be added.
+The presiding deity of the temple, a form of Lord Venkateswara (Balaji).
+Tradition holds that the deity's presence in Pollapoil followed the
+migration of Brahmin families from Andhra Pradesh in generations past.

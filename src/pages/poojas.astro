@@ -1,0 +1,37 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../shared/components/Layout.astro";
+import PoojaRow from "../features/poojas/components/PoojaRow.astro";
+
+const entries = (await getCollection("poojas")).sort(
+  (a, b) => a.data.sortOrder - b.data.sortOrder,
+);
+---
+
+<Layout
+  title="Poojas & Offerings"
+  description="Poojas and offerings performed at Moodagiri Temple, including the monthly pooja schedule."
+>
+  <section class="page-section" id="poojas">
+    <div class="section-inner">
+      <div class="section-head">
+        <span class="eyebrow">Poojas &amp; Offerings</span>
+        <h2 class="reveal">Rituals of devotion</h2>
+      </div>
+      <div class="pooja-list">
+        {entries.map((entry) => (
+          <div class="reveal">
+            <PoojaRow entry={entry} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .pooja-list {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+</style>
