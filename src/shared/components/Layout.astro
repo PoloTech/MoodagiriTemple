@@ -16,6 +16,7 @@ import "@fontsource/noto-serif-malayalam/400.css";
 import Nav from "./Nav.astro";
 import Footer from "./Footer.astro";
 import AnnouncementStrip from "../../features/announcements/components/AnnouncementStrip.astro";
+import FlyerPopup from "../../features/announcements/components/FlyerPopup.astro";
 import { withBase } from "../base-path";
 
 interface Props {
@@ -42,5 +43,6 @@ const { title, description } = Astro.props;
       <slot />
     </main>
     <Footer />
+    <FlyerPopup />
   </body>
 </html>
