@@ -10,11 +10,6 @@ export const location: VisitInfoField = {
   isPlaceholder: false,
 };
 
-export const dressCode: VisitInfoField = {
-  value: "Traditional Attire",
-  isPlaceholder: true,
-};
-
 export const phone: VisitInfoField = { value: null, isPlaceholder: true };
 export const email: VisitInfoField = { value: null, isPlaceholder: true };
 

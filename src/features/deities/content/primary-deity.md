@@ -1,7 +1,7 @@
 ---
 name: "Sree Venkata Chalapathi"
 role: Primary Deity
-ritualInfo: "Daily darshan, morning and evening"
+ritualInfo: "Darshan timings coming soon"
 sortOrder: 1
 isPlaceholder: false
 image: ../../../assets/art/deity.webp

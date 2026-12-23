@@ -1,19 +1,21 @@
 ---
-import PlaceholderTag from "../../../shared/components/PlaceholderTag.astro";
 import { siteConfig } from "../../../site-config";
 
-const { days, sessions, confirmed } = siteConfig.hours;
+const { days, sessions, announced } = siteConfig.hours;
 ---
 
-{sessions.map(({ opens, closes }) => (
-  <span class="session">
-    {opens} – {closes}
-  </span>
-))}
-<span class="days">
-  {days}
-  {!confirmed && <PlaceholderTag />}
-</span>
+{announced ? (
+  <>
+    {sessions.map(({ opens, closes }) => (
+      <span class="session">
+        {opens} – {closes}
+      </span>
+    ))}
+    <span class="days">{days}</span>
+  </>
+) : (
+  <span class="session">Timings coming soon</span>
+)}
 
 <style>
   .session {
