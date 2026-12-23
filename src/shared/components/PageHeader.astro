@@ -1,0 +1,89 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  image: ImageMetadata;
+  /** CSS object-position, to keep the picture's subject clear of the title. */
+  position?: string;
+}
+
+const { eyebrow, title, intro, image, position = "50% 60%" } = Astro.props;
+---
+
+<header class="page-header on-dark">
+  <Image
+    class="art"
+    src={image}
+    alt=""
+    widths={[800, 1400, 2000]}
+    sizes="100vw"
+    loading="eager"
+    style={`object-position: ${position}`}
+  />
+  <div class="copy">
+    <span class="eyebrow">{eyebrow}</span>
+    <h1>{title}</h1>
+    <p class="lede">{intro}</p>
+  </div>
+</header>
+
+<style>
+  .page-header {
+    position: relative;
+    min-height: clamp(340px, 46vh, 480px);
+    display: flex;
+    align-items: flex-end;
+    padding: 64px var(--gutter) 48px;
+    isolation: isolate;
+  }
+
+  .page-header .art {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+
+  .page-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      90deg,
+      rgba(29, 16, 14, 0.92),
+      rgba(29, 16, 14, 0.72) 45%,
+      rgba(29, 16, 14, 0.05) 78%
+    );
+  }
+
+  .copy {
+    width: 100%;
+    max-width: var(--content);
+    margin-inline: auto;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 5.6vw, 4.5rem);
+    max-width: 13ch;
+    margin: 14px 0 16px;
+  }
+
+  .lede {
+    max-width: 40ch;
+    margin: 0;
+  }
+
+  @media (max-width: 700px) {
+    .page-header::before {
+      background: linear-gradient(
+        0deg,
+        rgba(29, 16, 14, 0.95) 30%,
+        rgba(29, 16, 14, 0.45)
+      );
+    }
+  }
+</style>

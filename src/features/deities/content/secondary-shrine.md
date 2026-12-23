@@ -4,6 +4,8 @@ role: Temporary Abode
 ritualInfo: "Established December 2025"
 sortOrder: 2
 isPlaceholder: false
+image: ../../../assets/art/return.webp
+imageAlt: "Illustration of a small tiled shrine at sunrise"
 ---
 
 A Balalayam — a temporary abode for the deity — was constructed during the

@@ -1,7 +1,9 @@
 ---
+import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import { withBase } from "../../../shared/base-path";
 import PlaceholderTag from "../../../shared/components/PlaceholderTag.astro";
+import pooja from "../../../assets/art/pooja.webp";
 
 const entries = (await getCollection("poojas")).sort(
   (a, b) => a.data.sortOrder - b.data.sortOrder,
@@ -9,102 +11,87 @@ const entries = (await getCollection("poojas")).sort(
 ---
 
 <section class="section">
-  <div class="section-inner">
-    <div class="section-head">
-      <span class="eyebrow">Poojas &amp; Offerings</span>
-      <h2>Rituals of devotion</h2>
+  <div class="wrap">
+    <div class="picture">
+      <Image
+        class="art"
+        src={pooja}
+        alt="Illustration of a brass pooja plate with flowers, coconut and a lit lamp"
+        widths={[700, 1300, 2000]}
+        sizes="(max-width: 1300px) 100vw, 1240px"
+      />
     </div>
-    <div class="pooja-list">
-      {entries.map((entry) => (
-        <div class="pooja-line">
-          <span class="name">
-            {entry.data.name}
-            {entry.data.isPlaceholder && <PlaceholderTag />}
-          </span>
-          <span class="dots" aria-hidden="true" />
-          <span class="time">{entry.data.timeReference}</span>
-        </div>
-      ))}
-    </div>
-    <div class="see-all">
+    <div class="card">
+      <h2 class="section-title">Rituals of devotion</h2>
+      <ul>
+        {entries.map(({ data }) => (
+          <li>
+            <h3>{data.name}</h3>
+            {data.isPlaceholder ? (
+              <PlaceholderTag label="Schedule to be confirmed" />
+            ) : (
+              <span class="time">{data.timeReference}</span>
+            )}
+          </li>
+        ))}
+      </ul>
       <a href={withBase("poojas")} class="text-link">
-        All poojas &amp; offerings →
+        All poojas and offerings
       </a>
     </div>
   </div>
 </section>
 
 <style>
-  .section {
-    padding: 96px 48px;
+  .picture {
+    aspect-ratio: 12 / 5;
   }
 
-  .section-inner {
-    max-width: 1180px;
-    margin: 0 auto;
+  .card {
+    position: relative;
+    width: min(900px, 100% - 48px);
+    margin: -88px auto 0;
+    padding: clamp(28px, 5vw, 64px) clamp(24px, 6vw, 80px) 0;
+    background: var(--cream);
   }
 
-  .section-head {
-    text-align: center;
-    margin-bottom: 44px;
+  ul {
+    list-style: none;
+    margin: 28px 0 32px;
+    padding: 0;
   }
 
-  .section-head h2 {
-    font-size: 2.2rem;
-  }
-
-  .pooja-list {
-    max-width: 720px;
-    margin: 0 auto;
-  }
-
-  .pooja-line {
+  li {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: 12px;
-    padding: 18px 0;
+    justify-content: space-between;
+    gap: 4px 24px;
+    padding: 20px 0;
     border-bottom: 1px solid var(--line);
   }
 
-  .pooja-line .name {
-    font-family: var(--font-editorial);
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: var(--ink);
-    white-space: nowrap;
+  li h3 {
+    font-size: 1.5rem;
+    margin: 0;
   }
 
-  .pooja-line .dots {
-    flex: 1;
-    border-bottom: 1px dotted var(--stone);
-    transform: translateY(-4px);
-  }
-
-  .pooja-line .time {
-    font-family: var(--font-utility);
-    font-size: 0.8rem;
+  .time {
     color: var(--accent-text);
-    white-space: nowrap;
+    font-weight: 600;
+    font-size: 0.95rem;
   }
 
   @media (max-width: 700px) {
-    .section {
-      padding: 60px 24px;
+    .picture {
+      aspect-ratio: 4 / 3;
+      margin-inline: calc(-1 * var(--gutter));
     }
 
-    .pooja-line {
-      flex-wrap: wrap;
-      gap: 4px;
-    }
-
-    .pooja-line .dots {
-      display: none;
-    }
-
-    .pooja-line .name,
-    .pooja-line .time {
-      white-space: normal;
-      flex-basis: 100%;
+    .card {
+      width: 100%;
+      margin-top: -40px;
+      padding: 32px 0 0;
     }
   }
 </style>

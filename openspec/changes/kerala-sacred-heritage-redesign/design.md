@@ -119,6 +119,18 @@ Task Group 8 goal, finally executed here). Each placeholder-image component carr
 HTML comment (not visible, dev-only) noting what real asset should replace it, so a future
 photo-integration pass has a checklist without needing to re-derive intent from code.
 
+**Revised 2026-12-22 (supersedes the flat fills above):** every image slot now holds a
+temporary illustration in a Kerala-mural style, drawn by `scripts/generate-art.mjs` into
+`src/assets/art/`. They are deliberately not photorealistic, so none can be mistaken for the
+real temple. Gallery tiles are tagged "Illustration" and the footer says the artwork is
+illustrative. Section padding, gutters and content width now come only from the `--section-y`,
+`--gutter` and `--content` tokens in `global.css`.
+
+### Map
+
+The Visit page and home visit band embed the temple's own Google Maps listing
+(12.211468, 75.188243, supplied by the user). The pin and links live in `visit-info.ts`.
+
 ### New capability: Poojas & Offerings
 
 `src/features/poojas/content/*.md` — schema: `name`, `timeReference`, `description`,

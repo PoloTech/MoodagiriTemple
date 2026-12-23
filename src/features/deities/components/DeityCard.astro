@@ -1,76 +1,109 @@
 ---
+import { Image } from "astro:assets";
 import { render, type CollectionEntry } from "astro:content";
 import PlaceholderTag from "../../../shared/components/PlaceholderTag.astro";
 
 interface Props {
   entry: CollectionEntry<"deities">;
+  /** The presiding deity: a large dark panel, picture beside text. */
+  featured?: boolean;
 }
 
-const { entry } = Astro.props;
-const { name, role, ritualInfo, isPlaceholder } = entry.data;
+const { entry, featured = false } = Astro.props;
+const { name, role, ritualInfo, isPlaceholder, image, imageAlt } = entry.data;
 const { Content } = await render(entry);
 ---
 
-<div class="deity-panel">
-  <svg class="glyph" viewBox="0 0 32 32" aria-hidden="true">
-    <rect class="tier" x="13" y="2" width="6" height="5"></rect>
-    <rect class="tier" x="9" y="8" width="14" height="6"></rect>
-    <rect class="tier" x="5" y="15" width="22" height="15"></rect>
-  </svg>
-  <span class="eyebrow">{role}</span>
-  <h3>
-    {name}
-    {isPlaceholder && <PlaceholderTag />}
-  </h3>
-  <div class="body-copy">
-    <Content />
+<article class:list={["deity", "reveal", { featured, "on-dark": featured }]}>
+  <div class="picture">
+    <Image
+      class="art"
+      src={image}
+      alt={imageAlt}
+      widths={[480, 800, 1200]}
+      sizes="(max-width: 900px) 100vw, 620px"
+    />
   </div>
-  <p class="ritual-info">{ritualInfo}</p>
-</div>
+  <div class="text">
+    <span class="eyebrow">{role}</span>
+    <h2>
+      {name}
+      {isPlaceholder && <PlaceholderTag />}
+    </h2>
+    <Content />
+    <p class="ritual">{ritualInfo}</p>
+  </div>
+</article>
 
 <style>
-  .deity-panel {
-    background: var(--night);
-    padding: 44px 32px;
-    color: var(--on-dark);
-    text-align: center;
+  .picture {
+    aspect-ratio: 3 / 2;
   }
 
-  .glyph {
-    width: 32px;
-    height: 32px;
-    margin: 0 auto 20px;
+  .picture :global(.art) {
+    object-position: 50% 32%;
   }
 
-  .glyph .tier {
-    fill: var(--gold);
+  .text {
+    padding-top: 26px;
   }
 
-  .deity-panel .eyebrow {
-    color: var(--gold-soft);
-    margin-bottom: 10px;
-    display: block;
+  h2 {
+    font-size: 1.9rem;
+    margin: 10px 0 12px;
   }
 
-  .deity-panel h3 {
-    margin: 0 0 10px;
-    font-size: 1.4rem;
-    color: var(--on-dark);
-  }
-
-  .body-copy :global(p) {
-    font-family: var(--font-body);
-    margin: 0 0 12px;
-    color: var(--on-dark-dim);
-    font-size: 0.92rem;
-  }
-
-  .ritual-info {
-    font-family: var(--font-utility);
-    font-size: 0.7rem;
-    letter-spacing: 0.06em;
-    color: var(--gold);
-    text-transform: uppercase;
+  .text :global(p) {
     margin: 0;
+    max-width: 54ch;
+    color: var(--ink-soft);
+  }
+
+  .text .ritual {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-utility);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--accent-text);
+  }
+
+  .featured {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .featured .picture {
+    aspect-ratio: 5 / 6;
+    height: 100%;
+    width: 100%;
+  }
+
+  .featured .text {
+    align-self: center;
+    padding: clamp(28px, 5vw, 80px);
+  }
+
+  .featured h2 {
+    font-size: clamp(2.1rem, 3.8vw, 3.3rem);
+    margin: 14px 0 20px;
+  }
+
+  .featured .text :global(p) {
+    font-size: 1.1rem;
+    color: var(--on-dark-dim);
+  }
+
+  .featured .text .ritual {
+    font-size: 0.92rem;
+    color: var(--gold-soft);
+    border-color: rgba(243, 235, 221, 0.2);
+  }
+
+  @media (max-width: 800px) {
+    .featured {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

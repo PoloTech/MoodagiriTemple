@@ -1,0 +1,45 @@
+---
+import { dateParts } from "../date-parts";
+
+interface Props {
+  reference: string;
+}
+
+const { reference } = Astro.props;
+const parts = dateParts(reference);
+---
+
+<div class="date">
+  {parts ? (
+    <>
+      <span class="day">{parts.day}</span>
+      <span class="month">
+        {parts.month} <span class="year">{parts.year}</span>
+      </span>
+    </>
+  ) : (
+    <span class="month">{reference}</span>
+  )}
+</div>
+
+<style>
+  .day {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 5vw, 4.4rem);
+    line-height: 0.95;
+    font-variant-numeric: lining-nums;
+  }
+
+  .month {
+    display: block;
+    margin-top: 8px;
+    font-family: var(--font-utility);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .year {
+    font-weight: 400;
+  }
+</style>

@@ -1,64 +1,74 @@
 ---
+import { siteConfig } from "../../../site-config";
+import { Image } from "astro:assets";
 import { withBase } from "../../../shared/base-path";
+import dusk from "../../../assets/art/temple-dusk.webp";
+import lamps from "../../../assets/art/sanctum-lamps.webp";
+import festival from "../../../assets/art/festival-night.webp";
 
-// Placeholder slide count (dusk gopuram / golden sanctum / festival
-// procession) until real temple photography is supplied — see the dev
-// comment below for what each position should become.
-const slideCount = 3;
+// Temporary illustrations; swap for real temple photography when supplied.
+const slides = [dusk, lamps, festival];
 ---
 
-<header class="hero" id="home" data-hero-slider>
-  <!-- Placeholder: replace with authentic temple architecture photography
-       (gopuram at dusk, golden sanctum light, festival procession) once
-       available. -->
+<header class="hero on-dark" id="home" data-hero-slider>
   <div class="hero-image">
-    {Array.from({ length: slideCount }, (_, index) => (
-      <div class="hero-slide" data-slide={index} aria-hidden={index !== 0} />
+    {slides.map((slide, index) => (
+      <div
+        class:list={["hero-slide", { "is-active": index === 0 }]}
+        data-slide={index}
+        aria-hidden={index !== 0}
+      >
+        <Image
+          class="art"
+          src={slide}
+          alt=""
+          widths={[900, 1400, 2000]}
+          sizes="(max-width: 900px) 160vw, 100vw"
+          loading="eager"
+          fetchpriority={index === 0 ? "high" : "low"}
+        />
+      </div>
     ))}
   </div>
   <div class="hero-copy">
-    <span class="eyebrow">Mudagiri Sri Venkitachalapathi Temple</span>
+    <span class="eyebrow">{siteConfig.templeName}</span>
     <h1>
-      A sanctuary of <em>stone, flame,</em>
-      <br />
-      and devotion
+      A sanctuary of <em>stone, flame,</em> and devotion
     </h1>
     <p class="lede">
-      Pollapoil, Kodakkad, Kasaragod — rising again through the quiet devotion
+      Pollapoyil, Kodakkad, Kasaragod — rising again through the quiet devotion
       of its community.
     </p>
     <div class="hero-actions">
       <a href={withBase("visit")} class="btn btn-primary">
-        {" "}
-        Plan Your Visit{" "}
+        Plan your visit
       </a>
       <a href={withBase("history")} class="btn btn-ghost">
-        {" "}
-        Our Story{" "}
+        Our story
       </a>
     </div>
-    <div class="slide-controls">
-      <div class="slide-dots" role="group" aria-label="Hero slides">
-        {Array.from({ length: slideCount }, (_, index) => (
-          <button
-            type="button"
-            class="dot"
-            data-slide-button={index}
-            aria-label={`Go to slide ${index + 1}`}
-            aria-current={index === 0 ? "true" : undefined}
-          />
-        ))}
-      </div>
-      <button
-        type="button"
-        class="pause-toggle"
-        data-pause-toggle
-        aria-pressed="false"
-      >
-        <span class="pause-icon" aria-hidden="true"></span>
-        <span class="pause-label">Pause slideshow</span>
-      </button>
+  </div>
+  <div class="slide-controls">
+    <div class="slide-dots" role="group" aria-label="Hero slides">
+      {slides.map((_, index) => (
+        <button
+          type="button"
+          class="dot"
+          data-slide-button={index}
+          aria-label={`Go to slide ${index + 1}`}
+          aria-current={index === 0 ? "true" : undefined}
+        />
+      ))}
     </div>
+    <button
+      type="button"
+      class="pause-toggle"
+      data-pause-toggle
+      aria-pressed="false"
+    >
+      <span class="pause-icon" aria-hidden="true"></span>
+      <span class="pause-label">Pause slideshow</span>
+    </button>
   </div>
 </header>
 
@@ -141,27 +151,41 @@ const slideCount = 3;
 <style>
   .hero {
     position: relative;
-    min-height: 82vh;
+    isolation: isolate;
+    min-height: clamp(600px, 84vh, 860px);
     display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    background: var(--night);
+    align-items: center;
+    padding: 56px var(--gutter) 112px;
     overflow: hidden;
   }
 
   .hero-image {
-    position: relative;
-    margin: 32px 0 32px 48px;
-    background: var(--stone);
-    border: 1px solid var(--gold);
-    overflow: hidden;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .hero-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(29, 16, 14, 0.82),
+      rgba(29, 16, 14, 0.58) 38%,
+      rgba(29, 16, 14, 0) 62%
+    );
   }
 
   .hero-slide {
     position: absolute;
     inset: 0;
     opacity: 0;
-    transition: opacity 0.6s ease;
-    background: var(--stone);
+    transition: opacity 1.2s ease;
+  }
+
+  .hero-slide :global(.art) {
+    object-position: 60% 72%;
   }
 
   .hero-slide.is-active {
@@ -169,11 +193,12 @@ const slideCount = 3;
   }
 
   .slide-controls {
-    margin-top: 36px;
+    position: absolute;
+    right: var(--gutter);
+    bottom: 76px;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 14px;
+    gap: 18px;
   }
 
   .slide-dots {
@@ -182,13 +207,14 @@ const slideCount = 3;
   }
 
   .slide-dots .dot {
-    width: 22px;
-    height: 7px;
-    border-radius: 4px;
-    border: none;
+    width: 30px;
+    height: 24px;
+    border-block: 10px solid transparent;
+    border-inline: 0;
     padding: 0;
     cursor: pointer;
-    background: rgba(243, 235, 221, 0.35);
+    background: rgba(243, 235, 221, 0.6);
+    background-clip: padding-box;
     transition: background 0.3s ease;
   }
 
@@ -198,22 +224,21 @@ const slideCount = 3;
   }
 
   .slide-dots .dot[aria-current="true"] {
-    background: var(--gold);
+    background-color: var(--gold);
   }
 
   .pause-toggle {
     display: flex;
     align-items: center;
     gap: 8px;
-    background: rgba(0, 0, 0, 0.25);
+    background: rgba(20, 12, 10, 0.72);
     border: 1px solid rgba(243, 235, 221, 0.3);
-    border-radius: 999px;
+    border-radius: 2px;
     padding: 6px 14px;
     cursor: pointer;
     color: var(--on-dark);
     font-family: var(--font-utility);
-    font-size: 0.7rem;
-    letter-spacing: 0.05em;
+    font-size: 0.78rem;
   }
 
   .pause-toggle:focus-visible {
@@ -265,63 +290,62 @@ const slideCount = 3;
   }
 
   .hero-copy {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 48px 56px 48px 40px;
-    color: var(--on-dark);
+    width: 100%;
+    max-width: var(--content);
+    margin-inline: auto;
   }
 
-  .hero-copy .eyebrow {
-    display: block;
-    margin-bottom: 18px;
-    /* The hero is a permanently-dark surface, so the page-base accent color
-       the .eyebrow default uses would be unreadable here. */
+  h1 {
+    font-size: clamp(2.7rem, 6vw, 5.2rem);
+    line-height: 1.04;
+    max-width: 11ch;
+    margin: 20px 0 24px;
+  }
+
+  h1 em {
     color: var(--gold-soft);
   }
 
-  .hero-copy h1 {
-    font-size: clamp(2.4rem, 4.4vw, 3.6rem);
-    line-height: 1.08;
-    margin: 0 0 22px;
-    color: var(--on-dark);
-  }
-
-  .hero-copy h1 em {
-    font-style: italic;
-    color: var(--gold-soft);
-  }
-
-  .hero-copy p.lede {
-    font-family: var(--font-editorial);
-    font-style: italic;
-    font-size: 1.3rem;
-    color: var(--on-dark-dim);
-    max-width: 42ch;
-    margin: 0 0 32px;
+  .lede {
+    max-width: 34ch;
+    margin: 0 0 34px;
   }
 
   .hero-actions {
     display: flex;
-    gap: 16px;
+    flex-wrap: wrap;
+    gap: 14px;
   }
 
   @media (max-width: 900px) {
+    /* The art becomes a picture above the copy, so neither has to sit on
+       top of the other at narrow widths. */
     .hero {
-      grid-template-columns: 1fr;
+      min-height: 0;
+      padding: calc(min(92vw, 520px) - 24px) var(--gutter) 40px;
     }
 
     .hero-image {
-      margin: 24px;
-      height: 280px;
+      bottom: auto;
+      height: min(92vw, 520px);
     }
 
-    .hero-copy {
-      padding: 24px 24px 48px;
+    .hero-image::after {
+      background: linear-gradient(transparent 55%, var(--night) 98%);
     }
 
-    .hero-actions {
-      flex-wrap: wrap;
+    .hero-slide :global(.art) {
+      object-position: 76% 60%;
+    }
+
+    h1 {
+      margin: 14px 0 18px;
+    }
+
+    .slide-controls {
+      position: static;
+      margin-top: 36px;
+      justify-content: space-between;
     }
   }
 </style>

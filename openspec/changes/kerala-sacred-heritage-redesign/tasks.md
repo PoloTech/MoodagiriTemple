@@ -150,6 +150,14 @@
       baseline specs (temple-history/deities-info/visit-info — unchanged, confirm no
       regression), confirming every scenario holds
 
+## 10. Layout Review, Temporary Artwork and Map
+
+- [x] 10.1 Fix layout defects found in review: history images not alternating, doubled
+      section padding on Home, gap in the gallery teaser, sticky nav not sticking
+- [x] 10.2 Fill every image slot with temporary illustrations, marked as illustrative
+- [x] 10.3 Add the compact page headers and two-column Visit page planned in design.md
+- [x] 10.4 Embed the temple's Google Maps location with directions links
+
 ## Workflow follow-up
 
 - Archive this change (`openspec archive kerala-sacred-heritage-redesign`) once QA confirms

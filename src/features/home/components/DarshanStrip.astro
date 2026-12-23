@@ -1,7 +1,7 @@
 ---
+import TempleHours from "../../visit-info/components/TempleHours.astro";
 import { getCollection } from "astro:content";
-import { timings, location } from "../../visit-info/content/visit-info";
-import PlaceholderTag from "../../../shared/components/PlaceholderTag.astro";
+import { location } from "../../visit-info/content/visit-info";
 
 // Only confirmed events are surfaced here — a placeholder entry would
 // otherwise show "[Festival name — placeholder]" on the home page.
@@ -14,8 +14,7 @@ const nextObservance = (await getCollection("events"))
   <div class="darshan-cell">
     <span class="eyebrow">Temple Hours</span>
     <div class="value">
-      {timings.value}
-      {timings.isPlaceholder && <PlaceholderTag />}
+      <TempleHours />
     </div>
   </div>
   <div class="darshan-cell">
@@ -35,12 +34,13 @@ const nextObservance = (await getCollection("events"))
 <style>
   .darshan-strip {
     position: relative;
-    margin: -36px 48px 0;
+    width: min(var(--content), 100% - 2 * var(--gutter));
+    margin: -52px auto 0;
     background: var(--cream);
     border: 1px solid var(--line);
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    box-shadow: 0 20px 50px -12px var(--shadow);
+    border-top: 3px solid var(--gold);
     z-index: 5;
   }
 
@@ -60,6 +60,8 @@ const nextObservance = (await getCollection("events"))
   .darshan-cell .value {
     font-family: var(--font-display);
     font-size: 1.2rem;
+    line-height: 1.4;
+    font-variant-numeric: lining-nums;
     margin-top: 6px;
     color: var(--ink);
   }
@@ -67,7 +69,7 @@ const nextObservance = (await getCollection("events"))
   @media (max-width: 900px) {
     .darshan-strip {
       grid-template-columns: 1fr;
-      margin: 0 24px;
+      margin-top: 24px;
     }
 
     .darshan-cell {

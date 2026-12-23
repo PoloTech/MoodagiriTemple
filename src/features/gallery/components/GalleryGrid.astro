@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import { galleryItems } from "../content/gallery";
 import PlaceholderTag from "../../../shared/components/PlaceholderTag.astro";
 ---
@@ -9,13 +10,25 @@ import PlaceholderTag from "../../../shared/components/PlaceholderTag.astro";
       type="button"
       class={`tile tile--${item.span}`}
       data-gallery-tile={index}
+      data-caption={item.caption}
+      data-full={item.image.src}
+      data-illustration={item.isPlaceholder ? "" : undefined}
       aria-label={`View image: ${item.caption}`}
     >
-      {/* Placeholder: replace with <img src={item.src} alt={item.caption} />
-            once real temple photography is supplied. */}
+      <Image
+        class="art"
+        src={item.image}
+        alt=""
+        widths={[400, 800, 1200]}
+        sizes={
+          item.span === "wide"
+            ? "(max-width: 900px) 100vw, 620px"
+            : "(max-width: 900px) 50vw, 310px"
+        }
+      />
       <span class="tile-caption">
         {item.caption}
-        {item.isPlaceholder && <PlaceholderTag />}
+        {item.isPlaceholder && <PlaceholderTag label="Illustration" />}
       </span>
     </button>
   ))}
@@ -45,7 +58,7 @@ import PlaceholderTag from "../../../shared/components/PlaceholderTag.astro";
       &#8249;
     </button>
     <figure class="lb-figure">
-      <div class="lb-image" data-lightbox-image></div>
+      <img class="lb-image" data-lightbox-image alt="" />
       <figcaption class="lb-caption" data-lightbox-caption></figcaption>
     </figure>
     <button
@@ -60,8 +73,6 @@ import PlaceholderTag from "../../../shared/components/PlaceholderTag.astro";
 </div>
 
 <script>
-  import { galleryItems } from "../content/gallery";
-
   const lightbox = document.querySelector<HTMLElement>("[data-lightbox]");
   const tiles = Array.from(
     document.querySelectorAll<HTMLButtonElement>("[data-gallery-tile]"),
@@ -71,7 +82,9 @@ import PlaceholderTag from "../../../shared/components/PlaceholderTag.astro";
     const caption = lightbox.querySelector<HTMLElement>(
       "[data-lightbox-caption]",
     );
-    const image = lightbox.querySelector<HTMLElement>("[data-lightbox-image]");
+    const image = lightbox.querySelector<HTMLImageElement>(
+      "[data-lightbox-image]",
+    );
     const closeBtn = lightbox.querySelector<HTMLButtonElement>(
       "[data-lightbox-close]",
     );
@@ -86,13 +99,18 @@ import PlaceholderTag from "../../../shared/components/PlaceholderTag.astro";
     let lastFocused: HTMLElement | null = null;
 
     function show(index: number) {
-      activeIndex = (index + galleryItems.length) % galleryItems.length;
-      const item = galleryItems[activeIndex];
-      if (caption) caption.textContent = item.caption;
-      if (image) {
-        // No real photography yet, so every item falls back to the shared
-        // placeholder fill; once `src` is populated this swaps the image.
-        image.style.backgroundImage = item.src ? `url(${item.src})` : "";
+      activeIndex = (index + tiles.length) % tiles.length;
+      const {
+        caption: text = "",
+        full,
+        illustration,
+      } = tiles[activeIndex].dataset;
+      const label =
+        illustration === undefined ? text : `${text} (illustration)`;
+      if (caption) caption.textContent = label;
+      if (image && full) {
+        image.src = full;
+        image.alt = label;
       }
     }
 
@@ -156,18 +174,27 @@ import PlaceholderTag from "../../../shared/components/PlaceholderTag.astro";
 <style>
   .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-auto-rows: 150px;
-    gap: 12px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: clamp(150px, 17vw, 230px);
+    grid-auto-flow: dense;
+    gap: 14px;
   }
 
   .tile {
     position: relative;
     padding: 0;
+    border: 0;
     cursor: pointer;
     background: var(--sandstone);
-    border: 1px solid var(--gold);
     overflow: hidden;
+  }
+
+  .tile :global(.art) {
+    transition: transform 0.6s ease;
+  }
+
+  .tile:hover :global(.art) {
+    transform: scale(1.035);
   }
 
   .tile--wide {
@@ -190,21 +217,14 @@ import PlaceholderTag from "../../../shared/components/PlaceholderTag.astro";
     left: 0;
     right: 0;
     bottom: 0;
-    padding: 10px 12px;
+    padding: 44px 16px 14px;
     font-family: var(--font-utility);
-    font-size: 0.72rem;
-    /* Both must flip together: a hardcoded light background with a
-       theme-flipping text color made the caption invisible in dark mode.
-       Kept fully opaque so the caption's contrast is its own, rather than
-       depending on whatever placeholder fill or photograph sits beneath. */
-    color: var(--ink);
-    background: var(--cream);
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.5;
     text-align: left;
-  }
-
-  .tile:hover .tile-caption,
-  .tile:focus-visible .tile-caption {
-    background: var(--cream);
+    color: var(--on-dark);
+    background: linear-gradient(transparent, rgba(20, 12, 10, 0.88) 60%);
   }
 
   .lightbox {
@@ -233,13 +253,15 @@ import PlaceholderTag from "../../../shared/components/PlaceholderTag.astro";
 
   .lb-figure {
     flex: 1;
+    min-width: 0;
     margin: 0;
   }
 
   .lb-image {
-    aspect-ratio: 3 / 2;
-    background: var(--sandstone);
-    border: 1px solid var(--gold);
+    display: block;
+    max-width: 100%;
+    max-height: 74vh;
+    margin-inline: auto;
   }
 
   .lb-caption {
@@ -284,10 +306,16 @@ import PlaceholderTag from "../../../shared/components/PlaceholderTag.astro";
     outline-offset: 3px;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .tile :global(.art) {
+      transition: none;
+    }
+  }
+
   @media (max-width: 900px) {
     .gallery-grid {
       grid-template-columns: repeat(2, 1fr);
-      grid-auto-rows: 130px;
+      grid-auto-rows: 170px;
     }
 
     .tile--wide {

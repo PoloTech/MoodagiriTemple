@@ -4,13 +4,12 @@ import { withBase } from "../../../shared/base-path";
 ---
 
 {activeAnnouncement && (
-  <section class="announcements">
-    <div class="inner">
-      <span class="eyebrow">Announcement</span>
-      <p class="text">{activeAnnouncement.text}</p>
+  <section class="announcement">
+    <div class="wrap">
+      <p>{activeAnnouncement.text}</p>
       {activeAnnouncement.linkHref && (
-        <a href={withBase(activeAnnouncement.linkHref)} class="text-link">
-          {activeAnnouncement.linkLabel ?? "Learn more"} →
+        <a href={withBase(activeAnnouncement.linkHref)} class="btn btn-ghost">
+          {activeAnnouncement.linkLabel ?? "Learn more"}
         </a>
       )}
     </div>
@@ -18,34 +17,26 @@ import { withBase } from "../../../shared/base-path";
 )}
 
 <style>
-  .announcements {
-    padding: 56px 48px;
-    background: var(--sandstone);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
+  .announcement {
+    padding: clamp(44px, 5vw, 68px) var(--gutter);
+    background: var(--night-soft);
   }
 
-  .inner {
-    max-width: 760px;
-    margin: 0 auto;
-    text-align: center;
+  .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px 56px;
   }
 
-  .eyebrow {
-    display: block;
-    margin-bottom: 14px;
-  }
-
-  .text {
+  p {
+    flex: 1 1 420px;
+    margin: 0;
+    max-width: 44ch;
     font-family: var(--font-editorial);
-    font-size: 1.3rem;
-    color: var(--ink);
-    margin: 0 0 18px;
-  }
-
-  @media (max-width: 700px) {
-    .announcements {
-      padding: 40px 24px;
-    }
+    font-size: clamp(1.4rem, 2.3vw, 1.9rem);
+    line-height: 1.35;
+    color: var(--on-dark);
   }
 </style>

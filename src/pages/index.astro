@@ -1,4 +1,5 @@
 ---
+import { siteConfig } from "../site-config";
 import Layout from "../shared/components/Layout.astro";
 import HeroSlider from "../features/home/components/HeroSlider.astro";
 import DarshanStrip from "../features/home/components/DarshanStrip.astro";
@@ -13,7 +14,7 @@ import VisitCtaBand from "../features/home/components/VisitCtaBand.astro";
 
 <Layout
   title="Home"
-  description="Mudagiri Sri Venkitachalapathi Temple, Pollapoil — a sanctuary of devotion, history, and daily worship."
+  description={`${siteConfig.templeName}, Pollapoyil — a sanctuary of devotion, history, and daily worship.`}
 >
   <HeroSlider />
   <DarshanStrip />

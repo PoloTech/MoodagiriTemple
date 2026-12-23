@@ -1,108 +1,112 @@
 ---
-import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+import { getCollection, render } from "astro:content";
 import { withBase } from "../../../shared/base-path";
 
-const entries = (await getCollection("deities")).sort(
+const [primary, ...others] = (await getCollection("deities")).sort(
   (a, b) => a.data.sortOrder - b.data.sortOrder,
 );
+const { Content } = await render(primary);
 ---
 
-<section class="section parchment">
-  <div class="section-inner">
-    <div class="section-head">
-      <span class="eyebrow">Deities</span>
-      <h2>The divine presence</h2>
+<section class="deities on-dark">
+  <div class="text">
+    <span class="eyebrow">{primary.data.role}</span>
+    <h2 class="section-title">{primary.data.name}</h2>
+    <div class="intro">
+      <Content />
     </div>
-    <div class="deities-row">
-      {entries.map((entry) => (
-        <div class="deity-panel">
-          <svg class="glyph" viewBox="0 0 32 32" aria-hidden="true">
-            <rect class="tier" x="13" y="2" width="6" height="5" />
-            <rect class="tier" x="9" y="8" width="14" height="6" />
-            <rect class="tier" x="5" y="15" width="22" height="15" />
-          </svg>
-          <h3>{entry.data.name}</h3>
-          <p>{entry.data.role}</p>
-        </div>
+    <ul>
+      {others.map(({ data }) => (
+        <li>
+          <h3>{data.name}</h3>
+          <span>{data.ritualInfo}</span>
+        </li>
       ))}
-    </div>
-    <div class="see-all">
-      <a href={withBase("deities")} class="text-link">
-        See all deities →
-      </a>
-    </div>
+    </ul>
+    <a href={withBase("deities")} class="text-link">
+      About the deities
+    </a>
+  </div>
+  <div class="picture">
+    <Image
+      class="art"
+      src={primary.data.image}
+      alt={primary.data.imageAlt}
+      widths={[600, 900, 1200]}
+      sizes="(max-width: 900px) 100vw, 50vw"
+    />
   </div>
 </section>
 
 <style>
-  .section {
-    padding: 96px 48px;
-  }
-
-  .section.parchment {
-    background: var(--sandstone);
-  }
-
-  .section-inner {
-    max-width: 1180px;
-    margin: 0 auto;
-  }
-
-  .section-head {
-    text-align: center;
-    margin-bottom: 8px;
-  }
-
-  .section-head h2 {
-    font-size: 2.2rem;
-  }
-
-  .deities-row {
+  .deities {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: var(--gold);
-    border: 1px solid var(--gold);
-    margin-top: 44px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .deity-panel {
-    background: var(--night);
-    padding: 40px 32px;
-    color: var(--on-dark);
-    text-align: center;
+  .text {
+    /* Left edge lines up with .wrap while the picture bleeds off the right. */
+    padding: var(--section-y) clamp(32px, 6vw, 96px) var(--section-y)
+      max(var(--gutter), calc((100vw - var(--content)) / 2));
+    align-self: center;
   }
 
-  .glyph {
-    width: 32px;
-    height: 32px;
-    margin: 0 auto 18px;
+  .picture {
+    position: relative;
+    min-height: 640px;
   }
 
-  .glyph .tier {
-    fill: var(--gold);
+  .picture :global(.art) {
+    position: absolute;
+    inset: 0;
+    object-position: 50% 70%;
   }
 
-  .deity-panel h3 {
-    color: var(--on-dark);
-    font-size: 1.2rem;
-    margin: 0 0 6px;
+  .intro :global(p) {
+    font-size: 1.1rem;
+    margin: 22px 0 32px;
+    max-width: 46ch;
   }
 
-  .deity-panel p {
-    font-family: var(--font-utility);
-    font-size: 0.82rem;
-    color: var(--on-dark-dim);
+  ul {
+    list-style: none;
+    margin: 0 0 32px;
+    padding: 0;
+  }
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 2px 20px;
+    padding: 16px 0;
+    border-top: 1px solid rgba(243, 235, 221, 0.2);
+  }
+
+  li h3 {
+    font-size: 1.4rem;
     margin: 0;
   }
 
+  li span {
+    font-size: 0.92rem;
+  }
+
   @media (max-width: 900px) {
-    .section {
-      padding: 60px 24px;
+    .deities {
+      grid-template-columns: minmax(0, 1fr);
     }
 
-    .deities-row {
-      grid-template-columns: 1fr;
+    .picture {
+      order: -1;
+      min-height: 0;
+      aspect-ratio: 1;
+    }
+
+    .text {
+      padding: 48px var(--gutter) var(--section-y);
     }
   }
 </style>

@@ -1,9 +1,10 @@
 ---
-title: "[Festival name — placeholder]"
-monthReference: "[Month]"
+title: Further annual festivals
+monthReference: "Dates awaited"
 category: Annual
 sortOrder: 11
 isPlaceholder: true
 ---
 
-Description pending — to be confirmed with temple committee.
+The rest of the festival calendar will be listed here once the temple
+committee confirms it.

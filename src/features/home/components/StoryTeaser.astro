@@ -1,78 +1,88 @@
 ---
+import { Image } from "astro:assets";
 import { withBase } from "../../../shared/base-path";
+import journey from "../../../assets/art/journey.webp";
+import returning from "../../../assets/art/return.webp";
 ---
 
 <section class="section">
-  <div class="section-inner story">
-    <!-- Placeholder: replace with a real photograph of the temple's sanctum
-         or grounds once available. -->
-    <div class="story-photo"></div>
-    <div>
-      <div class="gold-rule"></div>
-      <h2>Centuries of faith, a sacred return</h2>
-      <p>
-        Once part of South Canara under Madras Presidency, Pollapoil's temple to
-        Sri Venkitachalapathi fell silent for a generation — until, on December
-        6th 2025, the community came together to reconsecrate and rebuild.
+  <div class="wrap story">
+    <div class="pictures">
+      <Image
+        class="then"
+        src={journey}
+        alt="Illustration of families walking a winding path towards a small hill shrine"
+        widths={[480, 900]}
+        sizes="(max-width: 900px) 70vw, 440px"
+      />
+      <Image
+        class="now"
+        src={returning}
+        alt="Illustration of villagers gathered at sunrise before a garlanded shrine"
+        widths={[320, 640]}
+        sizes="(max-width: 900px) 45vw, 280px"
+      />
+    </div>
+    <div class="text">
+      <h2 class="section-title">Centuries of faith, a sacred return</h2>
+      <p class="lede">
+        Once part of South Canara under Madras Presidency, Pollapoyil's temple
+        to Sree Venkata Chalapathi fell silent for a generation — until, on
+        December 6th 2025, the community came together to reconsecrate and
+        rebuild.
       </p>
       <a href={withBase("history")} class="text-link">
-        Read the full history →
+        Read the full history
       </a>
     </div>
   </div>
 </section>
 
 <style>
-  .section {
-    padding: 96px 48px;
-  }
-
-  .section-inner {
-    max-width: 1180px;
-    margin: 0 auto;
-  }
-
   .story {
     display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
-    gap: 72px;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+    gap: clamp(40px, 7vw, 104px);
     align-items: center;
   }
 
-  .story-photo {
-    aspect-ratio: 4 / 5;
-    background: var(--sandstone);
-    border: 1px solid var(--gold);
+  /* Two overlapping prints: the first migration, and the return. */
+  .pictures {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    align-items: end;
   }
 
-  .gold-rule {
-    width: 56px;
-    height: 1px;
-    background: var(--gold);
-    margin-bottom: 20px;
+  .pictures img {
+    display: block;
+    width: 100%;
+    height: auto;
+    grid-row: 1;
   }
 
-  .story h2 {
-    font-size: 2.1rem;
-    margin: 0 0 18px;
+  .then {
+    grid-column: 1 / 10;
+    margin-bottom: 72px;
   }
 
-  .story p {
-    font-family: var(--font-editorial);
-    font-size: 1.2rem;
+  .now {
+    grid-column: 7 / 13;
+    border: 8px solid var(--cream);
+  }
+
+  .lede {
     color: var(--ink-soft);
-    max-width: 48ch;
-    margin: 0 0 20px;
+    margin: 24px 0 28px;
+    max-width: 38ch;
   }
 
   @media (max-width: 900px) {
-    .section {
-      padding: 60px 24px;
+    .story {
+      grid-template-columns: minmax(0, 1fr);
     }
 
-    .story {
-      grid-template-columns: 1fr;
-      gap: 32px;
+    .then {
+      margin-bottom: 44px;
     }
   }
 </style>

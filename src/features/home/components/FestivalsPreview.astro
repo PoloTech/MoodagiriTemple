@@ -1,6 +1,9 @@
 ---
+import { Image } from "astro:assets";
 import { getCollection, render } from "astro:content";
 import { withBase } from "../../../shared/base-path";
+import EventDate from "../../events/components/EventDate.astro";
+import festival from "../../../assets/art/festival-night.webp";
 
 const entries = (await getCollection("events"))
   .filter((entry) => !entry.data.isPlaceholder)
@@ -15,100 +18,124 @@ const rendered = await Promise.all(
 );
 ---
 
-<section class="section parchment">
-  <div class="section-inner">
-    <div class="section-head">
-      <span class="eyebrow">Festivals</span>
-      <h2>Observances this season</h2>
-    </div>
-    <div class="festival-list">
+<section class="festivals on-dark">
+  <div class="picture">
+    <Image
+      class="art"
+      src={festival}
+      alt="Illustration of a lamplit temple festival at night with ceremonial umbrellas"
+      widths={[900, 1400, 2000]}
+      sizes="(max-width: 900px) 160vw, 100vw"
+    />
+  </div>
+  <div class="wrap">
+    <div class="list">
+      <h2 class="section-title">Observances this season</h2>
       {rendered.map(({ entry, Content }) => (
-        <div class="festival-row">
-          <div class="date-chip">{entry.data.monthReference}</div>
+        <article>
+          <EventDate reference={entry.data.monthReference} />
           <div>
             <h3>{entry.data.title}</h3>
-            <div class="body-copy">
-              <Content />
-            </div>
+            <Content />
           </div>
-        </div>
+        </article>
       ))}
-    </div>
-    <div class="see-all">
       <a href={withBase("events")} class="text-link">
-        All festivals &amp; events →
+        All festivals and events
       </a>
     </div>
   </div>
 </section>
 
 <style>
-  .section {
-    padding: 96px 48px;
+  .festivals {
+    position: relative;
+    isolation: isolate;
+    padding: var(--section-y) var(--gutter);
+    /* Matches the night sky in the picture, in both themes. */
+    background: #161d20;
   }
 
-  .section.parchment {
-    background: var(--sandstone);
+  .picture {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
   }
 
-  .section-inner {
-    max-width: 1180px;
-    margin: 0 auto;
+  .picture :global(.art) {
+    object-position: 70% 100%;
   }
 
-  .section-head {
-    text-align: center;
-    margin-bottom: 44px;
+  .picture::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(19, 25, 29, 0.94),
+      rgba(19, 25, 29, 0.88) 48%,
+      rgba(19, 25, 29, 0) 70%
+    );
   }
 
-  .section-head h2 {
-    font-size: 2.2rem;
+  .list {
+    max-width: 600px;
   }
 
-  .festival-list {
-    max-width: 760px;
-    margin: 0 auto;
+  h2 {
+    margin: 0 0 28px;
   }
 
-  .festival-row {
+  article {
     display: grid;
-    grid-template-columns: 160px 1fr;
+    grid-template-columns: 128px minmax(0, 1fr);
     gap: 28px;
-    align-items: start;
-    padding: 26px 0;
-    border-top: 1px solid var(--line);
+    padding: 28px 0;
+    border-top: 1px solid rgba(243, 235, 221, 0.2);
   }
 
-  .festival-row:last-child {
-    border-bottom: 1px solid var(--line);
+  article :global(.date) {
+    color: var(--gold-soft);
   }
 
-  .date-chip {
-    font-family: var(--font-display);
-    font-style: italic;
-    color: var(--accent-text);
-    font-size: 1.05rem;
+  h3 {
+    font-size: 1.55rem;
+    margin: 0 0 8px;
   }
 
-  .festival-row h3 {
-    font-size: 1.3rem;
-    margin: 0 0 6px;
-  }
-
-  .body-copy :global(p) {
+  article :global(p) {
     margin: 0;
-    color: var(--ink-soft);
-    font-size: 0.92rem;
+    font-size: 0.98rem;
   }
 
-  @media (max-width: 700px) {
-    .section {
-      padding: 60px 24px;
+  .text-link {
+    display: inline-block;
+    margin-top: 16px;
+  }
+
+  @media (max-width: 900px) {
+    .festivals {
+      padding-top: 0;
     }
 
-    .festival-row {
-      grid-template-columns: 1fr;
-      gap: 8px;
+    .picture {
+      position: relative;
+      height: min(80vw, 460px);
+      margin-inline: calc(-1 * var(--gutter));
+    }
+
+    .picture::after {
+      background: linear-gradient(transparent 60%, #161d20);
+    }
+
+    .list {
+      max-width: none;
+      padding-top: 16px;
+    }
+
+    article {
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: 18px;
     }
   }
 </style>

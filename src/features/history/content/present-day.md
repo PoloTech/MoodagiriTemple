@@ -3,9 +3,11 @@ title: A sacred return
 timeReference: "December 6, 2025"
 order: 3
 isPlaceholder: false
+image: ../../../assets/art/return.webp
+imageAlt: "Illustration of villagers gathered at sunrise before a garlanded shrine"
 ---
 
-On December 6th, 2025, the people of Pollapoil came together and formed a
+On December 6th, 2025, the people of Pollapoyil came together and formed a
 committee to reconstruct and rejuvenate the holy shrine. The core temple
 land was registered, and an Ashtamangalya Prasnam was held with experts in
 astrology, architecture, and Vastu Shastra. Poojas, purification rites, and
