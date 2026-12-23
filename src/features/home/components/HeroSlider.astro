@@ -2,12 +2,20 @@
 import { siteConfig } from "../../../site-config";
 import { Image } from "astro:assets";
 import { withBase } from "../../../shared/base-path";
+import deity from "../../../assets/art/deity-photo.webp";
 import dusk from "../../../assets/art/temple-dusk.webp";
 import lamps from "../../../assets/art/sanctum-lamps.webp";
 import festival from "../../../assets/art/festival-night.webp";
 
 // Temporary illustrations; swap for real temple photography when supplied.
-const slides = [dusk, lamps, festival];
+// `at` is the object-position on wide screens, `narrowAt` on phones.
+const scenery = { at: "60% 72%", narrowAt: "76% 60%" };
+const slides = [
+  { image: deity, at: "60% 50%", narrowAt: "100% 50%" },
+  { image: dusk, ...scenery },
+  { image: lamps, ...scenery },
+  { image: festival, ...scenery },
+];
 ---
 
 <header class="hero on-dark" id="home" data-hero-slider>
@@ -17,11 +25,14 @@ const slides = [dusk, lamps, festival];
         class:list={["hero-slide", { "is-active": index === 0 }]}
         data-slide={index}
         aria-hidden={index !== 0}
+        style={`--at: ${slide.at}; --narrow-at: ${slide.narrowAt}`}
       >
         <Image
           class="art"
-          src={slide}
-          alt=""
+          src={slide.image}
+          alt={
+            index === 0 ? `${siteConfig.templeName}: the Lord, garlanded` : ""
+          }
           widths={[900, 1400, 2000]}
           sizes="(max-width: 900px) 160vw, 100vw"
           loading="eager"
@@ -191,7 +202,7 @@ const slides = [dusk, lamps, festival];
   }
 
   .hero-slide :global(.art) {
-    object-position: 60% 72%;
+    object-position: var(--at);
   }
 
   .hero-slide.is-active {
@@ -210,6 +221,9 @@ const slides = [dusk, lamps, festival];
   .slide-dots {
     display: flex;
     gap: 10px;
+    padding: 3px 12px;
+    border-radius: 2px;
+    background: rgba(20, 12, 10, 0.72);
   }
 
   .slide-dots .dot {
@@ -349,7 +363,7 @@ const slides = [dusk, lamps, festival];
     }
 
     .hero-slide :global(.art) {
-      object-position: 76% 60%;
+      object-position: var(--narrow-at);
     }
 
     h1 {

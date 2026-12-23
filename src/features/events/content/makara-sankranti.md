@@ -2,7 +2,7 @@
 title: Makara Sankramam Celebration
 monthReference: "January 14, 2027"
 category: Major
-sortOrder: 3
+sortOrder: 2
 isPlaceholder: false
 ---
 

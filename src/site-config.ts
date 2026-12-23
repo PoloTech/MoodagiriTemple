@@ -13,6 +13,10 @@ export const siteConfig = {
 
   address: "Pollapoyil, Kodakkad PO, Kasaragod District, Kerala",
 
+  /** Shown in the footer and on the Visit page, as tap-to-call links. */
+  phones: ["+91 95395 76700", "+91 94474 45401"],
+  email: "moodagiritemple@gmail.com",
+
   /** Opening hours. Add, remove or edit sessions freely; each one is shown
    *  on its own line. */
   hours: {

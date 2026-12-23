@@ -1,0 +1,43 @@
+---
+import { siteConfig } from "../../../site-config";
+
+interface Props {
+  kind: "phone" | "email";
+}
+
+const links =
+  Astro.props.kind === "phone"
+    ? siteConfig.phones.map((phone) => ({
+        href: `tel:${phone.replace(/\s/g, "")}`,
+        text: phone,
+      }))
+    : [{ href: `mailto:${siteConfig.email}`, text: siteConfig.email }];
+---
+
+{links.map(({ href, text }) => {
+  // On narrow screens an email address may wrap, but only before the @.
+  const [name, domain] = text.split("@");
+  return (
+    <a class="contact-link" href={href}>
+      {name}
+      {domain && (
+        <>
+          <wbr />@{domain}
+        </>
+      )}
+    </a>
+  );
+})}
+
+<style>
+  .contact-link {
+    display: block;
+    width: fit-content;
+    text-decoration: none;
+    font-variant-numeric: lining-nums;
+  }
+
+  .contact-link:hover {
+    text-decoration: underline;
+  }
+</style>
