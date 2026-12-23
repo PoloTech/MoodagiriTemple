@@ -14,7 +14,7 @@ const { name, role, ritualInfo, isPlaceholder, image, imageAlt } = entry.data;
 const { Content } = await render(entry);
 ---
 
-<article class:list={["deity", "reveal", { featured, "on-dark": featured }]}>
+<article class:list={["deity", { featured, "on-dark": featured }]}>
   <div class="picture">
     <Image
       class="art"
@@ -45,26 +45,26 @@ const { Content } = await render(entry);
   }
 
   .text {
-    padding-top: 26px;
+    padding-top: var(--space-24);
   }
 
   h2 {
-    font-size: 1.9rem;
-    margin: 10px 0 12px;
+    font-size: clamp(1.5rem, 2.2vw, 1.875rem);
+    margin: var(--space-8) 0 var(--space-12);
   }
 
   .text :global(p) {
     margin: 0;
-    max-width: 54ch;
+    max-width: var(--measure);
     color: var(--ink-soft);
   }
 
   .text .ritual {
-    margin-top: 18px;
-    padding-top: 16px;
+    margin-top: var(--space-16);
+    padding-top: var(--space-16);
     border-top: 1px solid var(--line);
-    font-family: var(--font-utility);
-    font-size: 0.88rem;
+    font-family: var(--font-body);
+    font-size: var(--text-small);
     font-weight: 600;
     color: var(--accent-text);
   }
@@ -82,21 +82,21 @@ const { Content } = await render(entry);
 
   .featured .text {
     align-self: center;
-    padding: clamp(28px, 5vw, 80px);
+    padding: var(--columns);
   }
 
   .featured h2 {
-    font-size: clamp(2.1rem, 3.8vw, 3.3rem);
-    margin: 14px 0 20px;
+    font-size: var(--h2);
+    margin: var(--space-8) 0 var(--space-16);
   }
 
   .featured .text :global(p) {
-    font-size: 1.1rem;
+    font-size: 1.125rem;
     color: var(--on-dark-dim);
   }
 
   .featured .text .ritual {
-    font-size: 0.92rem;
+    font-size: var(--text-small);
     color: var(--gold-soft);
     border-color: rgba(243, 235, 221, 0.2);
   }

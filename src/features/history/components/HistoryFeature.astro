@@ -14,7 +14,7 @@ const { title, timeReference, isPlaceholder, image, imageAlt } = entry.data;
 const { Content } = await render(entry);
 ---
 
-<article class:list={["chapter", "reveal", { flip }]}>
+<article class:list={["chapter", { flip }]}>
   <div class="picture">
     <Image
       class="art"
@@ -38,31 +38,28 @@ const { Content } = await render(entry);
   .chapter {
     display: grid;
     grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-    gap: clamp(32px, 7vw, 104px);
+    gap: var(--space-24) var(--columns);
     align-items: center;
   }
 
   .picture {
     aspect-ratio: 4 / 5;
-    max-height: 680px;
+    max-height: 560px;
     width: 100%;
   }
 
   h2 {
-    font-size: clamp(2rem, 3.4vw, 2.9rem);
-    margin: 14px 0 22px;
+    margin: var(--space-8) 0 var(--space-16);
   }
 
   .text :global(p) {
-    font-size: 1.08rem;
-    line-height: 1.75;
     color: var(--ink-soft);
-    max-width: 52ch;
+    max-width: var(--measure);
     margin: 0;
   }
 
   .text :global(p + p) {
-    margin-top: 1.1em;
+    margin-top: var(--space-16);
   }
 
   .flip .picture {

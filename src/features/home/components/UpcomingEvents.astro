@@ -1,0 +1,204 @@
+---
+import { Image } from "astro:assets";
+import { datedEvents } from "../../events/upcoming";
+import { flyers } from "../../announcements/flyers";
+import { withBase } from "../../../shared/base-path";
+import EventDate from "../../events/components/EventDate.astro";
+import festival from "../../../assets/art/festival-night.webp";
+
+const events = await datedEvents();
+const lead = events.find((event) => event.featured) ?? events[0];
+---
+
+<section class="section events on-dark" aria-labelledby="events-title">
+  <div class="wrap">
+    <h2 class="section-title" id="events-title">
+      Upcoming events
+    </h2>
+    <div class="list" data-events>
+      {events.map((event) => (
+        <article
+          class:list={{ lead: event === lead }}
+          data-event-date={event.date}
+        >
+          <div class="picture">
+            <Image
+              class="art"
+              src={festival}
+              alt="Illustration of a lamplit temple festival at night with ceremonial umbrellas"
+              widths={[600, 1000, 1600]}
+              sizes="(max-width: 900px) 160vw, 900px"
+            />
+          </div>
+          <div class="body">
+            <EventDate reference={event.monthReference} />
+            <div>
+              <h3>{event.title}</h3>
+              {event.time && <p class="time">{event.time}</p>}
+              {event.summary && <p>{event.summary}</p>}
+            </div>
+          </div>
+        </article>
+      ))}
+      <p data-none hidden={events.length > 0}>
+        The next dates will be announced soon.
+      </p>
+    </div>
+    <div class="actions">
+      <a href={withBase("events")} class="text-link">
+        All festivals and events
+      </a>
+      {flyers.length > 0 && (
+        <button type="button" class="text-link" data-flyer-open hidden>
+          View {flyers[0].label}
+        </button>
+      )}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { hidePast } from "../../events/hide-past";
+
+  const list = document.querySelector("[data-events]");
+  if (list) {
+    const left = hidePast(list);
+    // Once the featured event has passed, the next one takes its place.
+    if (!left.some((event) => event.classList.contains("lead")))
+      left[0]?.classList.add("lead");
+    if (!left.length)
+      list.querySelector<HTMLElement>("[data-none]")!.hidden = false;
+  }
+</script>
+
+<style>
+  .events {
+    /* Matches the night sky in the picture, in both themes. */
+    background: #161d20;
+  }
+
+  .list {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-auto-rows: 1fr;
+    column-gap: var(--columns);
+  }
+
+  article {
+    grid-column: 2;
+    display: grid;
+    align-items: center;
+    padding-block: var(--space-16);
+    border-top: 1px solid rgba(243, 235, 221, 0.24);
+  }
+
+  article:last-of-type {
+    border-bottom: 1px solid rgba(243, 235, 221, 0.24);
+  }
+
+  .body {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: var(--space-16);
+  }
+
+  .body :global(.date) {
+    color: var(--gold-soft);
+  }
+
+  .picture {
+    display: none;
+  }
+
+  /* The featured event: a large card down the left, picture above text. */
+  .lead {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0;
+    border: 0 !important;
+    background: #0f1417;
+  }
+
+  /* The only event left takes the full width. */
+  .lead:only-of-type {
+    grid-column: 1 / -1;
+  }
+
+  .lead .picture {
+    display: block;
+    position: relative;
+    flex: 1;
+    min-height: 240px;
+  }
+
+  .lead .picture :global(.art) {
+    position: absolute;
+    inset: 0;
+    object-position: 82% 92%;
+  }
+
+  .lead .body {
+    padding: var(--space-24);
+  }
+
+  h3 {
+    margin: 0 0 var(--space-4);
+  }
+
+  .lead h3 {
+    font-size: 1.75rem;
+  }
+
+  article p {
+    margin: 0;
+    max-width: var(--measure);
+  }
+
+  .time {
+    font-weight: 600;
+    color: var(--gold-soft);
+  }
+
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  button[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    .list {
+      grid-template-columns: minmax(0, 1fr);
+      grid-auto-rows: auto;
+    }
+
+    article,
+    .lead {
+      grid-column: 1;
+      grid-row: auto;
+    }
+
+    .lead {
+      order: -1;
+    }
+
+    .body {
+      grid-template-columns: 88px minmax(0, 1fr);
+    }
+
+    .lead .picture {
+      min-height: 200px;
+    }
+
+    .lead .body {
+      padding: var(--space-16);
+    }
+  }
+</style>

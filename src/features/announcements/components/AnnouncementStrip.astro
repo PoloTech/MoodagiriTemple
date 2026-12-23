@@ -1,106 +1,86 @@
 ---
-import { siteConfig } from "../../../site-config";
 import { withBase } from "../../../shared/base-path";
-
-const { accountNumber, bankShort, ifsc } = siteConfig.donation;
 ---
 
-<div class="announce-strip" data-announcement-strip="donation-appeal">
-  <p>
-    Help the temple rise again. Donate to {bankShort}{" "}
-    <span class="detail">A/c {accountNumber},</span>{" "}
-    <span class="detail">IFSC {ifsc}</span>
-    <a href={withBase("#donate")}>How to donate</a>
-  </p>
-  <button
-    type="button"
-    class="dismiss"
-    data-announcement-dismiss
-    aria-label="Dismiss announcement"
-  >
-    &times;
-  </button>
+<div class="strip" data-donation-bar>
+  <div class="wrap row">
+    <p>
+      Help the temple rise again
+      <a href={withBase("#donate")}>Donate</a>
+    </p>
+    <button type="button" aria-label="Close this message">
+      &times;
+    </button>
+  </div>
 </div>
 
-<script>
-  const STORAGE_PREFIX = "dismissed-announcement:";
-
-  document
-    .querySelectorAll<HTMLElement>("[data-announcement-strip]")
-    .forEach((strip) => {
-      const id = strip.dataset.announcementStrip;
-      if (!id) return;
-      if (sessionStorage.getItem(STORAGE_PREFIX + id) === "1") {
-        strip.remove();
-        return;
-      }
-      strip
-        .querySelector("[data-announcement-dismiss]")
-        ?.addEventListener("click", () => {
-          sessionStorage.setItem(STORAGE_PREFIX + id, "1");
-          strip.remove();
-        });
+<!-- Inline, straight after the bar, so a closed bar never flashes up. -->
+<script is:inline>
+  (() => {
+    const KEY = "donation-bar-closed";
+    const bar = document.querySelector("[data-donation-bar]");
+    // Storage can be blocked; the bar then simply returns on the next page.
+    try {
+      if (localStorage.getItem(KEY)) return bar.remove();
+    } catch {}
+    bar.querySelector("button").addEventListener("click", () => {
+      try {
+        localStorage.setItem(KEY, "1");
+      } catch {}
+      bar.remove();
     });
+  })();
 </script>
 
 <style>
-  .announce-strip {
+  .strip {
     background: var(--night-soft);
     color: var(--on-dark);
-    padding: 10px 24px;
+    font-size: var(--text-small);
+  }
+
+  .row {
+    position: relative;
     display: flex;
     justify-content: center;
+  }
+
+  p {
+    display: flex;
     align-items: center;
-    gap: 16px;
-    font-family: var(--font-utility);
-    font-size: 0.82rem;
-    text-align: center;
-    position: relative;
-  }
-
-  .announce-strip p {
+    gap: var(--space-12);
     margin: 0;
-    max-width: 130ch;
-  }
-
-  .detail {
-    font-weight: 700;
     white-space: nowrap;
   }
 
-  .announce-strip a {
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
     color: var(--gold-soft);
-    text-decoration: underline;
-    margin-left: 8px;
-    white-space: nowrap;
+    font-weight: 600;
+    text-underline-offset: 4px;
   }
 
-  .dismiss {
+  button {
     position: absolute;
-    right: 20px;
+    right: calc(-1 * var(--space-12));
+    top: 0;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
     background: none;
-    border: none;
     color: var(--on-dark);
-    opacity: 0.65;
-    cursor: pointer;
-    font-size: 1.1rem;
+    font-size: 1.25rem;
     line-height: 1;
-    padding: 4px 8px;
+    cursor: pointer;
   }
 
-  .dismiss:hover {
-    opacity: 1;
-  }
-
-  .dismiss:focus-visible {
-    outline: 2px solid var(--gold);
-    outline-offset: 2px;
-  }
-
-  @media (max-width: 700px) {
-    .announce-strip {
-      padding: 10px 44px 10px 16px;
-      font-size: 0.76rem;
+  @media (max-width: 480px) {
+    .row {
+      justify-content: flex-start;
     }
   }
 </style>

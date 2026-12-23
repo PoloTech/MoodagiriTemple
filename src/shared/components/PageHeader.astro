@@ -24,7 +24,7 @@ const { eyebrow, title, intro, image, position = "50% 60%" } = Astro.props;
     loading="eager"
     style={`object-position: ${position}`}
   />
-  <div class="copy">
+  <div class="wrap">
     <span class="eyebrow">{eyebrow}</span>
     <h1>{title}</h1>
     <p class="lede">{intro}</p>
@@ -34,10 +34,10 @@ const { eyebrow, title, intro, image, position = "50% 60%" } = Astro.props;
 <style>
   .page-header {
     position: relative;
-    min-height: clamp(340px, 46vh, 480px);
+    min-height: clamp(260px, 38vh, 380px);
     display: flex;
     align-items: flex-end;
-    padding: 64px var(--gutter) 48px;
+    padding-block: var(--space-48) var(--space-32);
     isolation: isolate;
   }
 
@@ -55,29 +55,17 @@ const { eyebrow, title, intro, image, position = "50% 60%" } = Astro.props;
     background: linear-gradient(
       90deg,
       rgba(29, 16, 14, 0.92),
-      rgba(29, 16, 14, 0.72) 45%,
-      rgba(29, 16, 14, 0.05) 78%
+      rgba(29, 16, 14, 0.8) 54%,
+      rgba(29, 16, 14, 0.05) 82%
     );
   }
 
-  .copy {
-    width: 100%;
-    max-width: var(--content);
-    margin-inline: auto;
-  }
-
   h1 {
-    font-size: clamp(2.5rem, 5.6vw, 4.5rem);
-    max-width: 13ch;
-    margin: 14px 0 16px;
+    max-width: 16ch;
+    margin: var(--space-8) 0 var(--space-16);
   }
 
-  .lede {
-    max-width: 40ch;
-    margin: 0;
-  }
-
-  @media (max-width: 700px) {
+  @media (max-width: 900px) {
     .page-header::before {
       background: linear-gradient(
         0deg,

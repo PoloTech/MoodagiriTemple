@@ -1,28 +1,11 @@
 ---
 import { Image } from "astro:assets";
 import { withBase } from "../../../shared/base-path";
-import silence from "../../../assets/art/silence.webp";
 import returning from "../../../assets/art/return.webp";
 ---
 
 <section class="section">
   <div class="wrap story">
-    <div class="pictures">
-      <Image
-        class="then"
-        src={silence}
-        alt="Illustration of a locked, overgrown shrine by moonlight, its key left on the step"
-        widths={[480, 900]}
-        sizes="(max-width: 900px) 70vw, 440px"
-      />
-      <Image
-        class="now"
-        src={returning}
-        alt="Illustration of villagers gathered at sunrise before a garlanded shrine"
-        widths={[320, 640]}
-        sizes="(max-width: 900px) 45vw, 280px"
-      />
-    </div>
     <div class="text">
       <h2 class="section-title">Centuries of faith, a sacred return</h2>
       <p class="lede">
@@ -31,9 +14,20 @@ import returning from "../../../assets/art/return.webp";
         was left on the step. Now the people of the village have come together
         to bring it back.
       </p>
-      <a href={withBase("history")} class="text-link">
-        Read the full history
-      </a>
+      <div class="actions">
+        <a href={withBase("history")} class="text-link">
+          Read our story
+        </a>
+      </div>
+    </div>
+    <div class="picture">
+      <Image
+        class="art"
+        src={returning}
+        alt="Illustration of villagers gathered at sunrise before a garlanded shrine"
+        widths={[480, 800, 1200]}
+        sizes="(max-width: 767px) 100vw, 580px"
+      />
     </div>
   </div>
 </section>
@@ -41,48 +35,27 @@ import returning from "../../../assets/art/return.webp";
 <style>
   .story {
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
-    gap: clamp(40px, 7vw, 104px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-24) var(--columns);
     align-items: center;
   }
 
-  /* Two overlapping prints: the years of silence, and the return. */
-  .pictures {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    align-items: end;
+  .picture {
+    height: 400px;
   }
 
-  .pictures img {
-    display: block;
-    width: 100%;
-    height: auto;
-    grid-row: 1;
+  .picture :global(.art) {
+    object-position: 50% 88%;
   }
 
-  .then {
-    grid-column: 1 / 10;
-    margin-bottom: 72px;
-  }
-
-  .now {
-    grid-column: 7 / 13;
-    border: 8px solid var(--cream);
-  }
-
-  .lede {
-    color: var(--ink-soft);
-    margin: 24px 0 28px;
-    max-width: 38ch;
-  }
-
-  @media (max-width: 900px) {
+  @media (max-width: 767px) {
     .story {
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .then {
-      margin-bottom: 44px;
+    .picture {
+      height: 280px;
+      order: -1;
     }
   }
 </style>

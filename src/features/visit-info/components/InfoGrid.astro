@@ -22,18 +22,22 @@ import { directionsUrl, location, placeUrl } from "../content/visit-info";
       <dt>Dress</dt>
       <dd>{siteConfig.dressCode ?? "Coming soon"}</dd>
     </div>
-    <div>
-      <dt>Phone</dt>
-      <dd>
-        <ContactLinks kind="phone" />
-      </dd>
-    </div>
-    <div>
-      <dt>Email</dt>
-      <dd>
-        <ContactLinks kind="email" />
-      </dd>
-    </div>
+    {siteConfig.phones.length > 0 && (
+      <div>
+        <dt>Phone</dt>
+        <dd class="links">
+          <ContactLinks kind="phone" />
+        </dd>
+      </div>
+    )}
+    {siteConfig.email && (
+      <div>
+        <dt>Email</dt>
+        <dd class="links">
+          <ContactLinks kind="email" />
+        </dd>
+      </div>
+    )}
   </dl>
   <div class="actions">
     <a
@@ -52,46 +56,40 @@ import { directionsUrl, location, placeUrl } from "../content/visit-info";
 
 <style>
   dl {
-    margin: 0 0 32px;
+    margin: 0;
   }
 
   dl > div {
     display: grid;
     grid-template-columns: 88px 1fr;
-    gap: 16px;
-    padding: 20px 0;
+    gap: var(--space-16);
+    padding-block: var(--space-16);
     border-top: 1px solid var(--line);
   }
 
   dt {
-    font-family: var(--font-utility);
-    font-size: 0.82rem;
-    font-weight: 700;
+    font-family: var(--font-body);
+    font-size: var(--text-small);
+    font-weight: 600;
     color: var(--accent-text);
-    padding-top: 5px;
   }
 
   dd {
     margin: 0;
-    font-family: var(--font-editorial);
-    font-size: 1.35rem;
-    font-weight: 600;
-    line-height: 1.35;
+    font-size: 1.125rem;
+  }
+
+  /* The links carry their own 44px tap area. */
+  .links {
+    margin-block: calc(-1 * var(--space-8));
   }
 
   small {
     display: block;
-    margin-top: 4px;
+    margin-top: var(--space-4);
     font-family: var(--font-body);
-    font-size: 0.9rem;
+    font-size: var(--text-small);
     font-weight: 400;
     color: var(--ink-soft);
-  }
-
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 16px 26px;
   }
 </style>

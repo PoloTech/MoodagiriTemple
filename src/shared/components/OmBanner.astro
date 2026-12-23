@@ -33,7 +33,7 @@ import "@fontsource/manjari/malayalam-700.css";
   .om {
     display: flex;
     justify-content: center;
-    padding: 8px 12px;
+    padding: var(--space-4) var(--space-12);
     background: linear-gradient(90deg, #a82a1e, #dd6a1f 50%, #a82a1e);
   }
 
@@ -44,13 +44,13 @@ import "@fontsource/manjari/malayalam-700.css";
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    width: min(460px, 100%);
+    width: min(330px, 100%);
     aspect-ratio: 460 / 88;
     margin: 0;
     color: #2a1408;
-    font-family: Manjari, var(--font-malayalam);
+    font-family: var(--font-malayalam);
     font-weight: 700;
-    font-size: clamp(0.95rem, 4.7vw, 1.5rem);
+    font-size: 1.0625rem;
     line-height: 1.38;
     white-space: nowrap;
   }
