@@ -24,3 +24,6 @@ node_modules/
 
 # source reference material (letter scans, drafts) - not for publication
 /images/
+
+# Cloudflare local state
+.wrangler/
