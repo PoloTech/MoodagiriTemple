@@ -1,0 +1,192 @@
+---
+import { siteConfig } from "../../../site-config";
+
+const { accountName, accountNumber, bank, branch, ifsc } = siteConfig.donation;
+
+const details = [
+  ...(accountName ? [{ label: "Account name", value: accountName }] : []),
+  { label: "Account number", value: accountNumber, copy: true },
+  { label: "IFSC code", value: ifsc, copy: true },
+  { label: "Bank", value: bank },
+  { label: "Branch", value: branch },
+];
+---
+
+<section class="section" id="donate" aria-labelledby="donate-title">
+  <div class="wrap donate">
+    <div class="text">
+      <h2 class="section-title" id="donate-title">
+        Help the temple rise again
+      </h2>
+      <p class="lede">
+        The people of the village are bringing this temple back together.
+        Contributions of any size are received with gratitude.
+      </p>
+      <p class="how">
+        Transfer from any bank app using the account number and IFSC code, or
+        deposit at an SBI branch.
+      </p>
+    </div>
+    <div class="account on-dark">
+      <h3>Bank account for donations</h3>
+      <dl>
+        {details.map(({ label, value, copy }) => (
+          <div>
+            <dt>{label}</dt>
+            <dd>
+              <span class:list={{ number: copy }}>{value}</span>
+              {copy && (
+                <button
+                  type="button"
+                  data-copy={value}
+                  aria-label={`Copy ${label}`}
+                >
+                  Copy
+                </button>
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p class="status" role="status" data-copy-status></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const status = document.querySelector<HTMLElement>("[data-copy-status]");
+
+  document
+    .querySelectorAll<HTMLButtonElement>("[data-copy]")
+    .forEach((button) =>
+      button.addEventListener("click", async () => {
+        const value = button.dataset.copy ?? "";
+        let message = `Copied ${value}`;
+        try {
+          await navigator.clipboard.writeText(value);
+        } catch {
+          message = "Could not copy. Press and hold the number to select it.";
+        }
+        if (status) status.textContent = message;
+      }),
+    );
+</script>
+
+<style>
+  #donate {
+    /* Clears the sticky navigation when a Donate link jumps here. */
+    scroll-margin-top: 60px;
+  }
+
+  .donate {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
+    gap: clamp(36px, 7vw, 104px);
+    align-items: center;
+  }
+
+  h2 {
+    margin: 0;
+    max-width: 12ch;
+  }
+
+  .lede {
+    margin: 24px 0 18px;
+    max-width: 36ch;
+  }
+
+  .how {
+    margin: 0;
+    max-width: 44ch;
+    color: var(--ink-soft);
+  }
+
+  .account {
+    padding: clamp(26px, 4vw, 52px);
+    /* The copy message's reserved line supplies the rest. */
+    padding-bottom: clamp(12px, 1.5vw, 20px);
+    background: var(--night-soft);
+  }
+
+  h3 {
+    margin: 0 0 18px;
+    font-size: 1.55rem;
+  }
+
+  dl {
+    margin: 0;
+  }
+
+  dl > div {
+    display: grid;
+    grid-template-columns: 136px minmax(0, 1fr);
+    align-items: center;
+    gap: 4px 16px;
+    min-height: 62px;
+    padding: 8px 0;
+    border-top: 1px solid rgba(243, 235, 221, 0.24);
+  }
+
+  dt {
+    font-family: var(--font-utility);
+    font-size: 0.84rem;
+  }
+
+  dd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    color: var(--on-dark);
+    font-weight: 600;
+  }
+
+  .number {
+    font-family: var(--font-utility);
+    font-size: clamp(1.15rem, 2vw, 1.4rem);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.03em;
+  }
+
+  button {
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--gold-soft);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--on-dark);
+    font-family: var(--font-utility);
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: var(--gold);
+    color: #241613;
+  }
+
+  .status {
+    min-height: 1.65em;
+    margin: 12px 0 0;
+    font-size: 0.92rem;
+  }
+
+  @media (max-width: 900px) {
+    .donate {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    h2 {
+      max-width: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    dl > div {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 12px 0;
+    }
+  }
+</style>

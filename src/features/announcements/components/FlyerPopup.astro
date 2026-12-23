@@ -14,7 +14,7 @@ const files = import.meta.glob<{ default: ImageMetadata }>(
 );
 const flyers = Object.values(files).map((file) => file.default);
 
-// Built file names change with the picture, so a new flyer is shown again to
+// Built file names change with the picture, so a new flyer is shown even to
 // visitors who closed the previous one.
 const flyerId = flyers.map((flyer) => flyer.src).join("|");
 ---
@@ -48,8 +48,17 @@ const flyerId = flyers.map((flyer) => flyer.src).join("|");
   const popup = document.querySelector<HTMLDialogElement>("[data-flyer]");
   const id = popup?.dataset.flyer ?? "";
 
-  // Once per visit: closing it keeps it closed on the other pages.
-  if (popup && sessionStorage.getItem(STORAGE_KEY) !== id) {
+  // Opens whenever someone arrives at or reloads the site. The one exception
+  // is following a link between pages here after closing it.
+  const [navigation] = performance.getEntriesByType(
+    "navigation",
+  ) as PerformanceNavigationTiming[];
+  const cameFromThisSite =
+    navigation?.type !== "reload" &&
+    document.referrer.startsWith(location.origin + "/");
+  const alreadyClosed = sessionStorage.getItem(STORAGE_KEY) === id;
+
+  if (popup && !(cameFromThisSite && alreadyClosed)) {
     popup.addEventListener("close", () => {
       sessionStorage.setItem(STORAGE_KEY, id);
       document.documentElement.style.overflow = "";
