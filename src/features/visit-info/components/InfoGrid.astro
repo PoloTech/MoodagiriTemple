@@ -1,14 +1,8 @@
 ---
 import { siteConfig } from "../../../site-config";
 import TempleHours from "./TempleHours.astro";
-import PlaceholderTag from "../../../shared/components/PlaceholderTag.astro";
-import {
-  directionsUrl,
-  email,
-  location,
-  phone,
-  placeUrl,
-} from "../content/visit-info";
+import ContactLinks from "./ContactLinks.astro";
+import { directionsUrl, location, placeUrl } from "../content/visit-info";
 ---
 
 <div class="info">
@@ -31,15 +25,13 @@ import {
     <div>
       <dt>Phone</dt>
       <dd>
-        {phone.value}
-        {phone.isPlaceholder && <PlaceholderTag />}
+        <ContactLinks kind="phone" />
       </dd>
     </div>
     <div>
       <dt>Email</dt>
       <dd>
-        {email.value}
-        {email.isPlaceholder && <PlaceholderTag />}
+        <ContactLinks kind="email" />
       </dd>
     </div>
   </dl>

@@ -1,8 +1,8 @@
 ---
 title: Foundation-Stone Laying — New Sanctum
-monthReference: "January 14, 2027"
+monthReference: "January 22, 2027"
 category: Major
-sortOrder: 2
+sortOrder: 3
 isPlaceholder: false
 ---
 

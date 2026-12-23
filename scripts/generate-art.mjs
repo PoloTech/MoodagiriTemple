@@ -6,7 +6,7 @@
 //   node scripts/generate-art.mjs [scene ...]
 //
 // Output: src/assets/art/<scene>.webp
-import { mkdir } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import sharp from "sharp";
 
 const OUT = new URL("../src/assets/art/", import.meta.url);
@@ -1349,6 +1349,45 @@ scenes.sastha = [
         ),
       ) +
       diyas(120, 1880, 1212, 15, 0.55)
+    );
+  },
+];
+
+// The Lord as pictured on the temple's January 2027 flyer, set in a redrawn
+// frame. The source is only 168px wide, so it is kept modest in size.
+const deityPhoto = (
+  await sharp(
+    await readFile(new URL("./source/deity-from-flyer.png", import.meta.url)),
+  )
+    .resize({ width: 840, kernel: "lanczos3" })
+    .blur(1.1)
+    .sharpen({ sigma: 2.2, m1: 0.6, m2: 1.6 })
+    .png()
+    .toBuffer()
+).toString("base64");
+
+scenes["deity-photo"] = [
+  L,
+  ([w, h]) => {
+    // Frame: 530 x 750, centred on x = 1420.
+    const arch = (g) =>
+      `M${1155 - g} ${1000 + g}V${495}A${265 + g} ${265 + g} 0 0 1 ${1685 + g} 495V${1000 + g}Z`;
+    return (
+      `<rect width="${w}" height="${h}" fill="#3a0d0d"/>` +
+      glow(1420, 600, 900, 0.75) +
+      range(
+        9,
+        (i) =>
+          `<circle cx="1420" cy="600" r="${430 + i * 62}" fill="none" stroke="${C.gold}" stroke-width="1.5" opacity="${n(0.3 - i * 0.028)}"/>`,
+      ) +
+      `<path d="M0 1080H${w}V${h}H0Z" fill="#2a0a0a"/><path d="M1000 1040H1840V1080H1000Z" fill="#6d2a1c"/><path d="M1000 1040H1840" stroke="${C.gold}" stroke-width="4"/>` +
+      `<clipPath id="arch"><path d="${arch(0)}"/></clipPath>` +
+      `<path d="${arch(30)}" fill="url(#brass)"/><path d="${arch(16)}" fill="#4a0f10"/>` +
+      `<g clip-path="url(#arch)"><rect x="1155" y="220" width="530" height="790" fill="#5a0a10"/><image x="1155" y="222" width="530" height="782" preserveAspectRatio="xMidYMid slice" href="data:image/png;base64,${deityPhoto}"/></g>` +
+      `<path d="${arch(0)}" fill="none" stroke="${C.gold}" stroke-width="4"/>` +
+      lamp(1020, 1040, 0.95) +
+      lamp(1820, 1040, 0.95) +
+      diyas(1060, 1780, 1112, 9, 0.6)
     );
   },
 ];

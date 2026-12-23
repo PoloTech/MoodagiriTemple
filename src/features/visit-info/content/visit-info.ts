@@ -10,9 +10,6 @@ export const location: VisitInfoField = {
   isPlaceholder: false,
 };
 
-export const phone: VisitInfoField = { value: null, isPlaceholder: true };
-export const email: VisitInfoField = { value: null, isPlaceholder: true };
-
 /** The temple's own Google Maps listing, supplied by the temple. */
 export const mapPin = { lat: 12.211468, lng: 75.188243 };
 const placeId = "0x3ba46f000217c44f:0x50f4265bb1c9b711";

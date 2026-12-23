@@ -1,10 +1,8 @@
 ---
 import { siteConfig } from "../../site-config";
-import PlaceholderTag from "./PlaceholderTag.astro";
+import ContactLinks from "../../features/visit-info/components/ContactLinks.astro";
 import {
   directionsUrl,
-  phone,
-  email,
   location,
 } from "../../features/visit-info/content/visit-info";
 import { withBase } from "../base-path";
@@ -30,14 +28,8 @@ import { withBase } from "../base-path";
     </div>
     <div>
       <h4>Contact</h4>
-      <p class="contact-line">
-        {phone.value ?? "Phone number"}
-        {phone.isPlaceholder && <PlaceholderTag />}
-      </p>
-      <p class="contact-line">
-        {email.value ?? "Email address"}
-        {email.isPlaceholder && <PlaceholderTag />}
-      </p>
+      <ContactLinks kind="phone" />
+      <ContactLinks kind="email" />
       <p class="contact-line">{location.value}</p>
       <a href={directionsUrl} target="_blank" rel="noopener">
         Get directions
@@ -82,20 +74,20 @@ import { withBase } from "../base-path";
   }
 
   p,
-  a {
+  footer :global(a) {
     font-family: var(--font-body);
     color: var(--on-dark-dim);
     font-size: 0.92rem;
   }
 
-  footer a {
+  footer :global(a) {
     text-decoration: none;
     display: block;
     margin-bottom: 10px;
     opacity: 0.85;
   }
 
-  footer a:hover {
+  footer :global(a:hover) {
     opacity: 1;
     color: var(--gold-soft);
   }
