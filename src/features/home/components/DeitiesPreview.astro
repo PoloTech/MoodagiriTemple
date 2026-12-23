@@ -3,9 +3,11 @@ import { Image } from "astro:assets";
 import { getCollection, render } from "astro:content";
 import { withBase } from "../../../shared/base-path";
 
-const [primary, ...others] = (await getCollection("deities")).sort(
-  (a, b) => a.data.sortOrder - b.data.sortOrder,
-);
+// Only confirmed entries are listed on Home; the Deities page shows the rest
+// with a "To be confirmed" tag.
+const [primary, ...others] = (await getCollection("deities"))
+  .filter((entry) => !entry.data.isPlaceholder)
+  .sort((a, b) => a.data.sortOrder - b.data.sortOrder);
 const { Content } = await render(primary);
 ---
 

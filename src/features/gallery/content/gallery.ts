@@ -1,12 +1,14 @@
 import type { ImageMetadata } from "astro";
 import deity from "../../../assets/art/deity.webp";
 import dusk from "../../../assets/art/temple-dusk.webp";
+import durga from "../../../assets/art/durga.webp";
 import festival from "../../../assets/art/festival-night.webp";
 import grounds from "../../../assets/art/grounds.webp";
 import lamp from "../../../assets/art/lamp.webp";
 import pooja from "../../../assets/art/pooja.webp";
 import returning from "../../../assets/art/return.webp";
 import sanctum from "../../../assets/art/sanctum-lamps.webp";
+import sastha from "../../../assets/art/sastha.webp";
 import silence from "../../../assets/art/silence.webp";
 
 export interface GalleryItem {
@@ -36,6 +38,8 @@ export const galleryItems: GalleryItem[] = [
   illustration("lamp", "The standing lamp", "tall", lamp),
   illustration("festival", "Deepakkazhcha, the lamp display", "wide", festival),
   illustration("silence", "The years of silence", "tall", silence),
+  illustration("durga", "Durga Devi", "wide", durga),
+  illustration("sastha", "Dharma Sastha", "wide", sastha),
   illustration("grounds", "Temple grounds", "wide", grounds),
   illustration("hanging-lamps", "Lamps before the sanctum", "wide", sanctum),
 ];
