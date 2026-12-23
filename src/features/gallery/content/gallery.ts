@@ -1,59 +1,41 @@
+import type { ImageMetadata } from "astro";
+import deity from "../../../assets/art/deity.webp";
+import dusk from "../../../assets/art/temple-dusk.webp";
+import festival from "../../../assets/art/festival-night.webp";
+import grounds from "../../../assets/art/grounds.webp";
+import lamp from "../../../assets/art/lamp.webp";
+import pooja from "../../../assets/art/pooja.webp";
+import returning from "../../../assets/art/return.webp";
+import sanctum from "../../../assets/art/sanctum-lamps.webp";
+import silence from "../../../assets/art/silence.webp";
+
 export interface GalleryItem {
   id: string;
-  /** What the real photograph in this position should depict, once supplied. */
   caption: string;
-  /** Grid emphasis — "wide" and "tall" tiles break the grid's rhythm so the
-   *  layout reads as a composed masonry rather than a uniform card grid. */
+  /** Tile size on the 4-column grid: wide = 2x2, tall = 1x2, regular = 1x1.
+   *  Keep each run of tiles adding up to full 4x2 bands so no gap appears;
+   *  the first four items double as the home-page teaser. */
   span: "wide" | "tall" | "regular";
-  /** No real temple photography exists yet; every tile renders the shared
-   *  architectural placeholder treatment until `src` is populated. */
-  src: string | null;
+  image: ImageMetadata;
+  /** True while the image is a temporary illustration, not a photograph. */
   isPlaceholder: boolean;
 }
 
+const illustration = (
+  id: string,
+  caption: string,
+  span: GalleryItem["span"],
+  image: ImageMetadata,
+): GalleryItem => ({ id, caption, span, image, isPlaceholder: true });
+
 export const galleryItems: GalleryItem[] = [
-  {
-    id: "gopuram-dusk",
-    caption: "The gopuram at dusk",
-    span: "wide",
-    src: null,
-    isPlaceholder: true,
-  },
-  {
-    id: "sanctum",
-    caption: "The sanctum",
-    span: "tall",
-    src: null,
-    isPlaceholder: true,
-  },
-  {
-    id: "balalayam",
-    caption: "The Balalayam, established December 2025",
-    span: "regular",
-    src: null,
-    isPlaceholder: true,
-  },
-  {
-    id: "monthly-pooja",
-    caption: "Monthly pooja",
-    span: "regular",
-    src: null,
-    isPlaceholder: true,
-  },
-  {
-    id: "temple-grounds",
-    caption: "Temple grounds",
-    span: "wide",
-    src: null,
-    isPlaceholder: true,
-  },
-  {
-    id: "lamp-detail",
-    caption: "Lamp detail",
-    // `tall` so this tile fills the final column alongside the preceding
-    // `wide` tile — otherwise the 4-column grid leaves a visible empty slot.
-    span: "tall",
-    src: null,
-    isPlaceholder: true,
-  },
+  illustration("temple-dusk", "The temple at dusk", "wide", dusk),
+  illustration("sanctum", "The sanctum doorway", "tall", deity),
+  illustration("gathering", "A community gathers", "regular", returning),
+  illustration("monthly-pooja", "Monthly pooja", "regular", pooja),
+  illustration("lamp", "The standing lamp", "tall", lamp),
+  illustration("festival", "Deepakkazhcha, the lamp display", "wide", festival),
+  illustration("silence", "The years of silence", "tall", silence),
+  illustration("grounds", "Temple grounds", "wide", grounds),
+  illustration("hanging-lamps", "Lamps before the sanctum", "wide", sanctum),
 ];

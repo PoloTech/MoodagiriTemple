@@ -1,7 +1,9 @@
 ---
 import { getCollection } from "astro:content";
 import Layout from "../shared/components/Layout.astro";
+import PageHeader from "../shared/components/PageHeader.astro";
 import EventRow from "../features/events/components/EventRow.astro";
+import festival from "../assets/art/festival-night.webp";
 
 const entries = (await getCollection("events")).sort(
   (a, b) => a.data.sortOrder - b.data.sortOrder,
@@ -9,31 +11,21 @@ const entries = (await getCollection("events")).sort(
 ---
 
 <Layout
-  title="Events"
+  title="Festivals"
   description="Festivals and recurring observances at Moodagiri Temple."
 >
-  <section class="page-section" id="events">
-    <div class="section-inner">
-      <div class="section-head">
-        <span class="eyebrow">Festivals</span>
-        <h2 class="reveal">A year of celebration</h2>
-      </div>
-      <div class="events-list">
-        {entries.map((entry) => (
-          <div class="reveal">
-            <EventRow entry={entry} />
-          </div>
-        ))}
-      </div>
+  <PageHeader
+    eyebrow="Festivals"
+    title="A year of celebration"
+    intro="January 2027 brings the monthly pooja, the foundation stone of the new sanctum, and an evening of lamps."
+    image={festival}
+    position="50% 88%"
+  />
+  <section class="section">
+    <div class="wrap">
+      {entries.map((entry) => (
+        <EventRow entry={entry} />
+      ))}
     </div>
   </section>
 </Layout>
-
-<style>
-  .events-list {
-    display: flex;
-    flex-direction: column;
-    max-width: 920px;
-    margin: 0 auto;
-  }
-</style>

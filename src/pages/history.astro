@@ -1,7 +1,9 @@
 ---
 import { getCollection } from "astro:content";
 import Layout from "../shared/components/Layout.astro";
+import PageHeader from "../shared/components/PageHeader.astro";
 import HistoryFeature from "../features/history/components/HistoryFeature.astro";
+import dusk from "../assets/art/temple-dusk.webp";
 
 const entries = (await getCollection("history")).sort(
   (a, b) => a.data.order - b.data.order,
@@ -12,18 +14,24 @@ const entries = (await getCollection("history")).sort(
   title="History"
   description="The founding story and historical development of Moodagiri Temple."
 >
-  <section class="page-section" id="history">
-    <div class="section-inner">
-      <div class="section-head">
-        <span class="eyebrow">Our Story</span>
-        <h2 class="reveal">Centuries of faith, carried forward</h2>
-      </div>
-
-      {entries.map((entry) => (
-        <div class="reveal">
-          <HistoryFeature entry={entry} />
-        </div>
+  <PageHeader
+    eyebrow="Our story"
+    title="Centuries of faith, carried forward"
+    intro="A village temple that was lost to neglect, and the people now bringing it back."
+    image={dusk}
+  />
+  <section class="section">
+    <div class="wrap chapters">
+      {entries.map((entry, index) => (
+        <HistoryFeature entry={entry} flip={index % 2 === 1} />
       ))}
     </div>
   </section>
 </Layout>
+
+<style>
+  .chapters {
+    display: grid;
+    gap: clamp(72px, 9vw, 136px);
+  }
+</style>

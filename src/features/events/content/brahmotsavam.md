@@ -1,6 +1,6 @@
 ---
 title: Annual Brahmotsavam
-monthReference: "[Month]"
+monthReference: "Dates awaited"
 category: Major
 sortOrder: 10
 isPlaceholder: true

@@ -60,7 +60,7 @@ const currentPath = normalize(Astro.url.pathname);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 26px 56px;
+    padding: 16px var(--gutter);
     position: sticky;
     top: 0;
     left: 0;
@@ -91,6 +91,7 @@ const currentPath = normalize(Astro.url.pathname);
     font-size: 1.35rem;
     color: var(--on-dark);
     letter-spacing: 0.02em;
+    line-height: 1.2;
   }
 
   .wordmark .sub {
@@ -100,7 +101,7 @@ const currentPath = normalize(Astro.url.pathname);
     letter-spacing: 0.24em;
     color: var(--gold-soft);
     text-transform: uppercase;
-    margin-top: 3px;
+    line-height: 1.4;
   }
 
   ul {
@@ -151,7 +152,7 @@ const currentPath = normalize(Astro.url.pathname);
 
   @media (max-width: 900px) {
     .site-nav {
-      padding: 20px 24px;
+      padding: 14px var(--gutter);
       flex-wrap: wrap;
     }
 

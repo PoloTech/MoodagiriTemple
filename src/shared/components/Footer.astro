@@ -1,9 +1,11 @@
 ---
+import { siteConfig } from "../../site-config";
 import PlaceholderTag from "./PlaceholderTag.astro";
 import {
+  directionsUrl,
   phone,
   email,
-  address,
+  location,
 } from "../../features/visit-info/content/visit-info";
 import { withBase } from "../base-path";
 ---
@@ -11,7 +13,7 @@ import { withBase } from "../base-path";
 <footer>
   <div class="foot-grid">
     <div>
-      <h4>Moodagiri Temple</h4>
+      <h4>{siteConfig.shortName}</h4>
       <p>
         A place of daily worship and festival celebration, welcoming devotees
         and visitors alike.
@@ -36,21 +38,27 @@ import { withBase } from "../base-path";
         {email.value ?? "Email address"}
         {email.isPlaceholder && <PlaceholderTag />}
       </p>
-      <p class="contact-line">
-        {address.value ?? "Temple address"}
-        {address.isPlaceholder && <PlaceholderTag />}
-      </p>
+      <p class="contact-line">{location.value}</p>
+      <a href={directionsUrl} target="_blank" rel="noopener">
+        Get directions
+      </a>
     </div>
   </div>
   <div class="bottom">
-    <span>© {new Date().getFullYear()} Moodagiri Temple</span>
-    <span>Built with care</span>
+    <span>
+      © {new Date().getFullYear()} {siteConfig.shortName}
+    </span>
+    <span>
+      Artwork on this site is illustrative; photographs of the temple will
+      follow.
+    </span>
   </div>
 </footer>
 
 <style>
   footer {
-    padding: 72px 56px 40px;
+    padding: 72px var(--gutter) 36px;
+    border-top: 1px solid rgba(243, 235, 221, 0.12);
     background: var(--night);
     color: var(--on-dark-dim);
   }
@@ -59,7 +67,7 @@ import { withBase } from "../base-path";
     display: grid;
     grid-template-columns: 1.4fr 1fr 1fr;
     gap: 48px;
-    max-width: 1100px;
+    max-width: var(--content);
     margin: 0 auto 44px;
   }
 
@@ -100,14 +108,13 @@ import { withBase } from "../base-path";
   }
 
   .bottom {
-    max-width: 1100px;
+    max-width: var(--content);
     margin: 0 auto;
     padding-top: 28px;
     border-top: 1px solid rgba(255, 255, 255, 0.12);
-    font-family: ui-monospace, monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.05em;
-    color: rgba(253, 246, 232, 0.5);
+    font-family: var(--font-utility);
+    font-size: 0.78rem;
+    color: rgba(253, 246, 232, 0.68);
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;

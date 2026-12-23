@@ -3,28 +3,29 @@ interface Props {
   label?: string;
 }
 
-const { label = "placeholder" } = Astro.props;
+const { label = "To be confirmed" } = Astro.props;
 ---
 
+<!-- A real space, not a margin, so a tag that wraps starts flush left. -->{" "}
 <span class="placeholder-tag">{label}</span>
-
 <style>
   .placeholder-tag {
     display: inline-block;
-    font-family: ui-monospace, monospace;
-    font-size: 0.62rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-family: var(--font-utility);
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
     /* Inherits the surrounding text color (currentColor) rather than a fixed
        hardcoded hue — every container already sets a text color with
        correct contrast for its own background, light or dark, so this tag
        stays legible everywhere it's dropped in without needing its own
        per-surface contrast rule. */
     color: currentColor;
-    opacity: 0.75;
-    border: 1px dashed currentColor;
-    padding: 2px 8px;
-    margin-left: 10px;
+    opacity: 0.8;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    padding: 1px 7px;
     vertical-align: middle;
   }
 </style>

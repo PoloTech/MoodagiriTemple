@@ -32,6 +32,12 @@
   --on-dark: #f3ebdd;
   --on-dark-dim: #e9dfc9;
 
+  /* One spacing system for every section: side gutter, vertical rhythm and
+     content width. Components should not set their own section padding. */
+  --gutter: clamp(20px, 4.5vw, 72px);
+  --section-y: clamp(68px, 8.5vw, 124px);
+  --content: 1240px;
+
   --font-display: "Playfair Display", Georgia, serif;
   --font-editorial: "Cormorant Garamond", Georgia, serif;
   --font-body: "DM Sans", "Segoe UI", -apple-system, sans-serif;
@@ -89,7 +95,9 @@ body {
   padding: 0;
   background: var(--cream);
   color: var(--ink);
-  overflow-x: hidden;
+  /* clip, not hidden: hidden turns body into a scroll container, which
+     stops the sticky nav and the sticky visit card from sticking. */
+  overflow-x: clip;
 }
 
 body {
@@ -105,10 +113,12 @@ h2,
   font-weight: 500;
   letter-spacing: 0.005em;
   text-wrap: balance;
+  line-height: 1.12;
   color: var(--ink);
 }
 
 h3 {
+  line-height: 1.2;
   font-family: var(--font-editorial);
   font-weight: 600;
   letter-spacing: 0.005em;
@@ -144,11 +154,12 @@ a {
   font-size: 0.85rem;
   text-decoration: none;
   border-bottom: 1px solid var(--accent-text);
+  padding-bottom: 3px;
 }
 
-.see-all {
-  text-align: center;
-  margin-top: 36px;
+.text-link:hover {
+  border-bottom-width: 2px;
+  padding-bottom: 2px;
 }
 
 a:focus-visible,
@@ -168,12 +179,12 @@ button:focus-visible,
 
 .btn {
   font-family: var(--font-utility);
-  font-size: 0.85rem;
-  letter-spacing: 0.1em;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   font-weight: 700;
   text-decoration: none;
-  padding: 18px 38px;
+  padding: 16px 30px;
   border-radius: 2px;
   display: inline-block;
   cursor: pointer;
@@ -233,39 +244,44 @@ button:focus-visible,
   }
 }
 
-.section-inner {
-  padding: 120px 56px;
-  max-width: 1280px;
-  margin: 0 auto;
+.section {
+  padding: var(--section-y) var(--gutter);
 }
 
-.section-head {
-  max-width: 780px;
-  margin: 0 auto 64px;
-  text-align: center;
+.wrap {
+  max-width: var(--content);
+  margin-inline: auto;
 }
 
-.section-head h2 {
-  font-size: clamp(2.4rem, 4.8vw, 3.8rem);
+.section-title {
+  font-size: clamp(2.1rem, 4.4vw, 3.5rem);
   margin: 14px 0 0;
 }
 
-.page-section.alt-bg {
+.lede {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.2rem, 1.7vw, 1.45rem);
+  line-height: 1.5;
+}
+
+/* Permanently dark sections: opt headings and accents into on-dark colours. */
+.on-dark {
   background: var(--night);
+  color: var(--on-dark-dim);
+}
+
+.on-dark :is(h1, h2, h3) {
   color: var(--on-dark);
 }
 
-.page-section.alt-bg .eyebrow {
-  color: var(--gold);
+.on-dark :is(.eyebrow, .text-link) {
+  color: var(--gold-soft);
+  border-color: var(--gold-soft);
 }
 
-.page-section.alt-bg h2,
-.page-section.alt-bg h3 {
-  color: var(--on-dark);
-}
-
-@media (max-width: 900px) {
-  .section-inner {
-    padding: 72px 28px;
-  }
+.art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }

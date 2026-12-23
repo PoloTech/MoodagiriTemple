@@ -1,23 +1,103 @@
 ---
 import Layout from "../shared/components/Layout.astro";
+import PageHeader from "../shared/components/PageHeader.astro";
 import InfoGrid from "../features/visit-info/components/InfoGrid.astro";
 import MapBand from "../features/visit-info/components/MapBand.astro";
+import { nearbyStations } from "../features/visit-info/content/visit-info";
+import grounds from "../assets/art/grounds.webp";
 ---
 
 <Layout
   title="Visit Info"
-  description="Timings, location, dress code, and contact details for visiting Moodagiri Temple."
+  description="Timings, location, map, dress code, and contact details for visiting Moodagiri Temple."
 >
-  <section class="page-section alt-bg" id="visit">
-    <div class="section-inner">
-      <div class="section-head">
-        <span class="eyebrow">Visit Info</span>
-        <h2 class="reveal">Plan your darshan</h2>
-      </div>
-      <div class="reveal">
+  <PageHeader
+    eyebrow="Visit"
+    title="Plan your darshan"
+    intro="Hours, directions and what to wear, for your visit to the temple at Pollapoyil."
+    image={grounds}
+    position="50% 55%"
+  />
+  <section class="section">
+    <div class="wrap visit">
+      <div class="info-column">
         <InfoGrid />
-        <MapBand />
+      </div>
+      <div class="map-column">
+        <div class="map-frame">
+          <MapBand />
+        </div>
+        <h2>Arriving by train</h2>
+        <ul>
+          {nearbyStations.map((station) => (
+            <li>
+              <span>{station.name}</span>
+              <span>{station.km} km</span>
+            </li>
+          ))}
+        </ul>
+        <p class="note">
+          Straight-line distances from the temple; the journey by road is
+          longer.
+        </p>
       </div>
     </div>
   </section>
 </Layout>
+
+<style>
+  .visit {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(40px, 6vw, 88px);
+    align-items: start;
+  }
+
+  .info-column {
+    position: sticky;
+    top: 104px;
+  }
+
+  .map-frame {
+    height: clamp(380px, 56vh, 560px);
+    border: 1px solid var(--gold);
+  }
+
+  h2 {
+    font-size: 1.7rem;
+    margin: 48px 0 12px;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-editorial);
+    font-size: 1.3rem;
+    font-weight: 600;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .note {
+    margin: 14px 0 0;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 900px) {
+    .visit {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .info-column {
+      position: static;
+    }
+  }
+</style>

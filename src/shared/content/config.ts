@@ -3,12 +3,16 @@ import { glob } from "astro/loaders";
 
 const history = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/features/history/content" }),
-  schema: z.object({
-    title: z.string(),
-    timeReference: z.string(),
-    order: z.number(),
-    isPlaceholder: z.boolean().default(false),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      timeReference: z.string(),
+      order: z.number(),
+      isPlaceholder: z.boolean().default(false),
+      /** Temporary illustration; swap for a real photograph when supplied. */
+      image: image(),
+      imageAlt: z.string(),
+    }),
 });
 
 const events = defineCollection({
@@ -24,13 +28,17 @@ const events = defineCollection({
 
 const deities = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/features/deities/content" }),
-  schema: z.object({
-    name: z.string(),
-    role: z.string(),
-    ritualInfo: z.string(),
-    sortOrder: z.number(),
-    isPlaceholder: z.boolean().default(false),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      role: z.string(),
+      ritualInfo: z.string(),
+      sortOrder: z.number(),
+      isPlaceholder: z.boolean().default(false),
+      /** Temporary illustration; swap for a real photograph when supplied. */
+      image: image(),
+      imageAlt: z.string(),
+    }),
 });
 
 const poojas = defineCollection({

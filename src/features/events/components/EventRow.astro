@@ -1,6 +1,7 @@
 ---
 import { render, type CollectionEntry } from "astro:content";
 import PlaceholderTag from "../../../shared/components/PlaceholderTag.astro";
+import EventDate from "./EventDate.astro";
 
 interface Props {
   entry: CollectionEntry<"events">;
@@ -11,78 +12,74 @@ const { title, monthReference, category, isPlaceholder } = entry.data;
 const { Content } = await render(entry);
 ---
 
-<div class="event-row">
-  <div class="month">{monthReference}</div>
-  <div>
-    <h3>
+<article class="event reveal">
+  <div class="when">
+    <EventDate reference={monthReference} />
+  </div>
+  <div class="what">
+    <h2>
       {title}
       {isPlaceholder && <PlaceholderTag />}
-    </h3>
-    <div class="body-copy">
-      <Content />
-    </div>
+    </h2>
+    <Content />
   </div>
-  <span class={`badge badge-${category.toLowerCase()}`}>{category}</span>
-</div>
+  <span class={`kind kind-${category.toLowerCase()}`}>{category}</span>
+</article>
 
 <style>
-  .event-row {
+  .event {
     display: grid;
-    grid-template-columns: 140px 1fr auto;
-    gap: 28px;
-    align-items: center;
-    padding: 32px 0;
+    grid-template-columns: 200px minmax(0, 1fr) auto;
+    gap: clamp(20px, 4vw, 64px);
+    align-items: start;
+    padding: clamp(30px, 4vw, 48px) 0;
     border-top: 1px solid var(--line);
   }
 
-  .event-row:last-child {
-    border-bottom: 1px solid var(--line);
+  .event:first-child {
+    border-top: 0;
+    padding-top: 0;
   }
 
-  .month {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: 1.1rem;
+  .when {
     color: var(--accent-text);
   }
 
-  .event-row h3 {
-    margin: 0 0 6px;
-    font-size: 1.3rem;
-    font-weight: 600;
-    font-family: var(--font-editorial);
+  h2 {
+    font-size: clamp(1.6rem, 2.5vw, 2.15rem);
+    margin: 0 0 12px;
   }
 
-  .body-copy :global(p) {
-    font-family: var(--font-body);
+  .what :global(p) {
     margin: 0;
+    max-width: 58ch;
     color: var(--ink-soft);
-    font-size: 0.92rem;
   }
 
-  .badge {
+  .kind {
     font-family: var(--font-utility);
-    font-size: 0.7rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-size: 0.8rem;
     font-weight: 700;
-    color: var(--night);
-    background: var(--gold);
-    padding: 6px 14px;
+    padding: 5px 12px;
+    border: 1px solid var(--gold);
     border-radius: 2px;
-    white-space: nowrap;
+    background: var(--gold);
+    color: #241613;
   }
 
-  .badge-recurring {
+  .kind-recurring,
+  .kind-annual {
     background: none;
-    border: 1px solid var(--gold);
     color: var(--accent-text);
   }
 
-  @media (max-width: 600px) {
-    .event-row {
-      grid-template-columns: 1fr;
-      gap: 10px;
+  @media (max-width: 760px) {
+    .event {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .kind {
+      justify-self: start;
     }
   }
 </style>

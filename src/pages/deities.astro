@@ -1,9 +1,11 @@
 ---
 import { getCollection } from "astro:content";
 import Layout from "../shared/components/Layout.astro";
+import PageHeader from "../shared/components/PageHeader.astro";
 import DeityCard from "../features/deities/components/DeityCard.astro";
+import lamps from "../assets/art/sanctum-lamps.webp";
 
-const entries = (await getCollection("deities")).sort(
+const [primary, ...others] = (await getCollection("deities")).sort(
   (a, b) => a.data.sortOrder - b.data.sortOrder,
 );
 ---
@@ -12,14 +14,18 @@ const entries = (await getCollection("deities")).sort(
   title="Deities"
   description="The presiding deity and sanctum of Moodagiri Temple."
 >
-  <section class="page-section alt-bg" id="deities">
-    <div class="section-inner">
-      <div class="section-head">
-        <span class="eyebrow">Deities</span>
-        <h2 class="reveal">The divine presence within</h2>
-      </div>
-      <div class="deities-row reveal">
-        {entries.map((entry) => (
+  <PageHeader
+    eyebrow="Deities"
+    title="The divine presence within"
+    intro="Sree Venkata Chalapathi, and the temporary abode that shelters the Lord while the sanctum is rebuilt."
+    image={lamps}
+    position="50% 75%"
+  />
+  <section class="section">
+    <div class="wrap deities">
+      <DeityCard entry={primary} featured />
+      <div class="pair">
+        {others.map((entry) => (
           <DeityCard entry={entry} />
         ))}
       </div>
@@ -28,17 +34,20 @@ const entries = (await getCollection("deities")).sort(
 </Layout>
 
 <style>
-  .deities-row {
+  .deities {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1px;
-    background: var(--gold);
-    border: 1px solid var(--gold);
+    gap: clamp(56px, 7vw, 104px);
+  }
+
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(32px, 5vw, 72px);
   }
 
   @media (max-width: 700px) {
-    .deities-row {
-      grid-template-columns: 1fr;
+    .pair {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

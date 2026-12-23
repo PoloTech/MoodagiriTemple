@@ -1,4 +1,5 @@
 ---
+import { siteConfig } from "../../site-config";
 import "../styles/global.css";
 import "@fontsource/playfair-display/400.css";
 import "@fontsource/playfair-display/500.css";
@@ -32,12 +33,14 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href={withBase("favicon.svg")} />
     <meta name="description" content={description} />
-    <title>{title} · Moodagiri Temple</title>
+    <title>{title} · {siteConfig.shortName}</title>
   </head>
   <body>
     <AnnouncementStrip />
     <Nav />
-    <slot />
+    <main>
+      <slot />
+    </main>
     <Footer />
   </body>
 </html>

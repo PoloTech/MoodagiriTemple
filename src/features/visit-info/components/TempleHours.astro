@@ -1,0 +1,32 @@
+---
+import PlaceholderTag from "../../../shared/components/PlaceholderTag.astro";
+import { siteConfig } from "../../../site-config";
+
+const { days, sessions, confirmed } = siteConfig.hours;
+---
+
+{sessions.map(({ opens, closes }) => (
+  <span class="session">
+    {opens} – {closes}
+  </span>
+))}
+<span class="days">
+  {days}
+  {!confirmed && <PlaceholderTag />}
+</span>
+
+<style>
+  .session {
+    display: block;
+    font-variant-numeric: lining-nums;
+  }
+
+  .days {
+    display: block;
+    margin-top: 4px;
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    font-weight: 400;
+    opacity: 0.85;
+  }
+</style>

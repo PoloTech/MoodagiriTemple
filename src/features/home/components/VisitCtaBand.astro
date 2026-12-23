@@ -1,60 +1,79 @@
 ---
+import TempleHours from "../../visit-info/components/TempleHours.astro";
 import { withBase } from "../../../shared/base-path";
-import { location, timings } from "../../visit-info/content/visit-info";
-import PlaceholderTag from "../../../shared/components/PlaceholderTag.astro";
+import { directionsUrl, location } from "../../visit-info/content/visit-info";
+import MapBand from "../../visit-info/components/MapBand.astro";
 ---
 
-<section class="visit-cta">
-  <span class="eyebrow">Visit</span>
-  <h2>Plan your darshan</h2>
-  <p class="address">{location.value}</p>
-  <p class="hours">
-    {timings.value}
-    {timings.isPlaceholder && <PlaceholderTag />}
-  </p>
-  <a href={withBase("visit")} class="btn btn-primary">
-    Visiting Information
-  </a>
+<section class="visit on-dark">
+  <div class="map">
+    <MapBand />
+  </div>
+  <div class="text">
+    <h2 class="section-title">Plan your darshan</h2>
+    <p class="lede">{location.value}</p>
+    <div class="hours">
+      <TempleHours />
+    </div>
+    <div class="actions">
+      <a
+        href={directionsUrl}
+        class="btn btn-primary"
+        target="_blank"
+        rel="noopener"
+      >
+        Get directions
+      </a>
+      <a href={withBase("visit")} class="btn btn-ghost">
+        Visiting information
+      </a>
+    </div>
+  </div>
 </section>
 
 <style>
-  .visit-cta {
-    background: var(--night);
+  .visit {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+  }
+
+  .map {
+    min-height: 520px;
+  }
+
+  .text {
+    align-self: center;
+    padding: 64px max(var(--gutter), calc((100vw - var(--content)) / 2)) 64px
+      clamp(32px, 6vw, 88px);
+  }
+
+  .lede {
+    margin: 22px 0 10px;
+    max-width: 30ch;
     color: var(--on-dark);
-    padding: 88px 48px;
-    text-align: center;
-  }
-
-  .visit-cta .eyebrow {
-    display: block;
-    color: var(--gold-soft);
-    margin-bottom: 14px;
-  }
-
-  .visit-cta h2 {
-    color: var(--on-dark);
-    font-size: 2.2rem;
-    margin: 0 0 18px;
-  }
-
-  .address {
-    font-family: var(--font-editorial);
-    font-size: 1.2rem;
-    color: var(--on-dark-dim);
-    margin: 0 0 4px;
   }
 
   .hours {
-    font-family: var(--font-utility);
-    font-size: 0.85rem;
-    letter-spacing: 0.04em;
-    color: var(--gold-soft);
-    margin: 0 0 32px;
+    margin: 0 0 34px;
   }
 
-  @media (max-width: 700px) {
-    .visit-cta {
-      padding: 60px 24px;
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  @media (max-width: 900px) {
+    .visit {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .map {
+      min-height: 0;
+    }
+
+    .text {
+      padding: 48px var(--gutter) 56px;
     }
   }
 </style>

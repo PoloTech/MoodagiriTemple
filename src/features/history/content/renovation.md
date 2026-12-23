@@ -3,6 +3,8 @@ title: Years of silence
 timeReference: "Decades of decline"
 order: 2
 isPlaceholder: false
+image: ../../../assets/art/silence.webp
+imageAlt: "Illustration of a locked, overgrown shrine by moonlight, its key left on the step"
 ---
 
 Over time, administrative neglect and mismanagement took their toll. The
