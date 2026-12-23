@@ -11,7 +11,9 @@ const links =
         href: `tel:${phone.replace(/\s/g, "")}`,
         text: phone,
       }))
-    : [{ href: `mailto:${siteConfig.email}`, text: siteConfig.email }];
+    : siteConfig.email
+      ? [{ href: `mailto:${siteConfig.email}`, text: siteConfig.email }]
+      : [];
 ---
 
 {links.map(({ href, text }) => {
@@ -33,6 +35,8 @@ const links =
   .contact-link {
     display: block;
     width: fit-content;
+    min-height: 44px;
+    padding-block: var(--space-8);
     text-decoration: none;
     font-variant-numeric: lining-nums;
   }

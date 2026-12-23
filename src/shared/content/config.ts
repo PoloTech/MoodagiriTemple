@@ -20,6 +20,16 @@ const events = defineCollection({
   schema: z.object({
     title: z.string(),
     monthReference: z.string(),
+    /** YYYY-MM-DD, for events on a known day. Home drops them once past. */
+    date: z
+      .string()
+      .regex(/^\d{4}-\d{2}-\d{2}$/)
+      .optional(),
+    time: z.string().optional(),
+    /** One line for the Home page. */
+    summary: z.string().optional(),
+    /** Gets the large card on Home. */
+    featured: z.boolean().default(false),
     category: z.enum(["Major", "Recurring", "Annual"]),
     sortOrder: z.number(),
     isPlaceholder: z.boolean().default(false),

@@ -1,0 +1,108 @@
+---
+import TempleHours from "../../visit-info/components/TempleHours.astro";
+import { datedEvents } from "../../events/upcoming";
+import { directionsUrl, location } from "../../visit-info/content/visit-info";
+
+const events = await datedEvents();
+---
+
+<section class="info" aria-label="At a glance">
+  <dl class="wrap">
+    <div>
+      <dt>Temple hours</dt>
+      <dd>
+        <TempleHours />
+      </dd>
+    </div>
+    <div>
+      <dt>Next observance</dt>
+      <dd data-next-observance>
+        {events.map((event, index) => (
+          <span data-event-date={event.date} hidden={index > 0}>
+            {event.title}, {event.monthReference}
+          </span>
+        ))}
+        <span data-none hidden={events.length > 0}>
+          To be announced
+        </span>
+      </dd>
+    </div>
+    <div>
+      <dt>Location</dt>
+      <dd>
+        <a href={directionsUrl} target="_blank" rel="noopener">
+          {location.value}
+        </a>
+      </dd>
+    </div>
+  </dl>
+</section>
+
+<script>
+  import { hidePast } from "../../events/hide-past";
+
+  const cell = document.querySelector("[data-next-observance]");
+  if (cell) {
+    const [next] = hidePast(cell);
+    (next ?? cell.querySelector<HTMLElement>("[data-none]"))!.hidden = false;
+  }
+</script>
+
+<style>
+  .info {
+    border-bottom: 1px solid var(--line);
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: 3fr 4fr 5fr;
+    gap: var(--columns);
+    margin-block: 0;
+    padding-block: var(--space-24);
+  }
+
+  dt {
+    margin-bottom: var(--space-4);
+    font-size: var(--text-small);
+    font-weight: 600;
+    color: var(--accent-text);
+  }
+
+  dd {
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  a {
+    display: inline-block;
+    /* A 44px tap area without adding to the row's height. */
+    padding-block: var(--space-12);
+    margin-block: calc(-1 * var(--space-12));
+    text-underline-offset: 4px;
+  }
+
+  @media (max-width: 767px) {
+    dl {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      padding-block: var(--space-8);
+    }
+
+    dl > div {
+      display: grid;
+      grid-template-columns: 128px minmax(0, 1fr);
+      gap: var(--space-12);
+      align-items: start;
+      padding-block: var(--space-12);
+    }
+
+    dl > div + div {
+      border-top: 1px solid var(--line);
+    }
+
+    dt {
+      margin: 0;
+      line-height: 1.6;
+    }
+  }
+</style>

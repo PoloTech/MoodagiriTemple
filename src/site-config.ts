@@ -34,8 +34,18 @@ export const siteConfig = {
   /** What to wear, e.g. "Traditional attire". null shows "Coming soon". */
   dressCode: null as string | null,
 
-  /** Bank account for donations. Shown in the top banner and in the Donate
-   *  section on Home. Double-check every digit after editing. */
+  /** Optional settings for flyers in the /flyer folder, by file name. A flyer
+   *  that is not listed simply shows until it is removed. */
+  flyers: {
+    "FlyerJan2027.jpeg": {
+      /** Completes the "View …" link in the events section. */
+      label: "January flyer",
+      /** Last day it is shown, YYYY-MM-DD, by the date in Kerala. */
+      showUntil: "2027-01-03",
+    },
+  } as Record<string, { label?: string; showUntil?: string }>,
+
+  /** Bank account for donations. Shown in the Donate section on Home. Double-check every digit after editing. */
   donation: {
     /** Name the account is held in, e.g. "Temple Committee". While this is
      *  null, the line is left out. */

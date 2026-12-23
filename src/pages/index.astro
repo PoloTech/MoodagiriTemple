@@ -1,40 +1,26 @@
 ---
 import { siteConfig } from "../site-config";
 import Layout from "../shared/components/Layout.astro";
-import HeroSlider from "../features/home/components/HeroSlider.astro";
-import DarshanStrip from "../features/home/components/DarshanStrip.astro";
+import Hero from "../features/home/components/Hero.astro";
+import InfoStrip from "../features/home/components/InfoStrip.astro";
+import UpcomingEvents from "../features/home/components/UpcomingEvents.astro";
 import StoryTeaser from "../features/home/components/StoryTeaser.astro";
-import DeitiesPreview from "../features/home/components/DeitiesPreview.astro";
-import PoojasPreview from "../features/home/components/PoojasPreview.astro";
-import FestivalsPreview from "../features/home/components/FestivalsPreview.astro";
-import GalleryTeaser from "../features/home/components/GalleryTeaser.astro";
-import AnnouncementsSection from "../features/home/components/AnnouncementsSection.astro";
+import DeityAndPoojas from "../features/home/components/DeityAndPoojas.astro";
 import DonateSection from "../features/donations/components/DonateSection.astro";
-import VisitCtaBand from "../features/home/components/VisitCtaBand.astro";
+import VisitSection from "../features/home/components/VisitSection.astro";
+import FlyerPopup from "../features/announcements/components/FlyerPopup.astro";
 ---
 
 <Layout
   title="Home"
   description={`${siteConfig.templeName}, Pollapoyil — a sanctuary of devotion, history, and daily worship.`}
 >
-  <HeroSlider />
-  <DarshanStrip />
-  <div class="reveal">
-    <StoryTeaser />
-  </div>
-  <div class="reveal">
-    <DeitiesPreview />
-  </div>
-  <div class="reveal">
-    <PoojasPreview />
-  </div>
-  <div class="reveal">
-    <FestivalsPreview />
-  </div>
-  <div class="reveal">
-    <GalleryTeaser />
-  </div>
-  <AnnouncementsSection />
+  <Hero />
+  <InfoStrip />
+  <UpcomingEvents />
+  <StoryTeaser />
+  <DeityAndPoojas />
   <DonateSection />
-  <VisitCtaBand />
+  <VisitSection />
+  <FlyerPopup />
 </Layout>

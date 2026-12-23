@@ -9,34 +9,38 @@ import { withBase } from "../base-path";
 ---
 
 <footer>
-  <div class="foot-grid">
+  <div class="wrap grid">
     <div>
-      <h4>{siteConfig.shortName}</h4>
+      <h2>{siteConfig.shortName}</h2>
       <p>
         A place of daily worship and festival celebration, welcoming devotees
         and visitors alike.
       </p>
+      <p>{location.value}</p>
     </div>
     <div>
-      <h4>Explore</h4>
-      <a href={withBase("history")}>History</a>
-      <a href={withBase("deities")}>Deities</a>
-      <a href={withBase("poojas")}>Poojas &amp; Offerings</a>
-      <a href={withBase("events")}>Festivals</a>
-      <a href={withBase("gallery")}>Gallery</a>
-      <a href={withBase("visit")}>Visit Info</a>
+      <h2>Explore</h2>
+      <div class="links">
+        <a href={withBase("history")}>History</a>
+        <a href={withBase("events")}>Festivals</a>
+        <a href={withBase("deities")}>Deities</a>
+        <a href={withBase("gallery")}>Gallery</a>
+        <a href={withBase("poojas")}>Poojas</a>
+        <a href={withBase("visit")}>Visit Info</a>
+      </div>
     </div>
     <div>
-      <h4>Contact</h4>
-      <ContactLinks kind="phone" />
+      <h2>Contact</h2>
+      <div class="phones">
+        <ContactLinks kind="phone" />
+      </div>
       <ContactLinks kind="email" />
-      <p class="contact-line">{location.value}</p>
       <a href={directionsUrl} target="_blank" rel="noopener">
         Get directions
       </a>
     </div>
   </div>
-  <div class="bottom">
+  <div class="wrap bottom">
     <span>
       © {new Date().getFullYear()} {siteConfig.shortName}
     </span>
@@ -49,74 +53,72 @@ import { withBase } from "../base-path";
 
 <style>
   footer {
-    padding: 72px var(--gutter) 36px;
+    padding-block: var(--space-32) var(--space-16);
     border-top: 1px solid rgba(243, 235, 221, 0.12);
     background: var(--night);
     color: var(--on-dark-dim);
+    font-size: var(--text-small);
   }
 
-  .foot-grid {
+  .grid {
     display: grid;
-    grid-template-columns: 1.4fr 1fr 1fr;
-    gap: 48px;
-    max-width: var(--content);
-    margin: 0 auto 44px;
+    grid-template-columns: 4fr 3fr 4fr;
+    gap: var(--space-24) var(--columns);
   }
 
-  h4 {
-    font-family: var(--font-utility);
-    font-size: 0.74rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--gold-soft);
-    margin: 0 0 18px;
-    font-weight: 700;
-  }
-
-  p,
-  footer :global(a) {
+  h2 {
+    margin: 0 0 var(--space-8);
     font-family: var(--font-body);
-    color: var(--on-dark-dim);
-    font-size: 0.92rem;
+    font-size: var(--text-small);
+    font-weight: 600;
+    color: var(--gold-soft);
+  }
+
+  p {
+    margin: 0 0 var(--space-12);
+    max-width: var(--measure);
   }
 
   footer :global(a) {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 44px;
+    color: var(--on-dark-dim);
     text-decoration: none;
-    display: block;
-    margin-bottom: 10px;
-    opacity: 0.85;
   }
 
   footer :global(a:hover) {
-    opacity: 1;
     color: var(--gold-soft);
+    text-decoration: underline;
   }
 
-  .contact-line {
-    margin: 0 0 10px;
+  .links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-16);
+  }
+
+  .phones {
     display: flex;
-    align-items: center;
     flex-wrap: wrap;
-    gap: 4px 10px;
+    column-gap: var(--space-24);
   }
 
   .bottom {
-    max-width: var(--content);
-    margin: 0 auto;
-    padding-top: 28px;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    font-family: var(--font-utility);
-    font-size: 0.78rem;
-    color: rgba(253, 246, 232, 0.68);
     display: flex;
-    justify-content: space-between;
     flex-wrap: wrap;
-    gap: 8px;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-24);
+    margin-top: var(--space-16);
+    padding-top: var(--space-16);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.875rem;
   }
 
   @media (max-width: 900px) {
-    .foot-grid {
-      grid-template-columns: 1fr;
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

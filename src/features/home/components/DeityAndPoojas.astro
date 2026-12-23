@@ -1,0 +1,114 @@
+---
+import { Image } from "astro:assets";
+import { getCollection, render } from "astro:content";
+import { withBase } from "../../../shared/base-path";
+
+const [primary] = (await getCollection("deities")).sort(
+  (a, b) => a.data.sortOrder - b.data.sortOrder,
+);
+const { Content } = await render(primary);
+
+// Poojas without a confirmed schedule stay on the Poojas page.
+const poojas = (await getCollection("poojas"))
+  .filter((entry) => !entry.data.isPlaceholder)
+  .sort((a, b) => a.data.sortOrder - b.data.sortOrder);
+---
+
+<section class="section on-dark">
+  <div class="wrap deity">
+    <Image
+      class="picture"
+      src={primary.data.image}
+      alt={primary.data.imageAlt}
+      widths={[400, 800]}
+      sizes="384px"
+    />
+    <div class="text">
+      <p class="eyebrow">{primary.data.role}</p>
+      <h2 class="section-title">{primary.data.name}</h2>
+      <div class="intro">
+        <Content />
+      </div>
+      <ul>
+        {poojas.map(({ data }) => (
+          <li>
+            <h3>{data.name}</h3>
+            <span>{data.timeReference}</span>
+          </li>
+        ))}
+      </ul>
+      <div class="actions">
+        <a href={withBase("deities")} class="text-link">
+          About the deities
+        </a>
+        <a href={withBase("poojas")} class="text-link">
+          Poojas and offerings
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .deity {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-24) var(--columns);
+    align-items: center;
+  }
+
+  /* Shown whole, never cropped. */
+  .picture {
+    display: block;
+    height: 480px;
+    width: auto;
+  }
+
+  .eyebrow {
+    margin: 0 0 var(--space-8);
+  }
+
+  .intro :global(p) {
+    margin: 0;
+    max-width: var(--measure);
+  }
+
+  ul {
+    list-style: none;
+    margin: var(--space-24) 0 0;
+    padding: 0;
+  }
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-4) var(--space-24);
+    padding-block: var(--space-16);
+    border-block: 1px solid rgba(243, 235, 221, 0.24);
+  }
+
+  li + li {
+    border-top: 0;
+  }
+
+  li h3 {
+    margin: 0;
+  }
+
+  .actions {
+    margin-top: var(--space-16);
+  }
+
+  @media (max-width: 767px) {
+    .deity {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .picture {
+      height: 340px;
+      margin-inline: auto;
+    }
+  }
+</style>

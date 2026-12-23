@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import rebuilding from "../../../assets/art/rebuilding.webp";
 import { siteConfig } from "../../../site-config";
 
 const { accountName, accountNumber, bank, branch, ifsc } = siteConfig.donation;
@@ -19,13 +21,18 @@ const details = [
         Help the temple rise again
       </h2>
       <p class="lede">
-        The people of the village are bringing this temple back together.
+        The people of the village are rebuilding this temple together.
         Contributions of any size are received with gratitude.
       </p>
-      <p class="how">
-        Transfer from any bank app using the account number and IFSC code, or
-        deposit at an SBI branch.
-      </p>
+      <div class="picture">
+        <Image
+          class="art"
+          src={rebuilding}
+          alt="Illustration of a temple being rebuilt, its unfinished roofs sketched in outline"
+          widths={[600, 1000, 1600]}
+          sizes="(max-width: 767px) 110vw, 640px"
+        />
+      </div>
     </div>
     <div class="account on-dark">
       <h3>Bank account for donations</h3>
@@ -48,6 +55,10 @@ const details = [
           </div>
         ))}
       </dl>
+      <p class="how">
+        Transfer from any bank app using the account number and IFSC code, or
+        deposit at an SBI branch.
+      </p>
       <p class="status" role="status" data-copy-status></p>
     </div>
   </div>
@@ -58,59 +69,71 @@ const details = [
 
   document
     .querySelectorAll<HTMLButtonElement>("[data-copy]")
-    .forEach((button) =>
+    .forEach((button) => {
+      let timer = 0;
       button.addEventListener("click", async () => {
         const value = button.dataset.copy ?? "";
-        let message = `Copied ${value}`;
+        let copied = true;
         try {
           await navigator.clipboard.writeText(value);
         } catch {
-          message = "Could not copy. Press and hold the number to select it.";
+          copied = false;
         }
-        if (status) status.textContent = message;
-      }),
-    );
+        if (status)
+          status.textContent = copied
+            ? `Copied ${value}`
+            : "Could not copy. Press and hold the number to select it.";
+        if (!copied) return;
+        button.textContent = "Copied";
+        button.classList.add("done");
+        clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          button.textContent = "Copy";
+          button.classList.remove("done");
+        }, 2500);
+      });
+    });
 </script>
 
 <style>
   #donate {
     /* Clears the sticky navigation when a Donate link jumps here. */
-    scroll-margin-top: 60px;
+    scroll-margin-top: 56px;
   }
 
   .donate {
     display: grid;
-    grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
-    gap: clamp(36px, 7vw, 104px);
-    align-items: center;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-24) var(--columns);
+    align-items: stretch;
   }
 
-  h2 {
-    margin: 0;
-    max-width: 12ch;
+  .text {
+    display: flex;
+    flex-direction: column;
   }
 
-  .lede {
-    margin: 24px 0 18px;
-    max-width: 36ch;
+  .picture {
+    flex: 1;
+    min-height: 240px;
+    max-height: 320px;
+    margin-top: var(--space-24);
+    position: relative;
   }
 
-  .how {
-    margin: 0;
-    max-width: 44ch;
-    color: var(--ink-soft);
+  .picture :global(.art) {
+    position: absolute;
+    inset: 0;
+    object-position: 74% 70%;
   }
 
   .account {
-    padding: clamp(26px, 4vw, 52px);
-    /* The copy message's reserved line supplies the rest. */
-    padding-bottom: clamp(12px, 1.5vw, 20px);
+    padding: var(--space-32) var(--space-32) var(--space-16);
     background: var(--night-soft);
   }
 
   h3 {
-    margin: 0 0 18px;
-    font-size: 1.55rem;
+    margin: 0 0 var(--space-16);
   }
 
   dl {
@@ -119,58 +142,63 @@ const details = [
 
   dl > div {
     display: grid;
-    grid-template-columns: 136px minmax(0, 1fr);
+    grid-template-columns: 128px minmax(0, 1fr);
     align-items: center;
-    gap: 4px 16px;
-    min-height: 62px;
-    padding: 8px 0;
+    gap: 0 var(--space-16);
+    min-height: 60px;
+    padding-block: var(--space-4);
     border-top: 1px solid rgba(243, 235, 221, 0.24);
   }
 
   dt {
-    font-family: var(--font-utility);
-    font-size: 0.84rem;
+    font-size: var(--text-small);
   }
 
   dd {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: var(--space-12);
     margin: 0;
     color: var(--on-dark);
     font-weight: 600;
   }
 
   .number {
-    font-family: var(--font-utility);
-    font-size: clamp(1.15rem, 2vw, 1.4rem);
+    font-size: 1.25rem;
     font-variant-numeric: tabular-nums;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.02em;
   }
 
   button {
+    min-width: 84px;
     min-height: 44px;
-    padding: 0 18px;
+    padding: 0 var(--space-12);
     border: 1px solid var(--gold-soft);
     border-radius: 2px;
     background: transparent;
     color: var(--on-dark);
-    font-family: var(--font-utility);
-    font-size: 0.84rem;
-    font-weight: 700;
+    font: 600 var(--text-small) var(--font-body);
     cursor: pointer;
   }
 
-  button:hover {
+  button:hover,
+  button.done {
     background: var(--gold);
     color: #241613;
   }
 
+  .how {
+    margin: 0;
+    padding-top: var(--space-16);
+    border-top: 1px solid rgba(243, 235, 221, 0.24);
+    font-size: var(--text-small);
+  }
+
   .status {
-    min-height: 1.65em;
-    margin: 12px 0 0;
-    font-size: 0.92rem;
+    min-height: 1.6em;
+    margin: var(--space-8) 0 0;
+    font-size: var(--text-small);
   }
 
   @media (max-width: 900px) {
@@ -178,15 +206,30 @@ const details = [
       grid-template-columns: minmax(0, 1fr);
     }
 
-    h2 {
-      max-width: none;
+    .picture {
+      flex: none;
+      height: 240px;
+    }
+
+    .account {
+      padding: var(--space-24) var(--space-16) var(--space-16);
     }
   }
 
   @media (max-width: 480px) {
     dl > div {
-      grid-template-columns: minmax(0, 1fr);
-      padding: 12px 0;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 0 var(--space-8);
+    }
+
+    .number {
+      font-size: 1.0625rem;
+      letter-spacing: 0;
+    }
+
+    button {
+      min-width: 72px;
+      padding: 0 var(--space-8);
     }
   }
 </style>

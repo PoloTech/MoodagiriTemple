@@ -1,38 +1,26 @@
 ---
-// Shows whatever images are in the top-level /flyer folder. Replacing the
-// file there is all it takes to change the popup; see flyer/README.md.
-import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
+import { flyers } from "../flyers";
 
-const files = import.meta.glob<{ default: ImageMetadata }>(
-  [
-    "/flyer/*.{jpg,jpeg,png,webp}",
-    "/flyer/*.{JPG,JPEG,PNG,WEBP}",
-    "/flyer/*.{Jpg,Jpeg,Png,Webp}",
-  ],
-  { eager: true },
-);
-const flyers = Object.values(files).map((file) => file.default);
-
-// Built file names change with the picture, so a new flyer is shown even to
-// visitors who closed the previous one.
-const flyerId = flyers.map((flyer) => flyer.src).join("|");
+// Built file names contain the flyer's own name plus a code for its contents,
+// so a new flyer is shown even to visitors who closed the previous one.
+const id = flyers.map(({ image }) => image.src.split("/").pop()).join("|");
 ---
 
 {flyers.length > 0 && (
-  <dialog class="flyer" data-flyer={flyerId} aria-label="Temple announcement">
-    <button
-      type="button"
-      class="flyer-close"
-      data-flyer-close
-      aria-label="Close announcement"
-    >
+  <dialog class="flyer" data-flyer={id} aria-label="Temple announcement">
+    <button type="button" data-flyer-close aria-label="Close announcement">
       &times;
     </button>
-    {flyers.map((flyer) => (
-      <a href={flyer.src} target="_blank" rel="noopener">
+    {flyers.map(({ image, showUntil }) => (
+      <a
+        href={image.src}
+        target="_blank"
+        rel="noopener"
+        data-event-date={showUntil}
+      >
         <Image
-          src={flyer}
+          src={image}
           alt="Temple announcement flyer (opens full size)"
           widths={[480, 750, 1100]}
           sizes="(max-width: 600px) 92vw, 560px"
@@ -44,38 +32,56 @@ const flyerId = flyers.map((flyer) => flyer.src).join("|");
 )}
 
 <script>
-  const STORAGE_KEY = "dismissed-flyer";
+  import { hidePast } from "../../events/hide-past";
+
   const popup = document.querySelector<HTMLDialogElement>("[data-flyer]");
-  const id = popup?.dataset.flyer ?? "";
+  const reopen = document.querySelector<HTMLElement>("[data-flyer-open]");
 
-  // Opens whenever someone arrives at or reloads the site. The one exception
-  // is following a link between pages here after seeing it.
-  const [navigation] = performance.getEntriesByType(
-    "navigation",
-  ) as PerformanceNavigationTiming[];
-  const cameFromThisSite =
-    navigation?.type !== "reload" &&
-    document.referrer.startsWith(location.origin + "/");
-  const alreadyShown = sessionStorage.getItem(STORAGE_KEY) === id;
+  if (popup && hidePast(popup).length > 0) {
+    const key = `flyer-closed:${popup.dataset.flyer}`;
 
-  if (popup && !(cameFromThisSite && alreadyShown)) {
+    const open = () => {
+      document.documentElement.style.overflow = "hidden";
+      popup.showModal();
+    };
+    // Saved at the moment of closing. The dialog's own "close" event fires
+    // later, and a quick click on a link could leave the page before it.
+    const remember = () => {
+      try {
+        localStorage.setItem(key, "1");
+      } catch {
+        // Storage is blocked; the flyer will show again next time.
+      }
+      if (reopen) reopen.hidden = false;
+    };
+    const close = () => {
+      remember();
+      popup.close();
+    };
+
+    popup.addEventListener("cancel", remember); // Escape
     popup.addEventListener("close", () => {
+      remember();
       document.documentElement.style.overflow = "";
     });
-    popup
-      .querySelector("[data-flyer-close]")
-      ?.addEventListener("click", () => popup.close());
+    popup.querySelector("[data-flyer-close]")?.addEventListener("click", close);
     // A click on the dialog itself, not its contents, is a backdrop click.
     popup.addEventListener("click", (event) => {
-      if (event.target === popup) popup.close();
+      if (event.target === popup) close();
     });
+    reopen?.addEventListener("click", open);
 
-    document.documentElement.style.overflow = "hidden";
-    popup.showModal();
-    // Saved on opening, not in the "close" event: that event fires late, so a
-    // quick click on a link could leave the page before it was saved. Nobody
-    // can follow a link here without closing the popup first.
-    sessionStorage.setItem(STORAGE_KEY, id);
+    let closedBefore = false;
+    try {
+      closedBefore = localStorage.getItem(key) !== null;
+    } catch {
+      // Storage is blocked; treat it as a first visit.
+    }
+    if (closedBefore) {
+      if (reopen) reopen.hidden = false;
+    } else {
+      open();
+    }
   }
 </script>
 
@@ -97,11 +103,11 @@ const flyerId = flyers.map((flyer) => flyer.src).join("|");
     background: rgba(20, 12, 10, 0.82);
   }
 
-  .flyer a {
+  a {
     display: block;
   }
 
-  .flyer a:focus-visible {
+  a:focus-visible {
     outline: 3px solid var(--gold);
     outline-offset: -3px;
   }
@@ -117,14 +123,15 @@ const flyerId = flyers.map((flyer) => flyer.src).join("|");
   }
 
   /* Stays in the corner while a tall set of flyers scrolls. */
-  .flyer-close {
+  button {
     position: sticky;
-    top: 8px;
+    top: var(--space-8);
     z-index: 1;
     display: block;
     width: 44px;
     height: 44px;
-    margin: 8px 8px -52px auto;
+    /* The negative margin lets the flyer slide up underneath it. */
+    margin: var(--space-8) var(--space-8) -52px auto;
     border: 2px solid #fff;
     border-radius: 50%;
     background: #241613;
@@ -134,11 +141,11 @@ const flyerId = flyers.map((flyer) => flyer.src).join("|");
     cursor: pointer;
   }
 
-  .flyer-close:hover {
+  button:hover {
     background: #8b252b;
   }
 
-  .flyer-close:focus-visible {
+  button:focus-visible {
     outline: 3px solid var(--gold);
     outline-offset: 2px;
   }
