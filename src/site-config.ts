@@ -25,4 +25,17 @@ export const siteConfig = {
     /** Set to false to show a "To be confirmed" tag beside the hours. */
     confirmed: true,
   },
+
+  /** Bank account for donations. Shown in the top banner and in the Donate
+   *  section on Home. Double-check every digit after editing. */
+  donation: {
+    /** Name the account is held in, e.g. "Temple Committee". While this is
+     *  null, the line is left out. */
+    accountName: null as string | null,
+    accountNumber: "45848291003",
+    bank: "State Bank of India (SBI)",
+    bankShort: "SBI",
+    branch: "Cheemeni",
+    ifsc: "SBIN0014887",
+  },
 };

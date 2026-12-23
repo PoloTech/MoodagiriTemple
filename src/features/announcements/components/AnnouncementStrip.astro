@@ -1,28 +1,26 @@
 ---
-import { activeAnnouncement } from "../content/announcements";
+import { siteConfig } from "../../../site-config";
 import { withBase } from "../../../shared/base-path";
+
+const { accountNumber, bankShort, ifsc } = siteConfig.donation;
 ---
 
-{activeAnnouncement && (
-  <div class="announce-strip" data-announcement-strip={activeAnnouncement.id}>
-    <p>
-      {activeAnnouncement.text}
-      {activeAnnouncement.linkHref && (
-        <a href={withBase(activeAnnouncement.linkHref)}>
-          {activeAnnouncement.linkLabel ?? "Learn more"}
-        </a>
-      )}
-    </p>
-    <button
-      type="button"
-      class="dismiss"
-      data-announcement-dismiss
-      aria-label="Dismiss announcement"
-    >
-      &times;
-    </button>
-  </div>
-)}
+<div class="announce-strip" data-announcement-strip="donation-appeal">
+  <p>
+    Help the temple rise again. Donate to {bankShort}{" "}
+    <span class="detail">A/c {accountNumber},</span>{" "}
+    <span class="detail">IFSC {ifsc}</span>
+    <a href={withBase("#donate")}>How to donate</a>
+  </p>
+  <button
+    type="button"
+    class="dismiss"
+    data-announcement-dismiss
+    aria-label="Dismiss announcement"
+  >
+    &times;
+  </button>
+</div>
 
 <script>
   const STORAGE_PREFIX = "dismissed-announcement:";
@@ -63,6 +61,11 @@ import { withBase } from "../../../shared/base-path";
   .announce-strip p {
     margin: 0;
     max-width: 130ch;
+  }
+
+  .detail {
+    font-weight: 700;
+    white-space: nowrap;
   }
 
   .announce-strip a {
