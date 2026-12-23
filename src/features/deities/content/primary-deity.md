@@ -5,7 +5,7 @@ ritualInfo: "Daily darshan, morning and evening"
 sortOrder: 1
 isPlaceholder: false
 image: ../../../assets/art/deity.webp
-imageAlt: "Illustration of a lamplit sanctum doorway flanked by the conch and discus of Vishnu"
+imageAlt: "Illustration of Sree Venkata Chalapathi standing in a lamplit sanctum, bearing discus and conch"
 ---
 
 The presiding deity of the temple, a form of Lord Venkateswara (Balaji).

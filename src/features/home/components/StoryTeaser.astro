@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import { withBase } from "../../../shared/base-path";
-import journey from "../../../assets/art/journey.webp";
+import silence from "../../../assets/art/silence.webp";
 import returning from "../../../assets/art/return.webp";
 ---
 
@@ -10,8 +10,8 @@ import returning from "../../../assets/art/return.webp";
     <div class="pictures">
       <Image
         class="then"
-        src={journey}
-        alt="Illustration of families walking a winding path towards a small hill shrine"
+        src={silence}
+        alt="Illustration of a locked, overgrown shrine by moonlight, its key left on the step"
         widths={[480, 900]}
         sizes="(max-width: 900px) 70vw, 440px"
       />
@@ -26,10 +26,10 @@ import returning from "../../../assets/art/return.webp";
     <div class="text">
       <h2 class="section-title">Centuries of faith, a sacred return</h2>
       <p class="lede">
-        Once part of South Canara under Madras Presidency, Pollapoyil's temple
-        to Sree Venkata Chalapathi fell silent for a generation — until, on
-        December 6th 2025, the community came together to reconsecrate and
-        rebuild.
+        Moodagiri Sree Venkata Chalapathi Temple once stood in full glory at
+        Pollapoyil. Then its lands were lost, its door was locked, and the key
+        was left on the step. Now the people of the village have come together
+        to bring it back.
       </p>
       <a href={withBase("history")} class="text-link">
         Read the full history
@@ -46,7 +46,7 @@ import returning from "../../../assets/art/return.webp";
     align-items: center;
   }
 
-  /* Two overlapping prints: the first migration, and the return. */
+  /* Two overlapping prints: the years of silence, and the return. */
   .pictures {
     display: grid;
     grid-template-columns: repeat(12, 1fr);

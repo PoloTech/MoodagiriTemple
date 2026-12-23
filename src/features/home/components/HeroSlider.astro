@@ -31,6 +31,9 @@ const slides = [dusk, lamps, festival];
     ))}
   </div>
   <div class="hero-copy">
+    <p class="malayalam" lang="ml">
+      {siteConfig.templeNameMalayalam}
+    </p>
     <span class="eyebrow">{siteConfig.templeName}</span>
     <h1>
       A sanctuary of <em>stone, flame,</em> and devotion
@@ -293,6 +296,14 @@ const slides = [dusk, lamps, festival];
     width: 100%;
     max-width: var(--content);
     margin-inline: auto;
+  }
+
+  .malayalam {
+    font-family: var(--font-malayalam);
+    font-size: clamp(1.1rem, 1.7vw, 1.45rem);
+    line-height: 1.6;
+    color: var(--on-dark);
+    margin: 0 0 10px;
   }
 
   h1 {

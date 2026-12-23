@@ -30,7 +30,7 @@ const illustration = (
 
 export const galleryItems: GalleryItem[] = [
   illustration("temple-dusk", "The temple at dusk", "wide", dusk),
-  illustration("sanctum", "The sanctum doorway", "tall", deity),
+  illustration("sanctum", "Sree Venkata Chalapathi", "tall", deity),
   illustration("gathering", "A community gathers", "regular", returning),
   illustration("monthly-pooja", "Monthly pooja", "regular", pooja),
   illustration("lamp", "The standing lamp", "tall", lamp),

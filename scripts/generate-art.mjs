@@ -403,6 +403,85 @@ const water = (w, y0, y1, c) =>
 const L = [2000, 1250];
 const P = [1200, 1500];
 
+/** Sree Venkata Chalapathi, drawn from traditional iconography: standing on a
+ *  lotus, discus and conch in the raised hands, one palm open in blessing, one
+ *  resting on the mace. Origin: centre of the pedestal's base. */
+const venkatachalapathi = (x, y, s) => {
+  const [skin, edge, gold] = ["#2b2428", "#55454a", "url(#brass)"];
+  const limb = (d, w) =>
+    `<path d="${d}" fill="none" stroke="${edge}" stroke-width="${w + 4}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${skin}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const band = (cx, cy, w, a = 0) =>
+    `<g transform="translate(${cx} ${cy}) rotate(${a})"><rect x="${-w / 2}" y="-6" width="${w}" height="12" rx="5" fill="${gold}"/><circle r="5" fill="${C.red}"/></g>`;
+  const petals = (count, half, py, h) =>
+    range(count, (i) => {
+      const t = (i / (count - 1)) * 2 - 1;
+      return `<path d="M${n(t * half - 17)} ${py}Q${n(t * half * 1.07 - 15)} ${py - h * 0.7} ${n(t * half * 1.1)} ${py - h}Q${n(t * half * 1.07 + 15)} ${py - h * 0.7} ${n(t * half + 17)} ${py}Z" fill="${i % 2 ? "#c9503f" : "#dd7a5a"}" stroke="${C.gold}" stroke-width="2.5"/>`;
+    });
+  const wreath = (side) =>
+    range(23, (i) => {
+      const t = i / 22;
+      const gx = side * (62 * (1 - t ** 5) + 4 * Math.sin(t * 9));
+      return marigold(gx, -462 + t * 262, 12.5);
+    });
+  const discus = `<g transform="translate(-140 -478)"><circle r="33" fill="${C.maroon}" stroke="${C.gold}" stroke-width="7"/>${range(12, (i) => `<path d="M0 -30V-9" stroke="${C.gold}" stroke-width="4" transform="rotate(${i * 30})"/>`)}<circle r="9" fill="${C.gold}"/>${range(4, (i) => `<path d="M-9 -36Q0 -47 0 -60Q0 -47 9 -36Z" fill="#ffb545" transform="rotate(${i * 90})"/>`)}</g>`;
+  const conch = `<g transform="translate(140 -478) scale(.36)"><path d="M-14 -138Q-22 -120 -34 -112Q-98 -78 -82 -8Q-68 56 6 134Q18 120 20 96Q90 44 84 -34Q78 -96 26 -112Q8 -120 2 -138Z" fill="${C.ivory}" stroke="${C.gold}" stroke-width="12"/><path d="M-34 -112Q0 -92 26 -112M-66 -84Q0 -50 62 -84M-84 -40Q-20 -4 34 -40" fill="none" stroke="#b98546" stroke-width="10"/></g>`;
+  return at(
+    x,
+    y,
+    s,
+    // Prabhavali, the flame-edged arch of light behind the Lord
+    `<path d="M-196 -40V-470Q-190 -700 0 -742Q190 -700 196 -470V-40" fill="#6b2520" opacity=".75"/><path d="M-196 -40V-470Q-190 -700 0 -742Q190 -700 196 -470V-40" fill="none" stroke="${gold}" stroke-width="16"/>` +
+      range(25, (i) => {
+        const a = Math.PI * (1 + i / 24);
+        const [px, py] = [205 * Math.cos(a), -500 + 250 * Math.sin(a)];
+        return `<path d="M-9 4Q-8 -14 0 -30Q8 -14 9 4Z" fill="${C.ochre}" transform="translate(${n(px)} ${n(py)}) rotate(${n((a * 180) / Math.PI + 90)})"/>`;
+      }) +
+      glow(0, -430, 300, 0.8) +
+      `<path d="M-168 0H168L150 -24H-150Z" fill="${gold}"/>` +
+      petals(11, 128, -22, 34) +
+      `<ellipse cy="-54" rx="122" ry="13" fill="${gold}"/>` +
+      // Raised arms, with their emblems
+      limb("M-62 -432Q-120 -400 -140 -418", 27) +
+      limb("M62 -432Q120 -400 140 -418", 27) +
+      `<path d="M-151 -414Q-152 -438 -141 -446Q-129 -438 -128 -412Z" fill="${skin}" stroke="${edge}" stroke-width="2"/><path d="M151 -414Q152 -438 141 -446Q129 -438 128 -412Z" fill="${skin}" stroke="${edge}" stroke-width="2"/>` +
+      band(-116, -411, 30, 100) +
+      band(116, -411, 30, 80) +
+      discus +
+      conch +
+      // Feet and the yellow silk
+      `<path d="M-58 -58Q-56 -78 -34 -82H-12V-58ZM58 -58Q56 -78 34 -82H12V-58Z" fill="${skin}"/><path d="M-54 -80H-10M10 -80H54" stroke="${gold}" stroke-width="9"/>` +
+      `<path d="M-56 -318Q-88 -200 -66 -88H-6L0 -130L6 -88H66Q88 -200 56 -318Z" fill="#dd9f36"/><path d="M-60 -280Q-20 -230 0 -130Q20 -230 60 -280M-70 -220Q-44 -170 -40 -90M70 -220Q44 -170 40 -90M-74 -170Q-60 -130 -58 -90M74 -170Q60 -130 58 -90" fill="none" stroke="#a5571f" stroke-width="4"/><path d="M-66 -90H-6M6 -90H66" stroke="${C.red}" stroke-width="10"/>` +
+      `<path d="M-13 -300L-22 -120L0 -98L22 -120L13 -300Z" fill="${C.red}" stroke="${C.gold}" stroke-width="3"/>${range(5, (i) => `<path d="M-15 ${-268 + i * 34}L0 ${-256 + i * 34}L15 ${-268 + i * 34}" fill="none" stroke="${C.gold}" stroke-width="3"/>`)}` +
+      // Body
+      `<path d="M-84 -448Q-46 -470 0 -470Q46 -470 84 -448Q76 -376 56 -318H-56Q-76 -376 -84 -448Z" fill="${skin}" stroke="${edge}" stroke-width="2"/><path d="M-19 -500H19V-462H-19Z" fill="${skin}"/>` +
+      `<path d="M-40 -462Q0 -418 40 -462M-34 -466Q0 -388 34 -466" fill="none" stroke="${C.gold}" stroke-width="6"/><path d="M0 -432L13 -416L0 -396L-13 -416Z" fill="${C.red}" stroke="${C.gold}" stroke-width="4"/><path d="M-30 -464Q-16 -370 0 -352Q16 -370 30 -464" fill="none" stroke="${C.pale}" stroke-width="3" stroke-dasharray="4 3"/>` +
+      `<path d="M-62 -330Q0 -314 62 -330V-306Q0 -290 -62 -306Z" fill="${gold}"/><circle cy="-311" r="12" fill="${C.red}" stroke="${C.gold}" stroke-width="4"/>` +
+      // Lowered arms: blessing palm, and the hand upon the mace
+      `<rect x="100" y="-262" width="12" height="112" rx="4" fill="${gold}"/><path d="M106 -156Q78 -146 80 -110Q84 -76 106 -70Q128 -76 132 -110Q134 -146 106 -156Z" fill="${gold}"/><path d="M82 -122H130M84 -98H128" stroke="#7b4619" stroke-width="3"/>` +
+      limb("M-78 -434Q-112 -370 -108 -286", 29) +
+      limb("M78 -434Q112 -370 106 -286", 29) +
+      band(-102, -382, 36, -12) +
+      band(102, -382, 36, 12) +
+      band(-109, -296, 34) +
+      band(107, -296, 34) +
+      `<path d="M-124 -290H-93L-92 -248H-125Z" fill="${skin}"/>${[-120, -112.5, -105, -97.5].map((fx, i) => `<path d="M${fx} -252V${[-226, -218, -219, -227][i]}" stroke="${edge}" stroke-width="8.5" stroke-linecap="round"/><path d="M${fx} -252V${[-226, -218, -219, -227][i]}" stroke="${skin}" stroke-width="6" stroke-linecap="round"/>`).join("")}<path d="M-92 -276Q-82 -266 -84 -250" fill="none" stroke="${skin}" stroke-width="8" stroke-linecap="round"/>${flower(-109, -262, 9, C.gold, C.red)}` +
+      `<path d="M91 -290H122L124 -262Q108 -254 90 -262Z" fill="${skin}"/>${[0, 1, 2, 3].map((i) => `<path d="M93 ${-266 + i * 7}Q107 ${-259 + i * 7} 120 ${-266 + i * 7}" fill="none" stroke="${edge}" stroke-width="8.5" stroke-linecap="round"/><path d="M93 ${-266 + i * 7}Q107 ${-259 + i * 7} 120 ${-266 + i * 7}" fill="none" stroke="${skin}" stroke-width="6" stroke-linecap="round"/>`).join("")}` +
+      wreath(-1) +
+      wreath(1) +
+      flower(0, -190, 19, C.ivory, C.red) +
+      // Face, namam and makara earrings
+      `<path d="M-37 -536Q-38 -492 -18 -478Q0 -468 18 -478Q38 -492 37 -536Z" fill="${skin}" stroke="${edge}" stroke-width="2"/><path d="M-26 -546H-6Q-8 -520 0 -508Q8 -520 6 -546H26Q28 -514 15 -503Q0 -496 -15 -503Q-28 -514 -26 -546Z" fill="${C.ivory}"/><path d="M-5 -548H5L2 -510H-2Z" fill="${C.red}"/><path d="M-10 -487Q0 -481 10 -487" fill="none" stroke="#c9836f" stroke-width="3.5" stroke-linecap="round"/><circle cy="-476" r="3.4" fill="${C.ivory}"/>` +
+      [-1, 1]
+        .map(
+          (d) =>
+            `<path d="M${d * 38} -532Q${d * 60} -528 ${d * 54} -506" fill="none" stroke="${C.gold}" stroke-width="6"/><circle cx="${d * 51}" cy="-497" r="13" fill="${gold}"/><circle cx="${d * 51}" cy="-497" r="5" fill="${C.red}"/>`,
+        )
+        .join("") +
+      // Kiritam, the tall crown
+      `<path d="M-46 -540Q0 -552 46 -540L42 -566Q36 -640 15 -668H-15Q-36 -640 -42 -566Z" fill="${gold}"/><path d="M-46 -540Q0 -552 46 -540L43 -560Q0 -572 -43 -560Z" fill="${C.red}" stroke="${C.gold}" stroke-width="3"/>${[-590, -616, -642].map((cy, i) => `<path d="M${-38 + i * 7} ${cy}Q0 ${cy - 10} ${38 - i * 7} ${cy}" fill="none" stroke="#7b4619" stroke-width="3"/>`).join("")}<path d="M0 -636L13 -604L0 -574L-13 -604Z" fill="${C.red}" stroke="${C.pale}" stroke-width="3"/><g transform="translate(0 -664) scale(.72)">${finial}</g>`,
+  );
+};
+
 const poojaPlate =
   (shift) =>
   ([w, h]) =>
@@ -733,18 +812,6 @@ const scenes = {
   deity: [
     P,
     ([w, h]) => {
-      const chakra = at(
-        322,
-        720,
-        0.66,
-        `<circle r="92" fill="none" stroke="url(#brass)" stroke-width="17"/><circle r="70" fill="none" stroke="${C.gold}" stroke-width="3"/><circle r="22" fill="${C.gold}"/>${range(16, (i) => `<path d="M0 -22L6 -70H-6Z" fill="${C.gold}" transform="rotate(${i * 22.5})"/>`)}${range(8, (i) => `<path d="M0 -140Q-19 -116 -10 -99H10Q19 -116 0 -140Z" fill="${C.orange}" stroke="${C.gold}" stroke-width="3" transform="rotate(${i * 45})"/>`)}`,
-      );
-      const conch = at(
-        878,
-        720,
-        0.66,
-        `<path d="M-14 -138Q-22 -120 -34 -112Q-98 -78 -82 -8Q-68 56 6 134Q18 120 20 96Q90 44 84 -34Q78 -96 26 -112Q8 -120 2 -138Z" fill="${C.ivory}" stroke="${C.gold}" stroke-width="6"/><path d="M-34 -112Q0 -92 26 -112M-66 -84Q0 -50 62 -84M-84 -40Q-20 -4 34 -40M20 96Q-8 30 34 -40Q50 -62 84 -34" fill="none" stroke="#b98546" stroke-width="6"/><path d="M20 90Q2 32 38 -28Q52 -44 72 -28Q70 40 20 90Z" fill="#e5a978"/>`,
-      );
       return (
         sky(w, h, [
           [0, "#210f0e"],
@@ -763,12 +830,9 @@ const scenes = {
             `<path d="M${520 + i * 20} 400V${n(400 - 105 * (1 - Math.abs(i - 4) / 5))}" stroke="${C.gold}" stroke-width="5"/>`,
         ) +
         garland(232, 485, 968, 485, 26, 33, 13) +
-        `<rect x="430" y="560" width="340" height="700" fill="#c56a2c" stroke="${C.gold}" stroke-width="10"/><rect x="470" y="600" width="260" height="660" fill="#8d3c22"/>` +
+        `<rect x="352" y="525" width="496" height="735" fill="#a9512a" stroke="${C.gold}" stroke-width="10"/><rect x="380" y="553" width="440" height="707" fill="#7a3020"/>` +
         glow(600, 900, 460) +
-        chakra +
-        conch +
-        garland(440, 580, 760, 580, 110, 21, 15) +
-        lamp(600, 1250, 1.02, 150) +
+        venkatachalapathi(600, 1256, 0.93) +
         range(
           3,
           (i) =>
@@ -854,6 +918,102 @@ const scenes = {
       }),
   ],
 };
+
+scenes.village = [
+  P,
+  ([w, h]) =>
+    sky(w, h, [
+      [0, "#e3a45a"],
+      [0.45, "#f8e3b4"],
+    ]) +
+    disc(300, 330, 105, "#cf5b38", C.orange) +
+    cloud(820, 240, 1.1, C.ivory, 0.8) +
+    cloud(560, 470, 0.7, C.ivory, 0.6) +
+    ridge(w, h, 690, 110, "#b98e5a", 2) +
+    ridge(w, h, 780, 70, "#83895a", 3) +
+    [80, 210, 930, 1060, 1160]
+      .map((x, i) =>
+        palm(x, 880, 0.85 + (i % 3) * 0.2, { lean: i % 2 ? 45 : -40 }),
+      )
+      .join("") +
+    `<path d="M0 860H${w}V${h}H0Z" fill="#6f8551"/>` +
+    range(
+      7,
+      (i) =>
+        `<path d="M0 ${n(885 + i * i * 12)}Q600 ${n(865 + i * i * 13)} ${w} ${n(890 + i * i * 12)}V${n(885 + (i + 1) ** 2 * 12)}H0Z" fill="${i % 2 ? "#91a05c" : "#5d7a4a"}"/>`,
+    ) +
+    at(
+      600,
+      900,
+      1,
+      `<rect x="-150" y="-120" width="300" height="120" fill="#e2b27a"/><rect x="-28" y="-92" width="56" height="92" fill="#59291d"/>${[-100, 78].map((x) => `<rect x="${x}" y="-84" width="36" height="42" fill="#59291d"/>`).join("")}${[-138, -52, 52, 138].map((x) => `<path d="M${x} 0V-120" stroke="#59291d" stroke-width="8"/>`).join("")}<g transform="translate(0 -120)">${roof(400, 105, 210, "url(#roof)", "#5a1c19")}</g><path d="M-175 0H175V16H-175Z" fill="#a87f5e"/>`,
+    ) +
+    `<path d="M640 905Q760 1020 610 1130Q420 1270 640 1500H980Q640 1290 800 1130Q900 1010 690 905Z" fill="#4f8583"/>` +
+    range(16, (i) => {
+      const y = 960 + i * 34;
+      const x = 660 + 60 * Math.sin(i * 0.7);
+      return `<path d="M${n(x)} ${y}h${n(rnd(24, 80))}" stroke="${C.ivory}" stroke-width="4" stroke-linecap="round" opacity=".5"/>`;
+    }) +
+    range(150, () => {
+      const x = rnd(0, w),
+        y = rnd(1080, 1490);
+      return x > 440 && x < 980
+        ? ""
+        : `<path d="M${n(x)} ${n(y)}q-4 -22 -14 -34m14 34q0 -26 2 -42m-2 42q6 -20 16 -30" fill="none" stroke="${rnd() > 0.5 ? "#c3c06f" : "#3f5a42"}" stroke-width="4" stroke-linecap="round"/>`;
+    }) +
+    person(255, 1190, 0.95, C.red) +
+    person(345, 1215, 1, C.ivory) +
+    palm(1120, 1470, 1.75, { lean: -70 }),
+];
+
+const rebuildingSite =
+  (dx, dy) =>
+  ([cw, ch]) => {
+    const [w, h] = L;
+    const [x, y, s] = [1330, 1010, 1.2];
+    const bamboo = (d, sw = 7) =>
+      `<path d="${d}" stroke="#c99a56" stroke-width="${sw}" stroke-linecap="round" fill="none"/>`;
+    // The tiers still to come, drawn as a gold outline over the finished walls.
+    const outline = `<g fill="none" stroke="${C.maroon}" stroke-width="5" stroke-dasharray="15 9"><path d="M-297 -189Q-184 -224 -125 -302H125Q184 -224 297 -189Z"/><path d="M-125 -302V-339H125V-302"/><path d="M-197 -339Q-105 -380 -48 -470H48Q105 -380 197 -339Z"/><path d="M-60 -196L0 -274L60 -196M-50 -346L0 -430L50 -346M0 -470V-520"/></g>`;
+    const scene =
+      disc(1330, 500, 230, "#f6cf86", C.pale) +
+      cloud(420, 260, 1.2, C.ochre, 0.45) +
+      cloud(1840, 250, 0.9, C.pale, 0.5) +
+      ridge(w, h, 830, 80, "#a5573a") +
+      palm(840, 1000, 1, { lean: -40 }) +
+      palm(1890, 1000, 1.25, { lean: 30 }) +
+      palm(1770, 990, 0.85, { lean: -45 }) +
+      `<path d="M0 990H${w}V${h}H0Z" fill="#8f4a31"/>` +
+      at(
+        x,
+        y,
+        s,
+        `<path d="M-255 0V-20H255V0ZM-238 -20V-42H238V-20Z" fill="#a87f5e"/><path d="M-255 -20H255M-238 -42H238" stroke="${C.ochre}" stroke-width="3"/><path d="M-190 -42V-182H-120V-160H-60V-182H60V-160H120V-182H190V-42Z" fill="#c98d55"/>${range(4, (r) => `<path d="M-190 ${-70 - r * 28}H190" stroke="#8d5636" stroke-width="3"/>${range(8, (c) => `<path d="M${-170 + c * 48 + (r % 2) * 24} ${-70 - r * 28}v28" stroke="#8d5636" stroke-width="3"/>`)}`)}<rect x="-46" y="-168" width="92" height="126" fill="#59291d"/><rect x="-32" y="-156" width="64" height="114" fill="#f4b559"/>${glow(0, -95, 160)}${outline}
+        ${[-270, -225, 225, 270].map((c) => bamboo(`M${c} 0V-380`)).join("")}${[-90, -190, -290].map((r) => bamboo(`M-285 ${r}H-205M205 ${r}H285`)).join("")}${bamboo("M-270 -10L-225 -90M-225 -100L-270 -190M270 -10L225 -90M225 -100L270 -190", 5)}`,
+      ) +
+      range(9, (i) => {
+        const r = i < 4 ? 0 : i < 7 ? 1 : 2;
+        const c = i < 4 ? i : i < 7 ? i - 4 : i - 7;
+        return `<rect x="${900 + c * 62 + r * 31}" y="${1110 - r * 40}" width="58" height="37" fill="${i % 2 ? "#c9875a" : "#b8714a"}" stroke="#7c3f29" stroke-width="3"/>`;
+      }) +
+      person(1190, 1150, 1.05, C.ivory) +
+      person(1290, 1175, 1.1, C.red) +
+      person(1500, 1165, 1.05, C.ivory) +
+      person(1590, 1185, 1.1, C.leaf) +
+      person(1690, 1150, 1, C.ochre) +
+      lamp(1400, 1180, 0.36) +
+      diyas(1090, 1800, 1222, 12, 0.45);
+    return (
+      sky(cw, ch, [
+        [0, "#6d2428"],
+        [0.4, "#c5603a"],
+        [0.75, "#f0bd72"],
+      ]) +
+      `<g transform="translate(${dx} ${dy})">${scene}<path d="M0 ${h - 2}H${w}V${h + 400}H0Z" fill="#8f4a31"/></g>`
+    );
+  };
+scenes.rebuilding = [L, rebuildingSite(0, 0)];
+scenes["rebuilding-tall"] = [P, rebuildingSite(-750, 190)];
 
 const only = process.argv.slice(2);
 await mkdir(OUT, { recursive: true });

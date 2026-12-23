@@ -1,19 +1,21 @@
 ---
-title: A sacred return
-timeReference: "December 6, 2025"
-order: 3
+title: Answering an inner call
+timeReference: "The return"
+order: 4
 isPlaceholder: false
 image: ../../../assets/art/return.webp
 imageAlt: "Illustration of villagers gathered at sunrise before a garlanded shrine"
 ---
 
-On December 6th, 2025, the people of Pollapoyil came together and formed a
-committee to reconstruct and rejuvenate the holy shrine. The core temple
-land was registered, and an Ashtamangalya Prasnam was held with experts in
-astrology, architecture, and Vastu Shastra. Poojas, purification rites, and
-parihara kriyas followed in two stages. A Balalayam — a temporary abode for
-the deity — was built, and the holy relics recovered from the ruins were
-ceremoniously installed there. As advised by the temple's Thanthri,
-Brahmasree Kunnath Illath Jayakrishnan Namboodiri, monthly poojas are now
-held on the first Sunday of every month, and the work of full reconstruction
-continues.
+As if answering a call from within, the people of Pollapoyil and the places
+around it came together and formed a committee to restore the temple. A
+Swarna Prasnam (Ashtamangalya Prasnam) was held under the guidance of respected
+experts in astrology and Vastu, and the rites of purification and atonement
+were completed in two stages.
+
+A Balalayam was then built as a temporary abode for the deity, and the sacred
+relics recovered from the ruins were installed there with due ritual. The
+revered head of Edneer Mutt came in person to grace the consecration and gave
+his blessings to all. On the advice of the temple's Thanthri, Brahmasree
+Kunnath Illath Jayakrishnan Namboodiri, a monthly pooja is held on the first
+Sunday of every month.
