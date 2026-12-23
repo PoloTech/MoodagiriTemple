@@ -9,4 +9,7 @@
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page",
   },
+  // Required for Cloudflare to build a preview of each pull request. Empty
+  // because a static site needs no separate preview settings.
+  "previews": {},
 }
