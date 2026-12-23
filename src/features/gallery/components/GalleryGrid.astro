@@ -12,7 +12,7 @@ import PlaceholderTag from "../../../shared/components/PlaceholderTag.astro";
       data-gallery-tile={index}
       data-caption={item.caption}
       data-full={item.image.src}
-      data-illustration={item.isPlaceholder ? "" : undefined}
+      data-label={item.label}
     >
       <Image
         class="art"
@@ -27,7 +27,7 @@ import PlaceholderTag from "../../../shared/components/PlaceholderTag.astro";
       />
       <span class="tile-caption">
         {item.caption}
-        {item.isPlaceholder && <PlaceholderTag label="Illustration" />}
+        {item.label && <PlaceholderTag label={item.label} />}
       </span>
     </button>
   ))}
@@ -99,17 +99,12 @@ import PlaceholderTag from "../../../shared/components/PlaceholderTag.astro";
 
     function show(index: number) {
       activeIndex = (index + tiles.length) % tiles.length;
-      const {
-        caption: text = "",
-        full,
-        illustration,
-      } = tiles[activeIndex].dataset;
-      const label =
-        illustration === undefined ? text : `${text} (illustration)`;
-      if (caption) caption.textContent = label;
+      const { caption: text = "", full, label } = tiles[activeIndex].dataset;
+      const title = label ? `${text} (${label})` : text;
+      if (caption) caption.textContent = title;
       if (image && full) {
         image.src = full;
-        image.alt = label;
+        image.alt = title;
       }
     }
 

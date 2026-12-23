@@ -1,14 +1,14 @@
 import type { ImageMetadata } from "astro";
-import deity from "../../../assets/art/deity.webp";
+import deity from "../../../assets/art/deity-realistic.webp";
 import dusk from "../../../assets/art/temple-dusk.webp";
-import durga from "../../../assets/art/durga.webp";
+import durga from "../../../assets/art/durga-realistic.webp";
 import festival from "../../../assets/art/festival-night.webp";
 import grounds from "../../../assets/art/grounds.webp";
 import lamp from "../../../assets/art/lamp.webp";
 import pooja from "../../../assets/art/pooja.webp";
 import returning from "../../../assets/art/return.webp";
 import sanctum from "../../../assets/art/sanctum-lamps.webp";
-import sastha from "../../../assets/art/sastha.webp";
+import sastha from "../../../assets/art/sastha-realistic.webp";
 import silence from "../../../assets/art/silence.webp";
 
 export interface GalleryItem {
@@ -19,27 +19,32 @@ export interface GalleryItem {
    *  the first four items double as the home-page teaser. */
   span: "wide" | "tall" | "regular";
   image: ImageMetadata;
-  /** True while the image is a temporary illustration, not a photograph. */
-  isPlaceholder: boolean;
+  /** Shown beside the caption while the image is not a real photograph. */
+  label?: "Illustration" | "AI-generated";
 }
 
-const illustration = (
-  id: string,
-  caption: string,
-  span: GalleryItem["span"],
-  image: ImageMetadata,
-): GalleryItem => ({ id, caption, span, image, isPlaceholder: true });
+const labelled =
+  (label: GalleryItem["label"]) =>
+  (
+    id: string,
+    caption: string,
+    span: GalleryItem["span"],
+    image: ImageMetadata,
+  ): GalleryItem => ({ id, caption, span, image, label });
+
+const illustration = labelled("Illustration");
+const aiGenerated = labelled("AI-generated");
 
 export const galleryItems: GalleryItem[] = [
   illustration("temple-dusk", "The temple at dusk", "wide", dusk),
-  illustration("sanctum", "Sree Venkata Chalapathi", "tall", deity),
+  aiGenerated("sanctum", "Sree Venkata Chalapathi", "tall", deity),
   illustration("gathering", "A community gathers", "regular", returning),
   illustration("monthly-pooja", "Monthly pooja", "regular", pooja),
   illustration("lamp", "The standing lamp", "tall", lamp),
   illustration("festival", "Deepakkazhcha, the lamp display", "wide", festival),
   illustration("silence", "The years of silence", "tall", silence),
-  illustration("durga", "Durga Devi", "wide", durga),
-  illustration("sastha", "Dharma Sastha", "wide", sastha),
+  aiGenerated("durga", "Durga Devi", "wide", durga),
+  aiGenerated("sastha", "Dharma Sastha", "wide", sastha),
   illustration("grounds", "Temple grounds", "wide", grounds),
   illustration("hanging-lamps", "Lamps before the sanctum", "wide", sanctum),
 ];
