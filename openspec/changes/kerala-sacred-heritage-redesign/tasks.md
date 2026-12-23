@@ -158,6 +158,14 @@
 - [x] 10.3 Add the compact page headers and two-column Visit page planned in design.md
 - [x] 10.4 Embed the temple's Google Maps location with directions links
 
+## 11. Home Page Visibility and History Content
+
+- [x] 11.1 Fix sections staying invisible in production (minifier broke the scroll reveal);
+      hidden state now lives only in keyframes
+- [x] 11.2 Rewrite the History page from the committee's Malayalam notice, without past dates
+- [x] 11.3 Draw Sree Venkata Chalapathi, the village and the rebuilding for Home, Deities,
+      Gallery and History
+
 ## Workflow follow-up
 
 - Archive this change (`openspec archive kerala-sacred-heritage-redesign`) once QA confirms

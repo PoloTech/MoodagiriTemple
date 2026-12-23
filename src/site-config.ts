@@ -6,6 +6,8 @@
 export const siteConfig = {
   /** Spelled as on the temple's Google Maps listing. */
   templeName: "Moodagiri Sree Venkata Chalapathi Temple",
+  /** As written in the temple committee's own Malayalam notice. */
+  templeNameMalayalam: "മൂഡഗിരി ശ്രീ വെങ്കിടാചലപതി ക്ഷേത്രം",
   /** Used in page titles and the footer. */
   shortName: "Moodagiri Temple",
 
