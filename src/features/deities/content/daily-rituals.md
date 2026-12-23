@@ -2,7 +2,7 @@
 name: "Monthly Pooja"
 role: Rituals
 ritualInfo: "First Sunday of every month"
-sortOrder: 3
+sortOrder: 5
 isPlaceholder: false
 image: ../../../assets/art/pooja.webp
 imageAlt: "Illustration of a brass pooja plate with flowers, coconut and a lit lamp"
