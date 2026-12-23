@@ -1,0 +1,133 @@
+---
+// Shows whatever images are in the top-level /flyer folder. Replacing the
+// file there is all it takes to change the popup; see flyer/README.md.
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+const files = import.meta.glob<{ default: ImageMetadata }>(
+  [
+    "/flyer/*.{jpg,jpeg,png,webp}",
+    "/flyer/*.{JPG,JPEG,PNG,WEBP}",
+    "/flyer/*.{Jpg,Jpeg,Png,Webp}",
+  ],
+  { eager: true },
+);
+const flyers = Object.values(files).map((file) => file.default);
+
+// Built file names change with the picture, so a new flyer is shown again to
+// visitors who closed the previous one.
+const flyerId = flyers.map((flyer) => flyer.src).join("|");
+---
+
+{flyers.length > 0 && (
+  <dialog class="flyer" data-flyer={flyerId} aria-label="Temple announcement">
+    <button
+      type="button"
+      class="flyer-close"
+      data-flyer-close
+      aria-label="Close announcement"
+    >
+      &times;
+    </button>
+    {flyers.map((flyer) => (
+      <a href={flyer.src} target="_blank" rel="noopener">
+        <Image
+          src={flyer}
+          alt="Temple announcement flyer (opens full size)"
+          widths={[480, 750, 1100]}
+          sizes="(max-width: 600px) 92vw, 560px"
+          quality={90}
+        />
+      </a>
+    ))}
+  </dialog>
+)}
+
+<script>
+  const STORAGE_KEY = "dismissed-flyer";
+  const popup = document.querySelector<HTMLDialogElement>("[data-flyer]");
+  const id = popup?.dataset.flyer ?? "";
+
+  // Once per visit: closing it keeps it closed on the other pages.
+  if (popup && sessionStorage.getItem(STORAGE_KEY) !== id) {
+    popup.addEventListener("close", () => {
+      sessionStorage.setItem(STORAGE_KEY, id);
+      document.documentElement.style.overflow = "";
+    });
+    popup
+      .querySelector("[data-flyer-close]")
+      ?.addEventListener("click", () => popup.close());
+    // A click on the dialog itself, not its contents, is a backdrop click.
+    popup.addEventListener("click", (event) => {
+      if (event.target === popup) popup.close();
+    });
+
+    document.documentElement.style.overflow = "hidden";
+    popup.showModal();
+  }
+</script>
+
+<style>
+  .flyer {
+    width: fit-content;
+    max-width: min(92vw, 560px);
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    overflow: auto;
+    background: #fff;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  }
+
+  .flyer::backdrop {
+    background: rgba(20, 12, 10, 0.82);
+  }
+
+  .flyer a {
+    display: block;
+  }
+
+  .flyer a:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: -3px;
+  }
+
+  .flyer :global(img) {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    margin-inline: auto;
+  }
+
+  /* Stays in the corner while a tall set of flyers scrolls. */
+  .flyer-close {
+    position: sticky;
+    top: 8px;
+    z-index: 1;
+    display: block;
+    width: 44px;
+    height: 44px;
+    margin: 8px 8px -52px auto;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #241613;
+    color: #fff;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .flyer-close:hover {
+    background: #8b252b;
+  }
+
+  .flyer-close:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+  }
+</style>
