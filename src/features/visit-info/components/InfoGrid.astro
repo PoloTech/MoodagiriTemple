@@ -4,7 +4,6 @@ import TempleHours from "./TempleHours.astro";
 import PlaceholderTag from "../../../shared/components/PlaceholderTag.astro";
 import {
   directionsUrl,
-  dressCode,
   email,
   location,
   phone,
@@ -18,7 +17,7 @@ import {
       <dt>Hours</dt>
       <dd>
         <TempleHours />
-        <small>{siteConfig.hours.note}</small>
+        {siteConfig.hours.announced && <small>{siteConfig.hours.note}</small>}
       </dd>
     </div>
     <div>
@@ -27,10 +26,7 @@ import {
     </div>
     <div>
       <dt>Dress</dt>
-      <dd>
-        {dressCode.value}
-        {dressCode.isPlaceholder && <PlaceholderTag />}
-      </dd>
+      <dd>{siteConfig.dressCode ?? "Coming soon"}</dd>
     </div>
     <div>
       <dt>Phone</dt>

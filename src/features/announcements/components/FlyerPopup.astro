@@ -49,18 +49,17 @@ const flyerId = flyers.map((flyer) => flyer.src).join("|");
   const id = popup?.dataset.flyer ?? "";
 
   // Opens whenever someone arrives at or reloads the site. The one exception
-  // is following a link between pages here after closing it.
+  // is following a link between pages here after seeing it.
   const [navigation] = performance.getEntriesByType(
     "navigation",
   ) as PerformanceNavigationTiming[];
   const cameFromThisSite =
     navigation?.type !== "reload" &&
     document.referrer.startsWith(location.origin + "/");
-  const alreadyClosed = sessionStorage.getItem(STORAGE_KEY) === id;
+  const alreadyShown = sessionStorage.getItem(STORAGE_KEY) === id;
 
-  if (popup && !(cameFromThisSite && alreadyClosed)) {
+  if (popup && !(cameFromThisSite && alreadyShown)) {
     popup.addEventListener("close", () => {
-      sessionStorage.setItem(STORAGE_KEY, id);
       document.documentElement.style.overflow = "";
     });
     popup
@@ -73,6 +72,10 @@ const flyerId = flyers.map((flyer) => flyer.src).join("|");
 
     document.documentElement.style.overflow = "hidden";
     popup.showModal();
+    // Saved on opening, not in the "close" event: that event fires late, so a
+    // quick click on a link could leave the page before it was saved. Nobody
+    // can follow a link here without closing the popup first.
+    sessionStorage.setItem(STORAGE_KEY, id);
   }
 </script>
 

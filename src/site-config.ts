@@ -16,15 +16,19 @@ export const siteConfig = {
   /** Opening hours. Add, remove or edit sessions freely; each one is shown
    *  on its own line. */
   hours: {
+    /** false shows "Timings coming soon" everywhere. Set to true to show the
+     *  sessions below, once the temple has settled them. */
+    announced: false,
     days: "Every day",
     sessions: [
       { opens: "5:00 AM", closes: "9:00 AM" },
       { opens: "5:00 PM", closes: "8:00 PM" },
     ],
     note: "Hours may differ on festival days.",
-    /** Set to false to show a "To be confirmed" tag beside the hours. */
-    confirmed: true,
   },
+
+  /** What to wear, e.g. "Traditional attire". null shows "Coming soon". */
+  dressCode: null as string | null,
 
   /** Bank account for donations. Shown in the top banner and in the Donate
    *  section on Home. Double-check every digit after editing. */
