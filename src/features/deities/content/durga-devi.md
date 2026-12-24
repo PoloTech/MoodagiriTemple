@@ -2,7 +2,7 @@
 name: "Durga Devi"
 role: Devi
 ritualInfo: "Shrine and pooja details to be announced"
-sortOrder: 2
+sortOrder: 3
 isPlaceholder: true
 image: ../../../assets/art/durga-realistic.webp
 imageAlt: "AI-generated picture of Durga Devi seated on her lion with discus, conch, sword and trident"
