@@ -1,21 +1,68 @@
 ---
 import { siteConfig } from "../../../site-config";
-import { Image } from "astro:assets";
+import { getImage } from "astro:assets";
 import { withBase } from "../../../shared/base-path";
-import deity from "../../../assets/art/deity-realistic.webp";
+import HeroFlames from "./HeroFlames.astro";
+import back from "../../../assets/hero/back.webp";
+import front from "../../../assets/hero/front.webp";
+import phone from "../../../assets/hero/phone.webp";
+import backFlames from "../../../assets/hero/back-flames.json";
+import frontFlames from "../../../assets/hero/front-flames.json";
+import phoneFlames from "../../../assets/hero/phone-flames.json";
+
+// The sanctum is a 3D scene, rendered to pictures by scripts/hero-scene.
+// Wide screens get two layers (the hall, and the lamps in front of it) that
+// move slightly against each other; small screens get one picture.
+const wide = { widths: [1920, 2560, 3200], sizes: "1920px" };
+const backImage = await getImage({ src: back, ...wide });
+const frontImage = await getImage({ src: front, ...wide });
+const phoneImage = await getImage({
+  src: phone,
+  widths: [900, 1800],
+  sizes: "900px",
+});
+const small = "(max-width: 1023px)";
+const blank =
+  "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 ---
 
-<header class="hero on-dark">
+<header class="hero on-dark" data-hero>
   <div class="wrap inner">
     <div class="picture">
-      <Image
-        src={deity}
-        alt="AI-generated picture of Sree Venkata Chalapathi, garlanded, a lotus on his open palm, between two lamps"
-        widths={[360, 540, 840, 1024]}
-        sizes="(max-width: 900px) 180px, 420px"
-        loading="eager"
-        fetchpriority="high"
-      />
+      <div class="layer back">
+        <picture>
+          <source
+            media={small}
+            srcset={phoneImage.srcSet.attribute}
+            sizes="900px"
+          />
+          <img
+            src={backImage.src}
+            srcset={backImage.srcSet.attribute}
+            sizes="1920px"
+            alt="Sree Venkata Chalapathi, garlanded, in the lamplit doorway of a granite sanctum (AI-generated picture in a 3D scene)"
+            fetchpriority="high"
+          />
+        </picture>
+        <div class="only-wide">
+          <HeroFlames flames={backFlames} width={3200} />
+        </div>
+        <div class="only-small">
+          <HeroFlames flames={phoneFlames} width={2700} />
+        </div>
+      </div>
+      <div class="layer front only-wide">
+        <picture>
+          <source media={small} srcset={blank} />
+          <img
+            src={frontImage.src}
+            srcset={frontImage.srcSet.attribute}
+            sizes="1920px"
+            alt=""
+          />
+        </picture>
+        <HeroFlames flames={frontFlames} width={3200} />
+      </div>
     </div>
     <div class="copy">
       <p class="malayalam" lang="ml">
@@ -23,7 +70,7 @@ import deity from "../../../assets/art/deity-realistic.webp";
       </p>
       <p class="eyebrow">{siteConfig.templeName}</p>
       <h1>
-        A sanctuary of <em>stone, flame,</em> and devotion
+        The door was locked. <em>The village has returned.</em>
       </h1>
       <p class="lede">
         Pollapoyil, Kodakkad, Kasaragod — rising again through the quiet
@@ -43,80 +90,111 @@ import deity from "../../../assets/art/deity-realistic.webp";
 
 <style>
   .hero {
-    background: #330f0e;
+    --shade: 22, 10, 7;
+    background: rgb(var(--shade));
     overflow: hidden;
   }
 
   .inner {
     position: relative;
     isolation: isolate;
-    display: flex;
-    align-items: center;
-    min-height: min(600px, 70vh);
-    padding-block: var(--space-32);
+    min-height: clamp(560px, 70vh, 600px);
+    /* Below the brass name on the wall. */
+    padding-block: 184px var(--space-32);
   }
 
-  /* The picture is as tall as the hero, so the Lord is shown whole on every
-     screen. Its edges fade into the background. */
+  /* As tall as the hero and placed so the brass name on the wall (about 18%
+     across the picture) starts on the same left edge as the text. */
   .picture {
     position: absolute;
     z-index: -1;
     inset-block: 0;
-    right: 6%;
-    aspect-ratio: 2 / 3;
-    -webkit-mask-image:
-      linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent),
-      linear-gradient(#000 88%, transparent);
-    -webkit-mask-composite: source-in;
-    mask-image:
-      linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent),
-      linear-gradient(#000 88%, transparent);
-    mask-composite: intersect;
+    left: 0;
+    aspect-ratio: 16 / 5;
+    transform: translateX(-18.1%);
   }
 
-  /* Lamplight behind the picture. */
-  .inner::before {
+  /* The ends fade out on very wide screens; the shade keeps text readable. */
+  .picture::after {
     content: "";
     position: absolute;
-    z-index: -2;
-    inset-block: -20%;
-    right: -14%;
-    width: 900px;
-    background: radial-gradient(
-      closest-side,
-      rgba(207, 107, 54, 0.42),
-      transparent
-    );
+    inset: 0;
+    background:
+      linear-gradient(
+        90deg,
+        rgb(var(--shade)),
+        transparent 9%,
+        transparent 91%,
+        rgb(var(--shade))
+      ),
+      radial-gradient(
+        ellipse 27% 52% at 30% 62%,
+        rgba(var(--shade), 0.72),
+        rgba(var(--shade), 0.5) 55%,
+        transparent
+      );
   }
 
-  .picture img {
+  .layer {
+    position: absolute;
+    inset: 0;
+    /* A touch larger than the frame, so its edges never show as it moves. */
+    transform: translate(var(--move, 0), 0) scale(1.012);
+  }
+
+  .front {
+    --move: calc(var(--shift, 0) * 11px);
+  }
+
+  .back {
+    --move: calc(var(--shift, 0) * -4px);
+  }
+
+  .layer img {
     display: block;
     width: 100%;
     height: 100%;
   }
 
-  .copy {
-    max-width: 540px;
+  .layer picture {
+    display: contents;
   }
 
+  .only-small {
+    display: none;
+  }
+
+  .copy {
+    max-width: 500px;
+  }
+
+  /* On wide screens the name is on the wall, so this is for screen readers. */
   .malayalam {
-    margin: 0 0 var(--space-8);
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
     font-family: var(--font-malayalam);
     font-weight: 700;
-    font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+    font-size: 1.125rem;
     line-height: 1.4;
     color: var(--on-dark);
   }
 
   .eyebrow {
-    margin: 0 0 var(--space-16);
+    margin: 0 0 var(--space-12);
   }
 
   h1 {
     margin: 0 0 var(--space-16);
+    font-size: clamp(2.25rem, 3.5vw, 3.125rem);
   }
 
   h1 em {
+    display: block;
     color: var(--gold-soft);
   }
 
@@ -124,48 +202,61 @@ import deity from "../../../assets/art/deity-realistic.webp";
     max-width: 34ch;
   }
 
-  @media (max-width: 1100px) and (min-width: 901px) {
-    .picture {
-      right: 0;
-    }
-
-    .copy {
-      max-width: 48%;
-    }
-  }
-
-  @media (max-width: 900px) {
+  @media (max-width: 1023px) {
     .inner {
-      display: block;
       min-height: 0;
-      padding-block: 0 var(--space-32);
+      padding-block: 280px var(--space-32);
     }
 
     .picture {
-      position: static;
-      height: 260px;
-      margin-inline: auto;
+      inset-block: 0 auto;
+      left: 50%;
+      height: 280px;
+      aspect-ratio: 3 / 1;
+      transform: translateX(-50%);
     }
 
-    .inner::before {
-      inset: -40px 0 auto;
-      width: auto;
-      height: 340px;
+    .picture::after {
+      background:
+        linear-gradient(transparent 72%, rgb(var(--shade))),
+        linear-gradient(
+          90deg,
+          rgb(var(--shade)),
+          transparent 12%,
+          transparent 88%,
+          rgb(var(--shade))
+        );
+    }
+
+    .layer {
+      transform: none;
+    }
+
+    .only-wide {
+      display: none;
+    }
+
+    .only-small {
+      display: block;
     }
 
     .copy {
       max-width: none;
-      padding-top: var(--space-16);
+      padding-top: var(--space-8);
     }
 
     .malayalam {
-      margin-bottom: var(--space-4);
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 0 0 var(--space-4);
+      clip-path: none;
+      white-space: normal;
     }
 
     .eyebrow {
       font-size: 0.75rem;
       letter-spacing: 0.04em;
-      margin-bottom: var(--space-12);
     }
 
     h1 {
@@ -173,3 +264,60 @@ import deity from "../../../assets/art/deity-realistic.webp";
     }
   }
 </style>
+
+<script>
+  // Depth: the lamps in front move a little further than the hall behind them
+  // as the mouse moves. Off on touch screens and when motion is reduced.
+  const hero = document.querySelector<HTMLElement>("[data-hero]");
+  const allowed = window.matchMedia(
+    "(min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference)",
+  );
+
+  if (hero) {
+    let target = 0;
+    let shift = 0;
+    let frame = 0;
+
+    const step = () => {
+      shift += (target - shift) * 0.08;
+      if (Math.abs(target - shift) < 0.002) shift = target;
+      hero.style.setProperty("--shift", shift.toFixed(3));
+      frame = shift === target ? 0 : requestAnimationFrame(step);
+    };
+    const moveTo = (value: number) => {
+      target = value;
+      if (!frame) frame = requestAnimationFrame(step);
+    };
+
+    hero.addEventListener("pointermove", (event) => {
+      if (allowed.matches) moveTo((event.clientX / innerWidth - 0.5) * -2);
+    });
+    hero.addEventListener("pointerleave", () => moveTo(0));
+    allowed.addEventListener("change", () => moveTo(0));
+
+    // Flames flicker about six times a second, which looks natural and costs
+    // far less than a smooth animation. Only while the hero is on screen.
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let onScreen = false;
+    let timer = 0;
+
+    const flicker = () => {
+      const name = "abc"[Math.floor(Math.random() * 3)];
+      const brightness = 0.74 + Math.random() * 0.26;
+      hero.style.setProperty(`--flame-${name}`, brightness.toFixed(2));
+    };
+    const update = () => {
+      window.clearInterval(timer);
+      timer = 0;
+      if (onScreen && !still.matches && !document.hidden)
+        timer = window.setInterval(flicker, 160);
+    };
+
+    new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      update();
+    }).observe(hero);
+    still.addEventListener("change", update);
+    document.addEventListener("visibilitychange", update);
+  }
+</script>
