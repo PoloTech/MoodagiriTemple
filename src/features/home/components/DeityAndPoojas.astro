@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import { getCollection, render } from "astro:content";
 import { withBase } from "../../../shared/base-path";
+import closeup from "../../../assets/art/deity-closeup.webp";
 
 const [primary] = (await getCollection("deities")).sort(
   (a, b) => a.data.sortOrder - b.data.sortOrder,
@@ -18,9 +19,9 @@ const poojas = (await getCollection("poojas"))
   <div class="wrap deity">
     <Image
       class="picture"
-      src={primary.data.image}
-      alt={primary.data.imageAlt}
-      widths={[400, 800]}
+      src={closeup}
+      alt={`AI-generated close view of ${primary.data.name} with crown, discus, conch and lotus`}
+      widths={[400, 608]}
       sizes="384px"
     />
     <div class="text">
@@ -57,7 +58,7 @@ const poojas = (await getCollection("poojas"))
     align-items: center;
   }
 
-  /* Shown whole, never cropped. */
+  /* A close view; the hero shows the full figure. */
   .picture {
     display: block;
     height: 480px;

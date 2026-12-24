@@ -2,7 +2,7 @@
 name: "The Balalayam"
 role: Temporary Abode
 ritualInfo: "Sheltering the sacred relics"
-sortOrder: 4
+sortOrder: 5
 isPlaceholder: false
 image: ../../../assets/art/return.webp
 imageAlt: "Illustration of a small tiled shrine at sunrise"

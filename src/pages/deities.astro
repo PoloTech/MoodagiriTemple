@@ -41,13 +41,26 @@ const [primary, ...others] = (await getCollection("deities")).sort(
 
   .pair {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-48) var(--columns);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--space-48) var(--space-32);
+  }
+
+  /* Three deities on the first row, then two wider cards. */
+  .pair > :global(*) {
+    grid-column: span 2;
+  }
+
+  .pair > :global(:nth-child(n + 4)) {
+    grid-column: span 3;
   }
 
   @media (max-width: 700px) {
     .pair {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pair > :global(:nth-child(n)) {
+      grid-column: auto;
     }
   }
 </style>
