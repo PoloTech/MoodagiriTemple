@@ -4,7 +4,7 @@ import dusk from "../../../assets/art/temple-dusk.webp";
 import durga from "../../../assets/art/durga-realistic.webp";
 import festival from "../../../assets/art/festival-night.webp";
 import grounds from "../../../assets/art/grounds.webp";
-import ganapathi from "../../../assets/art/ganapathi.webp";
+import ganapathi from "../../../assets/art/ganapathi-realistic.webp";
 import lamp from "../../../assets/art/lamp.webp";
 import pooja from "../../../assets/art/pooja.webp";
 import returning from "../../../assets/art/return.webp";
@@ -46,7 +46,7 @@ export const galleryItems: GalleryItem[] = [
   illustration("silence", "The years of silence", "tall", silence),
   aiGenerated("durga", "Durga Devi", "wide", durga),
   aiGenerated("sastha", "Dharma Sastha", "wide", sastha),
-  illustration("ganapathi", "Lord Ganapathi", "tall", ganapathi),
+  aiGenerated("ganapathi", "Lord Ganapathi", "tall", ganapathi),
   illustration("grounds", "Temple grounds", "wide", grounds),
   illustration("hanging-lamps", "Lamps before the sanctum", "tall", sanctum),
 ];
