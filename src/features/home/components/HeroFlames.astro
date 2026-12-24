@@ -1,0 +1,55 @@
+---
+/** The glow around every flame in a hero picture, flickering gently.
+ *  Positions come from the 3D scene (see scripts/hero-scene/scene.py). */
+interface Props {
+  /** [x, y, size] of each flame; x and y as fractions of the picture. */
+  flames: number[][];
+  /** Width of the picture, in the pixels it was rendered at. */
+  width: number;
+}
+
+const { flames, width } = Astro.props;
+const percent = (value: number) => `${(value * 100).toFixed(2)}%`;
+---
+
+{flames.map(([x, y, size]) => (
+  <i
+    style={`left:${percent(x)};top:${percent(y)};width:${percent((240 * size) / width)}`}
+  />
+))}
+
+<style>
+  i {
+    position: absolute;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        closest-side,
+        #fff1c8,
+        rgba(255, 197, 102, 0.7) 6%,
+        rgba(255, 138, 42, 0) 13%
+      ),
+      radial-gradient(
+        closest-side,
+        rgba(255, 154, 60, 0.34),
+        rgba(232, 112, 30, 0.11) 35%,
+        rgba(232, 112, 30, 0)
+      );
+  }
+
+  /* Three groups flicker out of step; Hero.astro sets their brightness. */
+  i {
+    opacity: var(--flame-a, 1);
+  }
+
+  i:nth-of-type(3n + 1) {
+    opacity: var(--flame-b, 1);
+  }
+
+  i:nth-of-type(3n + 2) {
+    opacity: var(--flame-c, 1);
+  }
+</style>
