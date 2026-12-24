@@ -1,8 +1,6 @@
 ---
-import { Image } from "astro:assets";
 import { getCollection, render } from "astro:content";
 import { withBase } from "../../../shared/base-path";
-import closeup from "../../../assets/art/deity-closeup.webp";
 
 const [primary] = (await getCollection("deities")).sort(
   (a, b) => a.data.sortOrder - b.data.sortOrder,
@@ -17,19 +15,14 @@ const poojas = (await getCollection("poojas"))
 
 <section class="section on-dark">
   <div class="wrap deity">
-    <Image
-      class="picture"
-      src={closeup}
-      alt={`AI-generated close view of ${primary.data.name} with crown, discus, conch and lotus`}
-      widths={[400, 608]}
-      sizes="384px"
-    />
-    <div class="text">
+    <div>
       <p class="eyebrow">{primary.data.role}</p>
       <h2 class="section-title">{primary.data.name}</h2>
       <div class="intro">
         <Content />
       </div>
+    </div>
+    <div class="poojas">
       <ul>
         {poojas.map(({ data }) => (
           <li>
@@ -53,16 +46,9 @@ const poojas = (await getCollection("poojas"))
 <style>
   .deity {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-24) var(--columns);
     align-items: center;
-  }
-
-  /* A close view; the hero shows the full figure. */
-  .picture {
-    display: block;
-    height: 480px;
-    width: auto;
   }
 
   .eyebrow {
@@ -76,7 +62,7 @@ const poojas = (await getCollection("poojas"))
 
   ul {
     list-style: none;
-    margin: var(--space-24) 0 0;
+    margin: 0;
     padding: 0;
   }
 
@@ -105,11 +91,6 @@ const poojas = (await getCollection("poojas"))
   @media (max-width: 767px) {
     .deity {
       grid-template-columns: minmax(0, 1fr);
-    }
-
-    .picture {
-      height: 340px;
-      margin-inline: auto;
     }
   }
 </style>
