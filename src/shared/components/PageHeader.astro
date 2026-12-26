@@ -6,7 +6,8 @@ interface Props {
   eyebrow: string;
   title: string;
   intro: string;
-  image: ImageMetadata;
+  /** Left out, the header is plain dark. */
+  image?: ImageMetadata;
   /** CSS object-position, to keep the picture's subject clear of the title. */
   position?: string;
 }
@@ -15,15 +16,17 @@ const { eyebrow, title, intro, image, position = "50% 60%" } = Astro.props;
 ---
 
 <header class="page-header on-dark">
-  <Image
-    class="art"
-    src={image}
-    alt=""
-    widths={[800, 1400, 2000]}
-    sizes="100vw"
-    loading="eager"
-    style={`object-position: ${position}`}
-  />
+  {image && (
+    <Image
+      class="art"
+      src={image}
+      alt=""
+      widths={[800, 1400, 2000]}
+      sizes="100vw"
+      loading="eager"
+      style={`object-position: ${position}`}
+    />
+  )}
   <div class="wrap">
     <span class="eyebrow">{eyebrow}</span>
     <h1>{title}</h1>
@@ -39,6 +42,7 @@ const { eyebrow, title, intro, image, position = "50% 60%" } = Astro.props;
     align-items: flex-end;
     padding-block: var(--space-48) var(--space-32);
     isolation: isolate;
+    background: var(--night);
   }
 
   .page-header .art {

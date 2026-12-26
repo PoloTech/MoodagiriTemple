@@ -2,23 +2,28 @@
 import Layout from "../shared/components/Layout.astro";
 import PageHeader from "../shared/components/PageHeader.astro";
 import GalleryGrid from "../features/gallery/components/GalleryGrid.astro";
-import dusk from "../assets/art/temple-dusk.webp";
+import { galleryItems } from "../features/gallery/content/gallery";
 ---
 
 <Layout
   title="Gallery"
-  description="Illustrated scenes of temple life at Moodagiri Temple, with photographs to follow."
+  description="Photographs of Moodagiri Temple, its deities and its festivals."
 >
   <PageHeader
     eyebrow="Gallery"
     title="Glimpses of the shrine"
-    intro="Illustrated scenes for now. Photographs of the temple will take their place."
-    image={dusk}
-    position="50% 80%"
+    intro="Photographs of the temple, its deities and its festivals."
   />
   <section class="section">
     <div class="wrap">
-      <GalleryGrid />
+      {galleryItems.length > 0 ? (
+        <GalleryGrid />
+      ) : (
+        <>
+          <h2>Photographs coming soon</h2>
+          <p>They will be added to this page once they are ready.</p>
+        </>
+      )}
     </div>
   </section>
 </Layout>
