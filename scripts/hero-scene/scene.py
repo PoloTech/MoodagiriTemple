@@ -5,8 +5,10 @@
 Modes: back  = everything except the hanging and standing lamps (3200 x 1000)
        front = only those lamps, on a transparent background (3200 x 1000)
        phone = the whole scene centred on the Lord, without the name (2700 x 900)
-Each run also writes <out>-flames.json: where every flame is, for the glow.
-name.json holds the outlines of the temple's name, shaped from the Manjari font.
+       mantra = the Om Namo line in brass, on a transparent background (2400 x 130)
+       title  = the temple's name in brass, on a transparent background (1200 x 420)
+The first three also write <out>-flames.json: where every flame is, for the glow.
+name.json holds the outlines of the Malayalam words, made by shape.mjs.
 """
 import bpy,bmesh,json,math,os,random,sys
 from mathutils import Vector
@@ -109,6 +111,77 @@ def strand(p0,p1,sag,r=.05):
     for i in range(n+1):
         t=i/n; p=a.lerp(b,t); p.z-=sag*4*t*(1-t)
         flower(p+Vector((random.uniform(-1,1),random.uniform(-1,1),0))*r*.12,r*random.uniform(.92,1.1))
+# ---------- Malayalam words in cast brass, one object per letter
+WORDS=json.load(open(os.path.join(HERE,'name.json')))
+def letters(line,width,x,z,depth=.055,bevel=.006,res=1,m=None):
+    # `width` is the inked width and `x` the left edge of the ink.
+    d=WORDS[line]; LO=75; k=width/(d['w']-2*LO); by={}
+    for c in d['c']: by.setdefault((c[0],c[1]),[]).append(c[2:])
+    parts=[]
+    for cs in by.values():
+        # Strokes that overlap would cut holes in each other, so each outline
+        # becomes its own object, together with the holes that belong inside it.
+        loops=[]
+        for c in cs:
+            if c[0]=='M': loops.append([])
+            loops[-1].append(c)
+        P=[[(c[-2],c[-1]) for c in L if len(c)>1] for L in loops]
+        size=[sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(q,q[1:]+q[:1]))/2 for q in P]
+        solid=max(size,key=abs)>0; out=[i for i in range(len(P)) if (size[i]>0)==solid]; mine={i:list(loops[i]) for i in out}
+        def inside(p,q): return sum((a[1]>p[1])!=(b[1]>p[1]) and p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0] for a,b in zip(q,q[1:]+q[:1]))%2
+        for i in range(len(P)):
+            if i in out: continue
+            home=[j for j in out if sum(inside(p,P[j]) for p in P[i])>len(P[i])/2]
+            if home: mine[min(home,key=lambda j:abs(size[j]))]+=loops[i]
+        parts+=mine.values()
+    for i,cs in enumerate(parts):   # a hair apart in depth, as faces that coincide turn black
+        cu=bpy.data.curves.new('g','CURVE'); cu.dimensions='2D'; cu.fill_mode='BOTH'; cu.extrude=depth; cu.bevel_depth=bevel; cu.bevel_resolution=res; cu.resolution_u=10
+        pts=[]
+        def flush():
+            nonlocal pts
+            if len(pts)<2: pts=[]; return
+            if (pts[0][1]-pts[-1][1]).length<1e-5: pts[0]=(pts[-1][0],pts[0][1],pts[0][2]); pts.pop()
+            s=cu.splines.new('BEZIER'); s.bezier_points.add(len(pts)-1); s.use_cyclic_u=True
+            for b,(hl,co,hr) in zip(s.bezier_points,pts):
+                b.handle_left_type=b.handle_right_type='FREE'; b.co=(*co,0); b.handle_left=(*hl,0); b.handle_right=(*hr,0)
+            pts=[]
+        for c in cs:
+            v=[Vector((c[i]*k,c[i+1]*k)) for i in range(1,len(c),2)]
+            if c[0]=='M': flush(); pts=[(v[0],v[0],v[0])]
+            elif c[0] in'LQC':
+                p0=pts[-1][1]; 
+                if c[0]=='L': c1,c2,p=p0.lerp(v[0],1/3),p0.lerp(v[0],2/3),v[0]
+                elif c[0]=='Q': c1,c2,p=p0.lerp(v[0],2/3),v[1].lerp(v[0],2/3),v[1]
+                else: c1,c2,p=v
+                pts[-1]=(pts[-1][0],pts[-1][1],c1); pts.append((c2,p,p))
+        flush()
+        cu.materials.append(m or NAME); o=bpy.data.objects.new('g',cu); col.objects.link(o); o.location=(x-LO*k,-.10-i*.0004,z); o.rotation_euler=(math.pi/2,0,0)
+def area(loc,rot,size,w,c):
+    d=bpy.data.lights.new('a','AREA'); d.energy=w; d.color=c; d.size=size; o=bpy.data.objects.new('a',d); col.objects.link(o); o.location=loc; o.rotation_euler=rot; o.visible_camera=False
+def render(w,h):
+    r=sc.render; r.engine='CYCLES'; r.resolution_x,r.resolution_y=w,h; r.resolution_percentage=PCT; r.filepath=OUT; r.image_settings.file_format='PNG'
+    c=sc.cycles; c.samples=SPP; c.use_denoising=True; c.max_bounces=6; c.sample_clamp_indirect=4; c.caustics_reflective=False; c.caustics_refractive=False
+    c.device='CPU'
+    sc.view_settings.view_transform='Standard'
+    if MODE not in('back','phone'): r.film_transparent=True; r.image_settings.color_mode='RGBA'
+    bpy.ops.render.render(write_still=True)
+def polished(top):
+    # Brass that is paler at the top of each line and deeper at its foot.
+    m=NAME.copy(); n,l=m.node_tree.nodes,m.node_tree.links; tc=n.new('ShaderNodeTexCoord'); sx=n.new('ShaderNodeSeparateXYZ'); mr=n.new('ShaderNodeMapRange')
+    mr.inputs['From Max'].default_value=top; g=ramp(n,[(0,(.72,.38,.09)),(.45,(.95,.62,.20)),(1,(1,.88,.54))])
+    l.new(tc.outputs['Object'],sx.inputs[0]); l.new(sx.outputs[1],mr.inputs['Value']); l.new(mr.outputs[0],g.inputs[0]); l.new(g.outputs[0],n['Principled BSDF'].inputs['Base Color']); return m
+if MODE in('mantra','title'):
+    # Letters alone, seen slightly from below so their depth shows.
+    if MODE=='mantra':
+        size,W_,zc=(2400,130),10,.095; k=(W_-.1-.42)/(WORDS['narayana']['w']+WORDS['venkitesa']['w']-300); a=k*(WORDS['narayana']['w']-150)
+        m=polished(.27); letters('narayana',a,-4.95,0,.05,.007,2,m); letters('venkitesa',W_-.1-.42-a,-4.95+a+.42,0,.05,.007,2,m)
+    else:
+        size,W_,zc=(1200,490),3.3,.0; letters('name',3.2,-1.6,0,m=polished(.5)); letters('title',3.2,-1.6,-.55,.034,.004,m=polished(.17))
+    for i in range(-4,5): area((i*W_/7,-1.6,1.5),(math.radians(48),0,0),.7,10 if MODE=='mantra' else 2.6,(1,.92,.76))
+    area((0,-7,2.5),(math.radians(72),0,0),9,170,(1,.92,.76)); area((0,-1.2,-1.6),(math.radians(142),0,0),W_*.8,14,(1,.36,.12))
+    w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(.35,.16,.07,1); w.node_tree.nodes['Background'].inputs[1].default_value=.5
+    T=math.radians(16); cam=bpy.data.cameras.new('c'); cam.type='ORTHO'; cam.ortho_scale=W_; co=bpy.data.objects.new('c',cam); col.objects.link(co); co.location=(0,-.1-9*math.cos(T),zc-9*math.sin(T)); co.rotation_euler=(math.pi/2+T,0,0); sc.camera=co
+    render(*size); sys.exit()
 # ---------- architecture (metres). Wall face at y=0, camera in front.
 DX=2.6; W=1.36; Z0=.42; H=4.12     # doorway centre, half width, sill, height
 box(-9,12,-9,2,-.2,0,FLOOR,0)
@@ -182,45 +255,21 @@ for i in range(12): diya(-6.3+i*.52,-.42,0)
 # marigolds on the frame, and one swag between the pillars at the left
 for s in(-1,1): strand((DX+s*(W+.25),-.24,4.9),(DX+s*(W+.25),-.24,1.35),0,.058); ball(.05,LEAF,(DX+s*(W+.25),-.24,1.26),(1,1,1.4))
 # ---------- the name, in cast brass
-d=json.load(open(os.path.join(HERE,'name.json'))); k=2.75/d['w']; X0=-5.0; ZN=3.62; by={}
-for c in d['c']: by.setdefault((c[0],c[1]),[]).append(c[2:])
-for gid,cs in ({} if PHONE else by).items():
-    cu=bpy.data.curves.new('g','CURVE'); cu.dimensions='2D'; cu.fill_mode='BOTH'; cu.extrude=.055; cu.bevel_depth=.006; cu.bevel_resolution=1; cu.resolution_u=10
-    pts=[];
-    def flush():
-        global pts
-        if len(pts)<2: pts=[]; return
-        if (pts[0][1]-pts[-1][1]).length<1e-5: pts[0]=(pts[-1][0],pts[0][1],pts[0][2]); pts.pop()
-        s=cu.splines.new('BEZIER'); s.bezier_points.add(len(pts)-1); s.use_cyclic_u=True
-        for b,(hl,co,hr) in zip(s.bezier_points,pts):
-            b.handle_left_type=b.handle_right_type='FREE'; b.co=(*co,0); b.handle_left=(*hl,0); b.handle_right=(*hr,0)
-        pts=[]
-    for c in cs:
-        v=[Vector((c[i]*k,c[i+1]*k)) for i in range(1,len(c),2)]
-        if c[0]=='M': flush(); pts=[(v[0],v[0],v[0])]
-        elif c[0] in'LQC':
-            p0=pts[-1][1]; 
-            if c[0]=='L': c1,c2,p=p0.lerp(v[0],1/3),p0.lerp(v[0],2/3),v[0]
-            elif c[0]=='Q': c1,c2,p=p0.lerp(v[0],2/3),v[1].lerp(v[0],2/3),v[1]
-            else: c1,c2,p=v
-            pts[-1]=(pts[-1][0],pts[-1][1],c1); pts.append((c2,p,p))
-    flush()
-    cu.materials.append(NAME); o=bpy.data.objects.new('g',cu); col.objects.link(o); o.location=(X0,-.10,ZN); o.rotation_euler=(math.pi/2,0,0)
+if not PHONE:
+    letters('name',3.2,-4.97,3.6)
+    # The small line sits lower, away from the light, so it is a paler, less mirror-like brass.
+    small=polished(.17); small.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value=.35; letters('title',3.2,-4.97,3.05,.034,.004,m=small)
+    d=bpy.data.lights.new('s','SPOT'); d.energy=230; d.color=(1,.80,.52); d.spot_size=math.radians(36); d.spot_blend=1; o=bpy.data.objects.new('s',d); col.objects.link(o); o.location=(-3.37,-5.2,4.6); o.rotation_euler=(Vector((-3.37,-.1,3.02))-o.location).to_track_quat('-Z','Y').to_euler(); o.scale=(1,.3,1)
 # ---------- light, haze and camera
-def area(loc,rot,size,w,c):
-    d=bpy.data.lights.new('a','AREA'); d.energy=w; d.color=c; d.size=size; o=bpy.data.objects.new('a',d); col.objects.link(o); o.location=loc; o.rotation_euler=rot; o.visible_camera=False
 area((-3.6,-2.6,5.6),(math.radians(38),0,0),1.8,30,(1,.60,.30))
 area((-7.4,-10,5.6),(math.radians(90),0,0),7,120,(1,.70,.42))   # what the brass name reflects
-sp=bpy.data.lights.new('s','SPOT'); sp.energy=520; sp.color=(1,.72,.42); sp.spot_size=math.radians(26); sp.spot_blend=1; sp.shadow_soft_size=.12; so=bpy.data.objects.new('s',sp); col.objects.link(so); so.location=(-2.9,-4.6,5.3); so.rotation_euler=(Vector((-3.7,-.1,3.85))-so.location).to_track_quat('-Z','Y').to_euler()
+sp=bpy.data.lights.new('s','SPOT'); sp.energy=430; sp.color=(1,.72,.42); sp.spot_size=math.radians(31); sp.spot_blend=1; sp.shadow_soft_size=.12; so=bpy.data.objects.new('s',sp); col.objects.link(so); so.location=(-2.9,-4.6,5.3); so.rotation_euler=(Vector((-3.55,-.1,3.6))-so.location).to_track_quat('-Z','Y').to_euler()
 area((DX,-5.5,5.2),(math.radians(52),0,0),2.6,40,(1,.62,.34))      # grazes the name
 area((1.5,-7,5.5),(math.radians(58),0,0),5,42,(1,.72,.5))            # soft fill
 area((DX,-1.2,2.6),(math.radians(-90),0,math.radians(0)),2.4,14,(1,.55,.22))  # glow from the sanctum
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(.05,.022,.016,1); w.node_tree.nodes['Background'].inputs[1].default_value=.35
 cam=bpy.data.cameras.new('c'); co=bpy.data.objects.new('c',cam); col.objects.link(co); co.location=(DX if PHONE else 0,-10,1.75); co.rotation_euler=(math.pi/2,0,0); cam.sensor_width=36; VW=14.7 if PHONE else 16; cam.lens=36*10/VW; cam.shift_y=(.6 if PHONE else .45)/VW; sc.camera=co
-r=sc.render; r.engine='CYCLES'; r.resolution_x,r.resolution_y=(2700,900) if PHONE else (3200,1000); r.resolution_percentage=PCT; r.filepath=OUT; r.image_settings.file_format='PNG'
-c=sc.cycles; c.samples=SPP; c.use_denoising=True; c.max_bounces=6; c.sample_clamp_indirect=4; c.caustics_reflective=False; c.caustics_refractive=False
-c.device='CPU'
-sc.view_settings.view_transform='Standard'
+sc.render.resolution_x,sc.render.resolution_y=(2700,900) if PHONE else (3200,1000)
 from bpy_extras.object_utils import world_to_camera_view as wc
 bpy.context.view_layer.update()
 json.dump([[round(q.x,5),round(1-q.y,5),round(s_*10/q.z,3)] for *p,s_,f_ in FL if PHONE or f_==(MODE=='front') for q in [wc(sc,co,Vector(p))] if -.05<q.x<1.05],open(OUT.replace('.png','-flames.json'),'w'))
@@ -228,5 +277,4 @@ if MODE!='phone':
     # Hidden things still light the scene and cast shadows; the camera just doesn't see them.
     for o in col.objects:
         if o.type in('MESH','CURVE') and (o in lamps)==(MODE=='back'): o.visible_camera=False
-if MODE=='front': r.film_transparent=True; r.image_settings.color_mode='RGBA'
-bpy.ops.render.render(write_still=True)
+render(*((2700,900) if PHONE else (3200,1000)))

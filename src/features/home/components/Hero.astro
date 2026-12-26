@@ -6,6 +6,7 @@ import HeroFlames from "./HeroFlames.astro";
 import back from "../../../assets/hero/back.webp";
 import front from "../../../assets/hero/front.webp";
 import phone from "../../../assets/hero/phone.webp";
+import title from "../../../assets/hero/title.webp";
 import backFlames from "../../../assets/hero/back-flames.json";
 import frontFlames from "../../../assets/hero/front-flames.json";
 import phoneFlames from "../../../assets/hero/phone-flames.json";
@@ -21,6 +22,7 @@ const phoneImage = await getImage({
   widths: [900, 1800],
   sizes: "900px",
 });
+const titleImage = await getImage({ src: title, width: 780 });
 const small = "(max-width: 1023px)";
 const blank =
   "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
@@ -65,10 +67,16 @@ const blank =
       </div>
     </div>
     <div class="copy">
-      <p class="malayalam" lang="ml">
-        {siteConfig.templeNameMalayalam}
-      </p>
-      <p class="eyebrow">{siteConfig.templeName}</p>
+      <picture class="name">
+        <source media="(min-width: 1024px)" srcset={blank} />
+        <img
+          src={titleImage.src}
+          width={title.width}
+          height={title.height}
+          alt={siteConfig.templeNameMalayalam}
+          lang="ml"
+        />
+      </picture>
       <h1>
         The door was locked. <em>The village has returned.</em>
       </h1>
@@ -100,7 +108,7 @@ const blank =
     isolation: isolate;
     min-height: clamp(560px, 70vh, 600px);
     /* Below the brass name on the wall. */
-    padding-block: 184px var(--space-32);
+    padding-block: 222px var(--space-32);
   }
 
   /* As tall as the hero and placed so the brass name on the wall (about 18%
@@ -128,7 +136,7 @@ const blank =
         rgb(var(--shade))
       ),
       radial-gradient(
-        ellipse 27% 52% at 30% 62%,
+        ellipse 27% 44% at 30% 70%,
         rgba(var(--shade), 0.72),
         rgba(var(--shade), 0.5) 55%,
         transparent
@@ -169,23 +177,11 @@ const blank =
   }
 
   /* On wide screens the name is on the wall, so this is for screen readers. */
-  .malayalam {
+  .name img {
     position: absolute;
     width: 1px;
     height: 1px;
-    margin: 0;
-    overflow: hidden;
     clip-path: inset(50%);
-    white-space: nowrap;
-    font-family: var(--font-malayalam);
-    font-weight: 700;
-    font-size: 1.125rem;
-    line-height: 1.4;
-    color: var(--on-dark);
-  }
-
-  .eyebrow {
-    margin: 0 0 var(--space-12);
   }
 
   h1 {
@@ -213,6 +209,8 @@ const blank =
       left: 50%;
       height: 280px;
       aspect-ratio: 3 / 1;
+      /* Keeps the lamps' glow from spilling onto the text below. */
+      overflow: hidden;
       transform: translateX(-50%);
     }
 
@@ -245,18 +243,13 @@ const blank =
       padding-top: var(--space-8);
     }
 
-    .malayalam {
+    .name img {
       position: static;
-      width: auto;
+      display: block;
+      width: 212px;
       height: auto;
-      margin: 0 0 var(--space-4);
+      margin: 0 0 var(--space-12);
       clip-path: none;
-      white-space: normal;
-    }
-
-    .eyebrow {
-      font-size: 0.75rem;
-      letter-spacing: 0.04em;
     }
 
     h1 {

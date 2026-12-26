@@ -13,7 +13,6 @@
   },
   "dependencies": {
     "@fontsource/dm-sans": "^5.3.1",
-    "@fontsource/manjari": "^5.3.1",
     "@fontsource/playfair-display": "^5.3.1",
     "astro": "^7.5.1"
   },
