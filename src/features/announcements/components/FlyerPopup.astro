@@ -3,7 +3,7 @@ import { Image } from "astro:assets";
 import { flyers } from "../flyers";
 
 // Built file names contain the flyer's own name plus a code for its contents,
-// so a new flyer is shown even to visitors who closed the previous one.
+// so a new flyer is never mistaken for one that was already closed.
 const id = flyers.map(({ image }) => image.src.split("/").pop()).join("|");
 ---
 
@@ -48,7 +48,7 @@ const id = flyers.map(({ image }) => image.src.split("/").pop()).join("|");
     // later, and a quick click on a link could leave the page before it.
     const remember = () => {
       try {
-        localStorage.setItem(key, "1");
+        sessionStorage.setItem(key, "1");
       } catch {
         // Storage is blocked; the flyer will show again next time.
       }
@@ -71,13 +71,22 @@ const id = flyers.map(({ image }) => image.src.split("/").pop()).join("|");
     });
     reopen?.addEventListener("click", open);
 
+    // Opens whenever someone arrives at or reloads Home. The one exception is
+    // coming back to Home from another page here after closing it.
+    const [visit] = performance.getEntriesByType(
+      "navigation",
+    ) as PerformanceNavigationTiming[];
+    const movingAround =
+      visit?.type === "back_forward" ||
+      (visit?.type !== "reload" &&
+        document.referrer.startsWith(location.origin + "/"));
     let closedBefore = false;
     try {
-      closedBefore = localStorage.getItem(key) !== null;
+      closedBefore = sessionStorage.getItem(key) !== null;
     } catch {
       // Storage is blocked; treat it as a first visit.
     }
-    if (closedBefore) {
+    if (movingAround && closedBefore) {
       if (reopen) reopen.hidden = false;
     } else {
       open();
