@@ -1,11 +1,11 @@
-"""3D model of the new temple, built from its elevation drawing: the picture in the donate section on Home.
-  Blender -b --factory-startup -P scripts/temple-scene/temple.py -- <view|viewstone|side> <out.png> [percent] [samples]
+"""3D model of the new temple, built from its elevation drawing: the pictures in the donate section on Home (view) and on History (wide at the top, steps in the road ahead).
+  Blender -b --factory-startup -P scripts/temple-scene/temple.py -- <view|wide|steps|viewstone|side> <out.png> [percent] [samples]
 Measurements are read off the drawing: 100 px = 1 unit, centre x=590, ground y=1302. The drawing's right is the front (+x)."""
 import os,sys,math
 _R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../scripts/hero-scene/scene.py')
 _s=open(_R).read(); __file__=_R; exec(_s[:_s.index('# ---------- Malayalam words')])   # shared materials and helpers
 from mathutils import Matrix
-SIDE=MODE=='side'; TILED=MODE!='viewstone'   # viewstone: granite roofs instead of terracotta
+SIDE=MODE=='side'; WIDE=MODE=='wide'; STEPS=MODE=='steps'; TILED=MODE!='viewstone'   # viewstone: granite roofs instead of terracotta
 # Karinkallu: dark grey granite, a little lighter where it is carved
 GRAN=stone('gran',(.055,.057,.061),(.135,.136,.136),.55,.4,1.1); WALLM=stone('lat',(.048,.05,.054),(.12,.121,.122),.58,.45,1.3)
 CARV=stone('carv',(.10,.10,.102),(.23,.227,.22),.5,.35,1.7); DARK=stone('dk',(.02,.02,.021),(.045,.045,.046),.8,.2)
@@ -227,13 +227,15 @@ def cloister(length,M):
     for o in objs: bpy.data.objects.remove(o)
 if not SIDE:
     mandapam()
-    cloister(46,Matrix.Translation((-19.5,12.5,0)))
-    cloister(34,Matrix.Translation((-13.0,-20,0))@Matrix.Rotation(math.pi/2,4,'Z'))
-    cloister(34,Matrix.Translation((25.0,16,0))@Matrix.Rotation(-math.pi/2,4,'Z'))
-    box(-90,90,-90,90,-.3,-.012,DARK,0); y=-27   # courtyard paving in uneven granite slabs
+    if WIDE: cloister(150,Matrix.Translation((-85,12.5,0)))
+    else:
+        cloister(46,Matrix.Translation((-19.5,12.5,0)))
+        cloister(34,Matrix.Translation((-13.0,-20,0))@Matrix.Rotation(math.pi/2,4,'Z'))
+        cloister(34,Matrix.Translation((25.0,16,0))@Matrix.Rotation(-math.pi/2,4,'Z'))
+    box(-90,90,-90,90,-.3,-.012,DARK,0); X_=(-70,62) if WIDE else(-14,26); y=-46 if WIDE else -27   # courtyard paving in uneven granite slabs
     while y<13:
-        d=random.uniform(.95,1.45); x=-14-random.uniform(0,1.5)
-        while x<26: q=random.uniform(1.2,2.5); box(x+.011,x+q-.011,y+.011,y+d-.011,-.06,random.uniform(0,.009),PAVE,.012); x+=q
+        d=random.uniform(.95,1.45); x=X_[0]-random.uniform(0,1.5)
+        while x<X_[1]: q=random.uniform(1.2,2.5); box(x+.011,x+q-.011,y+.011,y+d-.011,-.06,random.uniform(0,.009),PAVE,.012); x+=q
         y+=d
 def diya(x,y,z,w):
     lathe([(.03,0),(.05,.008),(.072,.03),(.078,.042),(.07,.042),(.055,.03),(.001,.026)],CLAY,(x,y,z),24,key='diya').scale=(1.3,1.3,1.3); flame((x,y,z+.05),1.0,w)
@@ -253,10 +255,19 @@ else:
     d=bpy.data.lights.new('sun','SUN'); d.energy=4.1; d.color=(1,.88,.72); d.angle=math.radians(2); o=bpy.data.objects.new('sun',d); col.objects.link(o); o.rotation_euler=Vector((-.42,.80,-.62)).to_track_quat('-Z','Y').to_euler()
     light((3.9,0,2.9),30,r=.15)
     # daylight bounced off the paving, under the eaves and into the cloister
-    area((1,-11,.6),(0,-3,2.6),7,520,(1,.93,.84)); area((8.5,-9,.5),(3.4,0,2.4),4,170,(1,.92,.82))
-    for i in range(9): area((-12+i*4.4,9.3,1.0),(-12+i*4.4,15.5,1.7),2.6,95,(1,.93,.84))
-    for i in range(4): area((-9.8,-8+i*4.8,1.0),(-16,-8+i*4.8,1.7),2.6,95,(1,.93,.84))
+    area((1,-11,.6),(0,-3,2.6),7,90 if WIDE else 260 if STEPS else 520,(1,.80,.60) if STEPS else(1,.93,.84)); area((8.5,-9,.5),(3.4,0,2.4),4,40 if WIDE else 170,(1,.92,.82))
+    for i in range(-11,12) if WIDE else range(9): area((-12+i*4.4,9.3,1.0),(-12+i*4.4,15.5,1.7),2.6,60 if WIDE else 95,(1,.72,.48) if WIDE else(1,.93,.84))
+    for i in range(0 if WIDE else 4): area((-9.8,-8+i*4.8,1.0),(-16,-8+i*4.8,1.7),2.6,95,(1,.93,.84))
     co.location=(13.2,-23.0,2.3); d=Vector((4.5,0,2.3))-co.location; co.rotation_euler=d.to_track_quat('-Z','Y').to_euler(); cam.lens=38; cam.shift_y=.135; size=(1920,1200)
+    if WIDE or STEPS:   # evening light; wide is a long strip with open courtyard at the left for a heading
+        for e,(x,c_) in zip(g.color_ramp.elements,((0,(.98,.50,.15)),(.07,(.80,.32,.12)),(.16,(.36,.14,.11)),(.30,(.10,.05,.07)))): e.position=x; e.color=(*c_,1)
+        mxs.inputs[7].default_value=(.72,.30,.16,1); cr.color_ramp.elements[1].position=.86; d=bpy.data.lights['sun']; d.color=(1,.80,.58); d.energy=4.0; bpy.data.objects['sun'].rotation_euler=Vector((-.62,.80,-.44)).to_track_quat('-Z','Y').to_euler()
+        co.location=(23.0,-49.5,3.2); co.rotation_euler=(Vector((4.9,0,3.2))-co.location).to_track_quat('-Z','Y').to_euler(); cam.lens=30.5; cam.shift_x=-.255; cam.shift_y=.040; size=(2520,600)
+    if STEPS:   # square, before the entrance steps; the site's copy is trimmed to 1318 px (left 0, top 62)
+        co.location=(10.4,-19.5,1.9); q=math.radians(32); co.rotation_euler=(math.pi/2,0,q); cam.lens=43; cam.shift_x=0; cam.shift_y=.243; size=(1400,1400)
+        for e,(x,c_) in zip(g.color_ramp.elements,((0,(.98,.52,.18)),(.16,(.84,.38,.17)),(.38,(.50,.24,.17)),(.62,(.24,.13,.14)))): e.position=x; e.color=(*c_,1)
+        mxs.inputs[7].default_value=(.80,.42,.24,1)
+        light((4.1,0,2.7),70,r=.15); light((5.2,-1.2,1.6),12,r=.1)
 r=sc.render; r.engine='CYCLES'; r.resolution_x,r.resolution_y=size; r.resolution_percentage=PCT; r.filepath=OUT; r.image_settings.file_format='PNG'
 c=sc.cycles; c.samples=SPP; c.use_denoising=True; c.max_bounces=5; c.sample_clamp_indirect=4; c.caustics_reflective=False; c.caustics_refractive=False; c.device='CPU'
 sc.view_settings.view_transform='AgX' if not SIDE else 'Standard'

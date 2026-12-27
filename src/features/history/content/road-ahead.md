@@ -3,8 +3,8 @@ title: At the threshold of a sacred mission
 timeReference: "The road ahead"
 order: 5
 isPlaceholder: false
-image: ../../../assets/art/rebuilding-tall.webp
-imageAlt: "Illustration of a temple being rebuilt, its unfinished roofs sketched in outline"
+image: ../../../assets/art/new-temple-steps.webp
+imageAlt: "Artist’s impression of the new temple at sunset: a two-tier sreekovil in black granite with red tiled roofs, its entrance steps lit by small lamps"
 ---
 
 The work of rebuilding now calls for many hands. The committee is bringing
