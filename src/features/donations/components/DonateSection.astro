@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import rebuilding from "../../../assets/art/rebuilding.webp";
+import newTemple from "../../../assets/art/new-temple.webp";
 import { siteConfig } from "../../../site-config";
 
 const { accountName, accountNumber, bank, branch, ifsc } = siteConfig.donation;
@@ -24,15 +24,15 @@ const details = [
         The people of the village are rebuilding this temple together.
         Contributions of any size are received with gratitude.
       </p>
-      <div class="picture">
+      <figure>
         <Image
-          class="art"
-          src={rebuilding}
-          alt="Illustration of a temple being rebuilt, its unfinished roofs sketched in outline"
-          widths={[600, 1000, 1600]}
-          sizes="(max-width: 767px) 110vw, 640px"
+          src={newTemple}
+          alt="The new temple: a two-tier sreekovil in black granite with red tiled roofs, an open nadu mandapam before its steps, and the tiled chuttambalam behind"
+          widths={[480, 800, 1200, 1920]}
+          sizes="(max-width: 900px) 100vw, 580px"
         />
-      </div>
+        <figcaption>Artist’s impression of the new temple</figcaption>
+      </figure>
     </div>
     <div class="account on-dark">
       <h3>Bank account for donations</h3>
@@ -113,18 +113,19 @@ const details = [
     flex-direction: column;
   }
 
-  .picture {
-    flex: 1;
-    min-height: 240px;
-    max-height: 320px;
-    margin-top: var(--space-24);
-    position: relative;
+  figure {
+    margin: var(--space-24) 0 0;
   }
 
-  .picture :global(.art) {
-    position: absolute;
-    inset: 0;
-    object-position: 74% 70%;
+  figure :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  figcaption {
+    margin-top: var(--space-8);
+    font-size: var(--text-small);
   }
 
   .account {
@@ -204,11 +205,6 @@ const details = [
   @media (max-width: 900px) {
     .donate {
       grid-template-columns: minmax(0, 1fr);
-    }
-
-    .picture {
-      flex: none;
-      height: 240px;
     }
 
     .account {

@@ -1,7 +1,8 @@
 # Flyer popup
 
-The image in this folder pops up on the Home page. Each visitor sees it
-once; after closing it they can reopen it from the events section.
+The image in this folder pops up on the Home page every time someone opens or
+reloads it. It stays closed while they move between pages of the site, and they
+can reopen it from the events section.
 
 - **New flyer:** delete the old image and add the new one. Any file name works.
 - **No popup:** delete the image and leave the folder without one.
